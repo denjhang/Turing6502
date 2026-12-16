@@ -2,7 +2,7 @@ const stage=$('stage'),canvas=$('view');
 function viewer(){
 const T=THREE,V=(x,y,z)=>new T.Vector3(x,y,z),pos=(h,y=0)=>V(holes[h][0]-32,y,holes[h][1]-baseZ);
 const gl=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
-gl.setPixelRatio(Math.min(1.25,devicePixelRatio||1));
+gl.setPixelRatio(Math.min(2,devicePixelRatio||1));
 const world=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,720);
 world.add(new T.HemisphereLight(0xf6fbff,0xc3cfdf,2.05));
 const sun=new T.DirectionalLight(0xfff5e7,2.0);sun.position.set(-35,88,41);world.add(sun);
@@ -67,7 +67,8 @@ const audioObjects=[];
 for(const p of parts){
  const start=world.children.length;
  const coords=p.pins.map(x=>pos(x[3])),a=coords[0],b=coords.at(-1),ctr=new T.Box3().setFromPoints(coords).getCenter(new T.Vector3());
- if(p.type==='module'){addFT(p)}else if(['dip','osc','pack'].includes(p.type)){
+ if(p.type==='module'){addFT(p)}else if(['dip','osc'].includes(p.type)){
+ labels.push([tag(p.id,'chiplabel'),V(ctr.x,2.1,ctr.z)]);
  const w=Math.max(...coords.map(v=>v.x))-a.x+.95,d=Math.abs(a.z-b.z)-.51;
  let body=box(p.type==='osc'?'#c4c8cc':'#222c39',V(ctr.x,1.22,ctr.z),w,1.48,d);
  clickMesh(body,p.id);chips[p.id]=body;
@@ -80,18 +81,11 @@ for(const p of parts){
  }else if(p.type==='port'){
  const o=box('#384051',V(a.x,.66,a.z),.84,1.32,.84);clickMesh(o,p.id);box('#ecca7a',V(a.x,1.63,a.z),.26,.72,.26);
  }else{
- const top=p.type==='res'?1.03:.88;
+ if(p.type!=='cap')throw Error('不支持的器件 '+p.id);
+ const top=.88;
  const va=V(a.x,top,a.z),vb=V(b.x,top,b.z);
  segment(a,va,.07,metal);segment(b,vb,.07,metal);segment(va,vb,.07,metal);
- if(p.type==='res'){
-    const f=t=>va.clone().lerp(vb,t);
-    const body=segment(f(.14),f(.86),.33,'#dfb584');clickMesh(body,p.id);
-    let bands={'2K2':[2,2,2],'3K3':[3,3,2],'10K':[1,0,3],'22K':[2,2,3],'100K':[1,0,4],'47K':[4,7,3],'4K7':[4,7,2],'1K':[1,0,2],'470':[4,7,1]}[p.model];
-    const codes=['#131822','#74341c','#c93230','#ec9025','#f8d53d','#259957','#204fa0','#883db2'];
-    [.24,.37,.5,.74].forEach((t,i)=>segment(f(t-.024),f(t+.024),.341,i===3?'#b08526':codes[bands[i]]))
- }else{
-    let body=box('#d7822d',V(ctr.x,1.22,ctr.z),.48,1.18,1.42);clickMesh(body,p.id)
- }
+ let body=box('#d7822d',V(ctr.x,1.22,ctr.z),.48,1.18,1.42);clickMesh(body,p.id)
  }
  if(p.audio)audioObjects.push(...world.children.slice(start));
 }
@@ -127,7 +121,9 @@ function render(){
  $('draws').textContent=gl.info.render.calls+' 次绘制';
  for(const [el,v] of labels.concat(picks)){
  const pt=v.clone().project(cam);
- el.style.left=(pt.x+1)*W/2+'px';el.style.top=(1-pt.y)*H/2-6+'px';
+ const label=el.className==='chiplabel';
+ el.hidden=label&&(![4,6].includes(tab)||span<40||H/span<3);
+ el.style.left=(pt.x+1)*W/2+'px';el.style.top=(1-pt.y)*H/2-(label?0:6)+'px';
  }
 }
 function resize(){W=Math.max(1,stage.clientWidth);H=Math.max(1,stage.clientHeight);gl.setSize(W,H,false);frame()}
@@ -165,7 +161,7 @@ repaint=()=>{
 function distH(a,b){return pos(a).distanceTo(pos(b))}
 reset=(b='',top=false)=>{
  yaw=Math.PI/2;pitch=top?Math.PI/2-.0001:1.155;center=V(0,0,b?B.indexOf(b)*offset+10.51-baseZ:0);
- span=Math.max(top?81:76,(b?31:96)*H/W);frame()
+ span=Math.max(top?Math.max(81,64*H/Math.max(H-158,H*.58)):76,(b?31:96)*H/W);frame()
 };
 locate=z=>{
  const names=z.a?[z.a,z.b]:z.p?[z.h]:z.pins.map(x=>x[3]);
