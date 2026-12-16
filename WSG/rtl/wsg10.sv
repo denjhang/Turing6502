@@ -1,38 +1,37 @@
 // WSG10 connection model. All Boolean functions live in sockets U2,U3,U6,U7.
-// W9 and W10 (TLC7524) use DB7..4. The analog chain is outside this RTL.
+// U15 (TLC7524) uses DB7..0. The analog chain is outside this RTL.
 `timescale 1ns/1ps
 module wsg10 #(parameter AA=70, RAM_NS=70, CQ=9)(
     input wire clk, rst_n, cs_n, wr_n, a0, input wire [4:0] d,
-    output wire [3:0] wave, volume,
+    output wire [7:0] dac,
     input wire rd_n, output wire [7:0] read_bus
 );
-    wire [7:0] s1,s2,cmd,cmd_d,state,state_d,dq,write_d,result,acc;
+    wire [7:0] s2,cmd,cmd_d,state,state_d,dq,write_d,result,acc;
     wire [3:0] slot=state[3:0];
     wire oe_n=state[7], we_n=state[6], drive_n=state[5];
-    // U0a/U0b 74LS373, LE=1, OE#=0. Only the five used C outputs enter U1.
-    wire [4:0] buffered;
-    wire ba,bw,bc,br;
-    assign #15 buffered=d;
-    assign #15 {ba,bw,bc,br}={a0,wr_n,cs_n,rst_n};
-    wide374 #(CQ) U1(clk,clk,1'b0,1'b0,{bw,bc,ba,buffered},s1,s1,s2);
+    // U2 and U4 use HCT inputs directly. No transparent buffers.
+    wire ba=a0,bw=wr_n,bc=cs_n,br=rst_n;
+    reg [7:0] wrq=8'h00; // arbitrary power-on seed, no reset pin
+    always @(posedge clk) wrq<=#(CQ) {bw,bc,ba,d};
+    assign #3 s2=wrq;
     sst_read #("flash/U2_host.bin",AA) U2({oe_n,state[4],slot,cmd[4:0],s2},cmd_d);
     // Use the spare U4A bit to sample reset before changing the sequencer page.
-    sst_read #("flash/U3_seq.bin",AA) U3({s2[0],s2[7:4],cmd[4:0],cmd[7],state},state_d);
+    sst_read #("flash/U3_seq.bin",AA) U3({10'b0,cmd[7],state},state_d);
     wide374 #(CQ) U4(clk,clk,1'b0,1'b0,{br,cmd_d[6:0]},state_d,cmd,state);
     packed_ram #(RAM_NS) U5(slot,oe_n,we_n,dq);
-    // U11 samples at T0 -> T1. Only drive the return bus after host release.
+    // U10 captures at T0 -> T1. Only drive the return bus after host release.
     // CMD6 also pulses on an L write, always request a fresh capture before RD#.
     reg [7:0] snapshot;
-    always @(posedge cmd[6]) snapshot<=#15 dq;
-    // U11 HCT574 always enabled into U12 LVC245 (3V3, DIR=0, B -> A).
+    always @(posedge cmd[6]) snapshot<=#(CQ+3) dq;
+    // U10 CD74HCT374E always enabled into U11 LVC245 (3V3, DIR=0, B -> A).
     assign #(15,15,15) read_bus=rd_n ? 8'hzz : snapshot;
     sst_read #("flash/U6_write.bin",AA) U6({slot,acc[4],cmd[6:5],s2[3:0],dq},write_d);
     sst_read #("flash/U7_voice.bin",AA) U7({1'b0,slot,acc[4],acc[3:0],acc[5],dq},result);
     // 1L.6D saves the previous sum's MSB. Capture before SRAM releases DQ.
     wide374 #(CQ) U8(oe_n,oe_n,drive_n,1'b0,write_d,
                      {2'b00,acc[3],result[4:0]},dq,acc);
-    edge377 U9(.Clk(oe_n),.Enable_bar(result[5]),
-             .D({dq[7:4],result[3:0]}),.Q({volume,wave}));
+    edge377 U9(.Clk(oe_n),.Enable_bar(cmd_d[7]),
+             .D(result),.Q(dac));
 endmodule
 
 // Capture pins on the edge. Delay Q only, never the sampling instant.

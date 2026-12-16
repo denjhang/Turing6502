@@ -34,7 +34,7 @@ def reference(ram, wave):
             result[start+j] = (ram[start+j] & 240) + ((phase >> (4*j)) & 15)
         ctl = ram[start+n]
         addr = 32*(ctl & 7) + (phase >> (4*n-5))
-        samples.append((addr, wave[addr], ctl >> 4))
+        samples.append((addr, wave[addr]*(ctl >> 4), ctl >> 4))
     return bytes(result), samples
 
 
@@ -47,8 +47,8 @@ def lookup(ram, acc, u6, u7):
         point = ((acc & 15) << 1) | (acc >> 5)
         addr7 = (slot << 14) | ((acc & 16) << 9) | (point << 8) | value
         word = u7[addr7]
-        if not word & 32:
-            samples.append(((value & 7)*32 + point, word & 15, value >> 4))
+        if slot in (5,10,15):
+            samples.append(((value & 7)*32 + point, word, value >> 4))
         result.append(u6[addr6])
         acc = ((acc & 8) << 2) | (word & 31)
     return (bytes(result), samples), acc
@@ -56,6 +56,15 @@ def lookup(ram, acc, u6, u7):
 
 def main():
     u6, u7, wave = images()
+    host=(BASE/'flash/U2_host.bin').read_bytes()
+    assert len(host)==524288
+    for a,b in enumerate(host):
+        if (b>>7)!=int(((a>>13)&15) not in (5,10,15)): raise AssertionError(a)
+    for slot in (5,10,15):
+        for v in range(16384):
+            addr=(v&7)*32+((v>>8)&31)
+            if u7[(slot<<14)|v]!=wave[addr]*((v>>4)&15): raise AssertionError((slot,v))
+    print('PASS 49152 DAC addresses and 524288 enable checks')
     cases = 0
     for start, n in VOICES:
         for slot in range(start, start+n):

@@ -1,5 +1,13 @@
 # Turing6502 · Chiptune 分支
 
+## WSG10 MARK · 4 MHz 工程测试版
+
+[下载预发布包](https://github.com/denjhang/Turing6502/releases/tag/wsg10-mark-4mhz-test.1) · [五页原理图](WSG/eda/MARK/WSG10.json) · [逐脚接线](WSG/eda/MARK/pins.csv) · [烧录说明](WSG/eda/MARK/README.md) · [仿真记录](WSG/eda/MARK/simulation.txt)
+
+本版采用 MARK 上升沿锁存，U3、U5 必须配套更新。上电初态和进位偏斜压力测试仍有失败，尚未完成整板实测。旧版面包板视图与 Bench-Analog 资料只用于对照。
+
+复现时按下文准备原始 PROM。在 WSG 目录依次运行 `python eda/MARK/verify.py`、`python test_read.py`、`python test_wsg10.py`、`python sim/mark.py`。前两项总线回归使用旧时序基线，最后一项才读取 MARK 网表并生成 build/mark 下的四片镜像。请勿把 flash 目录的基线镜像直接当成 MARK 烧录文件。
+
 [返回 TTL CPU 主线](https://github.com/denjhang/Turing6502/tree/main) · [七个上游项目复现报告](研究报告.md) · [相位累加验算](docs/psg/相位累加.md)
 
 **把 Turing 6502 的 ROM 查表思路用到分立音乐芯片上。**

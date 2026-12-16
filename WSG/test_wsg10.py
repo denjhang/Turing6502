@@ -12,8 +12,8 @@ if __name__ == '__main__':
     parser.add_argument('--bench-only',action='store_true')
     args=parser.parse_args()
     build()
-    assert emit_vectors()==456
-    assert emit_vectors(4000000)==456
+    assert emit_vectors()==570
+    assert emit_vectors(4000000)==570
     env=dict(os.environ,PATH=os.pathsep.join([str(args.suite/sub)
         for sub in ['bin','lib','lib/ivl']]+[os.environ['PATH']]))
     logs=[]

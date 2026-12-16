@@ -1,0 +1,64 @@
+U6 power-on 255
+wsg10_tb 16 0 0 before U9 at 2599 ns U8 address 04013 -> 00013 XOR 04000
+FATAL: build\mark\wsg10_tb.sv:76: write error at              3337000 slot= 0 DQ=xx
+       Time: 3337000  Scope: wsg10_tb
+ 
+U6 power-on 255
+read_tb 0 0 0 PASS readback captures=48 bus_samples=144 vectors=1360
+build\mark\read_tb.sv:66: $finish called at 7992700000 (1ps)
+ 
+PASS live RAM address/data and frequency readback
+U6 power-on 255
+wsg10_tb 0 0 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 1 0 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 4 0 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 8 0 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 0 4 4 FATAL: build\mark\wsg10_tb.sv:46: setup slot           0 U6=xx U7=xx
+       Time: 2587000  Scope: wsg10_tb
+ 
+U6 power-on 239
+wsg10_tb 0 4 4 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 4 4 4 FATAL: build\mark\wsg10_tb.sv:46: setup slot           0 U6=xx U7=xx
+       Time: 2587000  Scope: wsg10_tb
+ 
+U6 power-on 239
+wsg10_tb 4 4 4 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 
+U6 power-on 255
+wsg10_tb 16 8 4 FATAL: build\mark\wsg10_tb.sv:46: setup slot           0 U6=xx U7=xx
+       Time: 2587000  Scope: wsg10_tb
+ 
+U6 power-on 239
+wsg10_tb 16 8 4 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\mark\wsg10_tb.sv:142: $finish called at 22846524000 (1ps)
+ 

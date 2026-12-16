@@ -3,9 +3,9 @@
 module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
     reg clk=0,rst_n=0,cs_n=1,wr_n=1,a0=0;
     reg [4:0] d=31;
-    wire [3:0] wave,volume;
+    wire [7:0] dac;
     initial begin #200; forever #(BENCH ? 125.0 : 54.253) clk=~clk; end
-    wsg10 #(AA,RAM_NS) x(clk,rst_n,cs_n,wr_n,a0,d,wave,volume,1'b1,);
+    wsg10 #(AA,RAM_NS) x(clk,rst_n,cs_n,wr_n,a0,d,dac,1'b1,);
     reg [3:0] p1[0:255],p3[0:255],k[0:15],l[0:15];
     reg [4:0] sum=0;
     reg prev=0;
@@ -37,6 +37,8 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
     end
     always @(posedge x.oe_n) if(started) begin
         idx=captures%16;
+        if(x.cmd_d[7] !== (idx!=5 && idx!=10 && idx!=15))
+            $fatal(1,"DAC enable mismatch");
         if(x.slot!==idx[3:0] || x.dq!=={l[idx],k[idx]})
             $fatal(1,"read error s=%d got=%h expected=%h",idx,x.dq,{l[idx],k[idx]});
         if(^x.write_d===1'bx || ^x.result===1'bx ||
@@ -51,7 +53,7 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
         if(!p3[67+4*idx][2]) begin
             addr={k[idx][2:0],sum[3:0],prev};
             visited[addr]=1;
-            out_ref={l[idx],p1[addr]};
+            out_ref=l[idx]*p1[addr];
             samples=samples+1;
         end
         // The command is applied after this slot's calculation.
@@ -65,8 +67,8 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
         end
         captures=captures+1;
         #25;
-        if(samples>0 && {volume,wave}!==out_ref)
-            $fatal(1,"sample %d got=%h ref=%h",samples,{volume,wave},out_ref);
+        if(samples>0 && dac!==out_ref)
+            $fatal(1,"sample %d got=%h ref=%h",samples,dac,out_ref);
     end
     always @(posedge x.we_n) if(started) begin
         if($realtime-last_we<50 || $realtime-last_data<30 || x.drive_n!==0 ||
@@ -75,13 +77,13 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
     end
     task automatic send(input [4:0] regno,input [3:0] data,input integer step_ns);
         begin
-            cs_n=0; a0=0; d={1'b0,regno[3:0]};
+            wr_n=0; cs_n=0; a0=0; d={1'b0,regno[3:0]};
+            #(step_ns) wr_n=1;
             #(step_ns) wr_n=0;
-            #(step_ns) wr_n=1;
             #(step_ns) a0=1; d={regno[4],data};
-            #(step_ns) expect_cmd={regno,data}; issued=issued+1; wr_n=0;
-            #(step_ns) wr_n=1;
-            #(step_ns) cs_n=1; a0=0; d=31;
+            #(step_ns) expect_cmd={regno,data}; issued=issued+1; wr_n=1;
+            #(step_ns) wr_n=0;
+            #(step_ns) cs_n=1; a0=0; d=31; #100 wr_n=1;
             if(issued!=done) $fatal(1,"missed host write %d",issued);
         end
     endtask
@@ -117,7 +119,7 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
         end
         if(BENCH) fd=$fopen("build/ft232h_4000000.txt","r");
         else fd=$fopen("build/ft232h.txt","r");
-        for(j=0;j<456;j=j+1) begin
+        for(j=0;j<570;j=j+1) begin
             rc=$fscanf(fd,"%h %h %h %h %d",low,high,regno,nibble,start_cmd);
             if(rc!=5) $fatal(1,"truncated FT trace");
             if(start_cmd) begin
@@ -133,8 +135,8 @@ module wsg10_tb #(parameter AA=70, RAM_NS=70, BENCH=0);
             $fatal(1,"FT transaction or mute failed");
         if({l[4],l[3],l[2],l[1],l[0]} !== (BENCH ? 20'h02b41 : 20'h012c6))
             $fatal(1,"440 Hz increment mismatch");
-        if(BENCH) $display("BENCH PASS 4MHz FT vectors=456 writes=57 increment=02B41 mute=OK");
-        $display("FT232H replay PASS vectors=456 writes=57 including final mute");
+        if(BENCH) $display("BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK");
+        $display("FT232H replay PASS vectors=570 writes=57 including final mute");
         $display("PASS AA=%0d RAM=%0d writes=%0d slots=%0d samples=%0d wave_addr=%0d",
                  AA,RAM_NS,done,captures,samples,$countones(visited));
         $finish;

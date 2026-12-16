@@ -1,20 +1,17 @@
 """Drive WSG10 with Python-generated pin states and check actual U11 read bytes."""
 from pathlib import Path
 import os, argparse, subprocess
-from host.wsg10_ft import Port, transaction, init_regs, packet, verify, plus_frame,compare
+from host.wsg10_ft import Port, transaction, init_regs, packet, verify,compare
 from run import OUT
 from flash.pack import build
 
 class Replay(Port):
     def __init__(self,values):
         self.values=iter(values)
-        self.parked=False
         self.rows=[]
-    def pins(self,lo,hi,mask=31,reading=False):
+    def pins(self,lo,hi,mask=255,reading=False):
         b=packet(lo,hi,mask,reading)
-        # Use shortened stable intervals except on active strobes and pause.
-        delay=28300 if not lo&32 or (not lo&64 and not self.parked) else 1300
-        if not lo&64 and b[1]&240==160: delay=28300
+        delay=28300 if lo&32 and not lo&128 else 1300
         self.rows.append(f'{b[1]:02X} {b[4]:02X} {b[5]:02X} {delay}')
         return next(self.values) if reading else hi
 
@@ -23,10 +20,7 @@ def capture_trace():
     inc=[15,1,0,9,3,0,1,12,8,7,0,13,15,12,10,0]
     dummy=[(7*i+3)&15 for i in range(16)]
     phase=bytes(v*16 for v in inc)
-    dummy+=list(phase)*3
-    for _ in range(3):
-        phase=plus_frame(phase)
-        dummy+=list(phase)
+    dummy+=list(phase)*2
     trial=Replay(v for x in dummy for v in (x,x,x))
     import contextlib,io
     with contextlib.redirect_stdout(io.StringIO()):
@@ -59,10 +53,10 @@ if __name__=='__main__':
             (OUT/'read_4m.hex').write_text(data.hex(' ')+'\n','ascii')
         assert port.rows==trace and next(port.values,None) is None
         bad=bytearray(data)
-        bad[-48:-45]=bytes([bad[-48]^1])*3
+        bad[-48:-45]=bytes([bad[-48]^16])*3
         try:verify(Replay(bad))
         except ValueError as e:
-            assert 'frame 3 RAM mismatch' in str(e)
-            logs.append(f'AA={aa} half_ns={half} {result.stdout.splitlines()[0]} step=3/3 fault rejected: {e}')
-        else:raise AssertionError('wrong phase accepted')
+            assert 'frequency RAM mismatch' in str(e)
+            logs.append(f'AA={aa} half_ns={half} {result.stdout.splitlines()[0]} fault rejected: {e}')
+        else:raise AssertionError('wrong frequency accepted')
     (OUT/'read_verified.txt').write_text('\n'.join(logs)+'\n','ascii')

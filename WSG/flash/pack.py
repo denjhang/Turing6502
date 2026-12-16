@@ -21,19 +21,12 @@ def build():
     seq=bytearray([255])*N
     for a in range(N):
         state=a&255
-        run=(a>>8)&1
-        dest=(a>>9)&15
-        armed=(a>>13)&1
-        special=(a>>14)&15==1
-        step=(a>>18)&1
+        rst_n=(a>>8)&1
         phase,slot=divmod(state,16)
         if phase in PH:
             i=PH.index(phase)
             seq[a]=PH[(i+1)%6]*16+(slot+(i==5))%16
-            if not run and state==255:
-                seq[a]=(112 if step else 112+dest) if special and armed else 255
-            elif not run and special and not step and phase==14:
-                seq[a]=255  # parked read: 7 -> 6 -> E -> FF, no write
+        if not rst_n: seq[a]=255  # /RST forces idle; FF advances to slot 0 on release
     host=bytearray(N)
     alu=bytearray(N)
     voice=bytearray([255])*N
@@ -42,18 +35,16 @@ def build():
         dest=(a>>8)&15
         armed=(a>>12)&1
         cmd=0
-        if a&0xc0==0:
-            if not (a&32) and (a&16):
-                if a&1: # consume a one-shot step even if held low
-                    armed=0
-                elif armed and dest==(a>>13)&15 and (a>>17)==1:
-                    cmd,armed=3,0 # U11 latches the actual SRAM bus on CMD6
-            elif not (a&32):
-                dest,armed=a&15,1
+        if a&64: # deselect cancels any unfinished address, including reset
+            dest=armed=0
+        elif a&128:
+            if not a&32:
+                if not a&16: dest,armed=a&15,1
+                elif (a&15)==0 and armed and dest==(a>>13)&15 and (a>>17)==1:
+                    cmd,armed=3,0 # only 0x10 requests a read
             elif armed and dest==(a>>13)&15 and (a>>17)==1:
-                cmd=2 if a&16 else 1
-                armed=0
-        host[a]=dest+(armed<<4)+(cmd<<5)
+                cmd,armed=(2 if a&16 else 1),0
+        host[a]=dest+(armed<<4)+(cmd<<5)+(0 if events[(a>>13)&15][2] else 128)
 
         # Packed K and L. Writes commit after the current slot's calculation.
         k,l,d,op,carry,slot=a&15,a>>4&15,a>>8&15,a>>12&3,a>>14&1,a>>15
@@ -66,9 +57,16 @@ def build():
         if a<0x40000:
             k,l,phase,carry,slot=a&15,a>>4&15,a>>8&31,a>>13&1,a>>14
             clear,add,sample=events[slot]
-            # D5 = active-low DAC enable. D4 = carry. D3..0 = sum or waveform.
-            if sample: voice[a]=wave[(k&7)*32+phase]
+            # U3 DQ7 enables U14. U12 supplies the full product on sample slots.
+            if sample: voice[a]=wave[(k&7)*32+phase]*l
             else: voice[a]=32+k+l+(0 if clear else carry)
+    # Exhaustive pin-level reset contract, including former debug addresses.
+    for a in range(N):
+        if not a&256: check(seq[a]==255,'reset escape')
+        else: check(seq[a]==seq[256+(a&255)],'external sequencer opcode')
+        if a&64: check((host[a]&127)==0,'deselect did not cancel command')
+        if a&255 in (17,145): check((host[a]>>5)&3==0,'obsolete opcode')
+    check(seq[511]==112,'restart slot')
     hashes=[]
     for name,data in [('U2_host',host),('U3_seq',seq),('U6_write',alu),('U7_voice',voice)]:
         fn=HERE/(name+'.bin')

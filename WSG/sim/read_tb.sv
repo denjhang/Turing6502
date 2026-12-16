@@ -1,14 +1,14 @@
 // End-to-end trace from the actual Python port driver. No internal test write.
 `timescale 1ns/1ps
 module read_tb #(parameter HALF=125.0, AA=70);
-    reg clk=0,run=0,cs=1,wr=1,a0=0,rd=1;
-    reg [7:0] c=0,mask=31;
+    reg clk=0,rst_n=0,cs=1,wr=1,a0=0,rd=1;
+    reg [7:0] c=0,mask=255;
     tri0 [7:0] bus;
     wire [7:0] rb;
     assign bus=rb;
-    assign bus[4:0]=mask[0]?c[4:0]:5'bz;
-    wire [3:0] w,v;
-    wsg10 #(AA,AA) x(clk,run,cs,wr,a0,bus[4:0],w,v,rd,rb);
+    assign bus=mask[0]?c:8'bz;
+    wire [7:0] dac;
+    wsg10 #(AA,AA) x(clk,rst_n,cs,wr,a0,bus[4:0],dac,rd,rb);
     initial begin #200; forever #(HALF) clk=~clk; end
     integer f,o,r,lo,hi,m,j,wait_ns,rows=0,reads=0,snaps=0,writes=0,frames=0;
     reg [7:0] expect_byte;
@@ -32,6 +32,16 @@ module read_tb #(parameter HALF=125.0, AA=70);
         o=$fopen("build/read_out.txt","w");
         if(!f || !o) $fatal(1,"file");
         #2400;
+        if(x.state!==255 || x.cmd!==0) $fatal(1,"reset failed");
+        rst_n=1;
+        #31000;
+        rst_n=0;
+        #2500;
+        if(x.state!==255 || x.cmd!==0) $fatal(1,"repeat reset failed");
+        // Former single-step opcode must have no effect under reset.
+        old_writes=writes;cs=0;wr=1;c=17;#30000;
+        if(x.state!==255 || writes!=old_writes || x.we_n!==1) $fatal(1,"reset escaped");
+        cs=1;wr=1;c=0;#2000;
         while(!$feof(f)) begin
             r=$fscanf(f,"%h %h %h %d",lo,hi,m,wait_ns);
             if(r==4) begin
@@ -40,16 +50,10 @@ module read_tb #(parameter HALF=125.0, AA=70);
                 old_writes=writes;old_snaps=snaps;
                 if(!lo[3] && (mask||m)) $fatal(1,"read before release");
                 if(m && !rd) $fatal(1,"output before release");
-                {cs,run,wr,a0,rd}=lo[7:3];
+                {cs,rst_n,wr,a0,rd}=lo[7:3];
                 #80;
                 c=hi; mask=m;
                 #(wait_ns);
-                if(!run && lo[7:4]==0 && hi==17) begin
-                    if(writes-old_writes!=16 || x.state!=255) $fatal(1,"bad step");
-                end else if(!run && lo[7:4]==0 && hi==16) begin
-                    if(writes!=old_writes || x.state!=255 || snaps!=old_snaps+1)
-                        $fatal(1,"read modified RAM");
-                end
                 if(!rd) begin
                     if(^bus===1'bx || bus!==expect_byte) $fatal(1,"bad read %h %h",bus,expect_byte);
                     reads=reads+1;
@@ -57,7 +61,7 @@ module read_tb #(parameter HALF=125.0, AA=70);
                 end else if(rb!==8'hzz) $fatal(1,"no release");
             end
         end
-        if(snaps!=112 || reads!=3*snaps) $fatal(1,"coverage snaps %d reads %d",snaps,reads);
+        if(snaps!=48 || reads!=3*snaps) $fatal(1,"coverage snaps %d reads %d",snaps,reads);
         $display("PASS readback captures=%0d bus_samples=%0d vectors=%0d",snaps,reads,rows);
         $finish;
     end
