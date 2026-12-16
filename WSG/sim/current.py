@@ -14,9 +14,9 @@ assert len(nodes)==407
 def pin(u,i):return nodes[f'U{u}-{i}']
 def v(u,ids):return '{'+','.join(pin(u,i) for i in reversed(ids))+'}'
 files={3:'U2_host',5:'U3_seq',8:'U6_write',12:'U7_voice'}
-def emit(skew,seed,hold=0,folder='flash',target='build/current.sv'):
+def emit(skew,seed,hold=0,folder='flash',target='build/current.sv',shared=False):
     sv=Path('rtl/wsg10.sv').read_text()
-    for i in (16,19):nodes[f'U13-{i}']=f'nc{i}'
+    for i in (() if shared else (16,19)):nodes[f'U13-{i}']=f'nc{i}'
     a=[sv[sv.index(chr(96)+'timescale'):sv.index('    wire [7:0] s2')],'wire '+','.join(sorted(set(nodes.values())))+';']
     put=a.append
     for k,x in [('J5V-1',"1'b1"),('JGND-1',"1'b0"),('X1-8','clk'),('U1-1',"1'b1")]:
@@ -34,8 +34,8 @@ def emit(skew,seed,hold=0,folder='flash',target='build/current.sv'):
             cp='cp9'
         put(f"reg [7:0] r{u}={val}; always @(posedge {cp}) if($time>4) r{u}<=#(CQ) {v(u,d)};")
         put(f"assign #3 {v(u,q)}={pin(u,1)}?8'hzz:r{u};")
-    put(f'edge377 latch14({pin(14,11)},{pin(14,1)},{v(14,d)},{v(14,q)});')
-    put(f'assign dac={v(15,range(11,3,-1))};')
+    if not shared: put(f'edge377 latch14({pin(14,11)},{pin(14,1)},{v(14,d)},{v(14,q)});')
+    if not shared: put(f'assign dac={v(15,range(11,3,-1))};')
     addr=[12,11,10,9,8,7,6,5,27,26,23,25,4,28,29,3,2,30,1]
     data=[13,14,15,17,18,19,20,21]
     for u,f in files.items():

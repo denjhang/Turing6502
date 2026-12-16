@@ -1,0 +1,7 @@
+ROM/*.bin binary
+WSG10.net -text
+WSG10.json -text
+*.csv -text
+*.txt -text
+*.py -text
+*.md -text

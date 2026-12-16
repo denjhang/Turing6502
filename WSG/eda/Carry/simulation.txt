@@ -1,0 +1,34 @@
+﻿PASS 102 nets, 386 connected, 405 pins
+01 Host Interface 0 junctions OK
+02 ROM Sequencer 0 junctions OK
+03 Phase Memory 0 junctions OK
+04 Wave and DAC 0 junctions OK
+05 Analog Output 7 junctions OK
+expected failure: none late 0 wsg10_tb extra 16 U3 70 skew 16 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=614 slots=86686 samples=16253 wave_addr=256
+build\markcarry\full.sv:140: $finish called at 130030874000 (1ps)
+windows=      16253 minCS=164.000000 minData=738.000000
+ 
+expected failure: none late 0 read_tb extra 16 U3 70 skew 16 PASS readback captures=48 bus_samples=144 vectors=1360
+build\markcarry\read_tb.sv:66: $finish called at 7992700000 (1ps)
+windows=        993 minCS=164.000000 minData=738.000000
+ 
+PASS live RAM address/data and frequency readback
+expected failure: none late 16 wsg10_tb extra 16 U3 70 skew 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\markcarry\wsg10_tb.sv:140: $finish called at 22846524000 (1ps)
+windows=       2855 minCS=164.000000 minData=722.000000
+ 
+expected failure: none late 0 wsg10_tb extra 16 U3 70 skew 0 BENCH PASS 4MHz FT vectors=570 writes=57 increment=02B41 mute=OK
+FT232H replay PASS vectors=570 writes=57 including final mute
+PASS AA=70 RAM=70 writes=57 slots=15230 samples=2855 wave_addr=96
+build\markcarry\wsg10_tb.sv:140: $finish called at 22846524000 (1ps)
+windows=       2855 minCS=164.000000 minData=738.000000
+ 
+expected failure: setup slot late 16 wsg10_tb extra 16 U3 70 skew 0 FATAL: build\markcarry\wsg10_tb.sv:44: setup slot           0 U6=xx U7=xx
+       Time: 2587000  Scope: wsg10_tb
+windows=          0 minCS=9999.000000 minData=9999.000000
+ 
+PASS U8 slot 0 irrespective of carry, U13 converges after slots 0 and 1 for all binary initial feedback and two RAM bytes

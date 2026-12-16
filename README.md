@@ -1,6 +1,12 @@
 # Turing6502 · Chiptune 分支
 
-## WSG10 MARK · 4 MHz 工程测试版
+## WSG10 Carry · 4 MHz · test.2
+
+[预发布包](https://github.com/denjhang/Turing6502/releases/tag/wsg10-carry-4mhz-test.2) · [烧录和分段检查](WSG/eda/Carry/README.md) · [新版原理图](WSG/eda/Carry/WSG10.json) · [接线表](WSG/eda/Carry/pins.csv)
+
+U14 现为 TLC7524，U15 为 MCP6002。U3、U8、U12 更新。仍有上电四态仿真反例，未实测。以下 MARK 资料仅用于旧版对照。
+
+## WSG10 MARK · 4 MHz 历史版
 
 [下载预发布包](https://github.com/denjhang/Turing6502/releases/tag/wsg10-mark-4mhz-test.1) · [五页原理图](WSG/eda/MARK/WSG10.json) · [逐脚接线](WSG/eda/MARK/pins.csv) · [烧录说明](WSG/eda/MARK/README.md) · [仿真记录](WSG/eda/MARK/simulation.txt)
 
