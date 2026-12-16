@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三声部相位累加怎样验算</title><link rel="stylesheet" href="../style.css">
+<body><header><nav><a href="../course/目录.html">TTL / CPU</a>
+<a href="../course/逐项评估.html">逐项评估</a><a href="../course/计算器.html">ZX 48K</a>
+<a href="../psg/README.html">TTL / 音源</a><a href="../psg/实板规模与验收.html">实板与时基</a><a href="相位累加.md">Markdown</a></nav></header>
+<main><article><h1>三声部相位累加怎样验算</h1>
+<p><a href="实测边界.html">实测边界</a> · <a href="验收标准.html">验收标准</a> · <a href="../../WSG/flash/pack.py">查表生成器</a> · <a href="../../WSG/test_phase.py">独立检查</a></p>
+<p>结论是算法通过软件核对，现有板图不通过装配验收。前一代多片 161 已有分频、寻址和换波形的实板证据。新设计每一轮要读 SRAM、跨片传递进位、写回相位，还要与主机交接总线。数字结果正确只覆盖其中的逻辑关系。</p>
+<h2>相位和音高</h2>
+<p>设每个声部每轮更新一次，更新率为 F，相位宽度为 N 位，频率字为 K。相位加 K 后只保留低 N 位。每秒平均绕行 F × K ÷ 2ᴺ 圈。波形的 32 个点用新相位最高五位选取。允许跨点和重复同一点，所以用整数算相位依然可以得到小于一个采样点的平均步幅。</p>
+<div class="scroll"><table>
+<tr><th>声部</th><th>相位槽位，十六进制</th><th>波形与音量槽</th><th>位宽</th><th>每轮 96 拍，主频 4 MHz 时的最小步距</th></tr>
+<tr><td>1</td><td>0–4</td><td>5</td><td>20 位</td><td>0.03974 Hz</td></tr>
+<tr><td>2</td><td>6–9</td><td>A</td><td>16 位</td><td>0.63578 Hz</td></tr>
+<tr><td>3</td><td>B–E</td><td>F</td><td>16 位</td><td>0.63578 Hz</td></tr>
+</table></div>
+<p>以第一声部为例，0x0FFFF 加 1 应得到 0x10000。四个低位槽同时由 F 变 0，进位必须传至第五个槽。0xFFFFF 加 1 应回到 0，下一个声部不能多加 1。即使最终有声音，进位错一个槽也可能让音高或音色随时间漂移。</p>
+<h2>先看每一次查表</h2>
+<p>U6 读一个 SRAM 字节，低四位为相位，高四位为频率增量。无主机写时，U6 输出的高四位必须原样保持，低四位等于相位、增量和进位之和的低四位。U7 同时给出和与进位。声部起始槽 0、6、B 忽略传来的旧进位。U8 保存上次和的最高位，与最后的四位和构成五位波形索引。</p>
+<p>在干净目录中生成镜像后运行 python WSG/test_phase.py。检查器用完整整数加法和原始 1M 的字节作为独立参考，直接读取生成后的 U6 和 U7 文件。软件例子 demo/rom_voice.py 只示范一张表分段运算，与这里的 WSG 镜像分开。</p>
+<div class="scroll"><table>
+<tr><th>检查</th><th>覆盖</th><th>本次结果</th></tr>
+<tr><td>U6 写回与 U7 加法</td><td>13 个算术槽 × 2 种进位 × 256 种 SRAM 字节 × 32 种前序索引</td><td>212992 组通过</td></tr>
+<tr><td>宽相位对照</td><td>8 个边界向量与 4096 个固定种子向量，各推进 3 帧</td><td>12312 帧所有 SRAM 字节、地址、波形码与音量相同</td></tr>
+<tr><td>波形地址</td><td>每声部各 8 页 × 32 点</td><td>三个声部各 256/256</td></tr>
+<tr><td>错误注入</td><td>只在内存翻转 U6 地址 0 的最低位</td><td>比较器检出差异，磁盘文件未改动</td></tr>
+<tr><td>独立总线仿真</td><td><a href="../../WSG/test_read.py">读回脚本</a> 送入 2337 个向量，每次捕获读三次，共 112 次捕获</td><td>4 MHz 和目标档模拟均通过，第三帧篡改一位可检出</td></tr>
+</table></div>
+<p>无主机写的分段检查不覆盖并发写入。并发和换向由另一套总线测试检查。两套结果都来自仿真，未连接实际 FT232H。不能从这些结果推定真实器件上电状态、速度、接触电阻或线间耦合。</p>
+<h2>上板前最有价值的下一步</h2>
+<p>先验证一条能读回的相位通路。对 0x0000F、0x000FF、0x00FFF、0x0FFFF、0xFFFFF 各加 1，逐拍比较写回字节和进位。第二、三声部同时设不同的频率字，检查跨声部污染。暂停后读两轮 16 字节，再单步三帧比对 48 字节。频率字、音量与波形号应保持，读取本身不能写 RAM。</p>
+<p>布线后同时看时钟接收端、SRAM /OE 和 /WE、U8 锁存沿、数据有效区及桥换向。先按 4 MHz 算，再单独核 9.216 MHz。逐条加入实物速度等级、线长、铜夹及负载、电源扰动和量测误差。任何接收端没有正裕量、误写、争用或冷启动不可恢复，都不进入整板接线。</p></article></main></body></html>

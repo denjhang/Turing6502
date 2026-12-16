@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分立 TTL 音源实板档案</title><link rel="stylesheet" href="../style.css">
+<body><header><nav><a href="../course/目录.html">TTL / CPU</a>
+<a href="../course/逐项评估.html">逐项评估</a><a href="../course/计算器.html">ZX 48K</a>
+<a href="../psg/README.html">TTL / 音源</a><a href="../psg/实板规模与验收.html">实板与时基</a><a href="README.md">Markdown</a></nav></header>
+<main><article><h1>分立 TTL 音源实板档案</h1>
+<p><a href="实板规模与验收.html">实板规模、时基与验收</a> · <a href="资料核对.html">旧库逐份核对</a> · <a href="硬件与控制.html">芯片、版本与上位机</a> · <a href="声音复核.html">声音复核与槽位分析</a> · <a href="index/sources.csv">资料哈希</a> · <a href="index/map.csv">视频与资料对应表</a></p>
+<p>28 条 1080p 录像，共 21 分 43.1 秒，426.9 MiB。编号沿用合集顺序，01 最新，28 最早。时间取发布记录。</p>
+<p>查表波形能直接对到 rev.d。最后一轮 PCM 实验记录到 rev.e3，视频不能证明 e2 双模式已经跑通。作者确认的硬件范围是 CJMCU FT232H 桥接、多片 161 分频和寻址、SST39SF010 / 040 存波形、7524 输出。</p>
+<p>从 <a href="notes/07.html">07 同音换波</a>、<a href="notes/06.html">06 脉宽</a>、<a href="notes/10.html">10 多板全景</a>、<a href="notes/03.html">03 实物丝印</a> 和 <a href="notes/25.html">25 简谱</a> 开始。</p>
+<p><a href="frames/10-30.72.jpg"><img src="frames/10-30.72.jpg" alt="全景" loading="lazy"></a></p>
+<div class="scroll"><table>
+<tr><th>编号</th><th>独立笔记</th><th>媒体</th><th>对应程度</th></tr>
+<tr><td>01</td><td><a href="notes/01.html">分立TTL PCM 程控鼓机 Demo 3</a></td><td><a href="https://www.bilibili.com/video/BV1qgN66xEvs/">原视频</a></td><td>同日实验记录</td></tr>
+<tr><td>02</td><td><a href="notes/02.html">分立TTL PCM 程控鼓机 Demo 2</a></td><td><a href="https://www.bilibili.com/video/BV1qgN66xE4o/">原视频</a></td><td>听音与时序对照</td></tr>
+<tr><td>03</td><td><a href="notes/03.html">分立TTL PCM 程控鼓机 Demo 1</a></td><td><a href="https://www.bilibili.com/video/BV197N66DE4K/">原视频</a></td><td>器件特写与录音</td></tr>
+<tr><td>04</td><td><a href="notes/04.html">分立TTL WSG 快速波形切换测试2</a></td><td><a href="https://www.bilibili.com/video/BV1GyN86pEg6/">原视频</a></td><td>终端直接对应 rev.d</td></tr>
+<tr><td>05</td><td><a href="notes/05.html">分立TTL WSG 快速波形切换测试</a></td><td><a href="https://www.bilibili.com/video/BV13yN86pEUj/">原视频</a></td><td>同场景对照</td></tr>
+<tr><td>06</td><td><a href="notes/06.html">分立TTL WSG 占空比调整测试</a></td><td><a href="https://www.bilibili.com/video/BV1ayN86pEJT/">原视频</a></td><td>终端与字节对应</td></tr>
+<tr><td>07</td><td><a href="notes/07.html">分立TTL WSG 波形切换测试</a></td><td><a href="https://www.bilibili.com/video/BV1y5Nt6NEx3/">原视频</a></td><td>终端、频谱、ROM 对照</td></tr>
+<tr><td>08</td><td><a href="notes/08.html">分立TTL PSG 4bit 锯齿波合成测试</a></td><td><a href="https://www.bilibili.com/video/BV13WNQ6jEiX/">原视频</a></td><td>结构候选 rev.a</td></tr>
+<tr><td>09</td><td><a href="notes/09.html">分立TTL PSG 4bit 三角波合成测试</a></td><td><a href="https://www.bilibili.com/video/BV1aWNQ6jEWd/">原视频</a></td><td>结构候选 rev.b</td></tr>
+<tr><td>10</td><td><a href="notes/10.html">Discrete TTL PSG3 - Music &amp; Rhythm</a></td><td><a href="https://www.bilibili.com/video/BV19UMa6ME2T/">原视频</a></td><td>命令直接对应 v0.4</td></tr>
+<tr><td>11</td><td><a href="notes/11.html">Discrete TTL PSG2 - Music &amp; Rhythm</a></td><td><a href="https://www.bilibili.com/video/BV19SMa6qEjc/">原视频</a></td><td>标题 PSG2，实际命令 v0.4</td></tr>
+<tr><td>12</td><td><a href="notes/12.html">Discrete TTL PSG - LFSR Noise Sweep</a></td><td><a href="https://www.bilibili.com/video/BV1SZMa6wEbR/">原视频</a></td><td>界面对应，版本未唯一确定</td></tr>
+<tr><td>13</td><td><a href="notes/13.html">分立TTL PSG LFSR噪音 编程控制</a></td><td><a href="https://www.bilibili.com/video/BV1kKMb6gEtG/">原视频</a></td><td>终端直接对应 v0.3</td></tr>
+<tr><td>14</td><td><a href="notes/14.html">自制分立TTL PSG 软件控制 音色/占空比切换</a></td><td><a href="https://www.bilibili.com/video/BV1yuMc6eEpc/">原视频</a></td><td>终端直接对应 v0.3</td></tr>
+<tr><td>15</td><td><a href="notes/15.html">自制分立TTL PSG 软件控制 噪音频率切换</a></td><td><a href="https://www.bilibili.com/video/BV16EMc6tEa4/">原视频</a></td><td>界面与曲库对应</td></tr>
+<tr><td>16</td><td><a href="notes/16.html">自制分立TTL PSG 占空比/音色/噪音 软件控制切换</a></td><td><a href="https://www.bilibili.com/video/BV16EMc6tEjy/">原视频</a></td><td>同期实物对照</td></tr>
+<tr><td>17</td><td><a href="notes/17.html">分立TTL PSG 白噪实验</a></td><td><a href="https://www.bilibili.com/video/BV1t8Tn6ZEop/">原视频</a></td><td>早期实物</td></tr>
+<tr><td>18</td><td><a href="notes/18.html">分立TTL PSG 音色切换 3</a></td><td><a href="https://www.bilibili.com/video/BV1U8Tn6ZEPb/">原视频</a></td><td>早期实物</td></tr>
+<tr><td>19</td><td><a href="notes/19.html">分立TTL PSG 音色切换 2</a></td><td><a href="https://www.bilibili.com/video/BV1yBTn6pEeq/">原视频</a></td><td>早期实物</td></tr>
+<tr><td>20</td><td><a href="notes/20.html">分立TTL PSG 音色切换</a></td><td><a href="https://www.bilibili.com/video/BV1NBTn6WEjJ/">原视频</a></td><td>早期实物</td></tr>
+<tr><td>21</td><td><a href="notes/21.html">分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制</a></td><td><a href="https://www.bilibili.com/video/BV1zrTz6AEqb/">原视频</a></td><td>终端与曲谱对应 v0.2</td></tr>
+<tr><td>22</td><td><a href="notes/22.html">分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制</a></td><td><a href="https://www.bilibili.com/video/BV1fkTz6aEnd/">原视频</a></td><td>曲谱和录音对应</td></tr>
+<tr><td>23</td><td><a href="notes/23.html">分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制</a></td><td><a href="https://www.bilibili.com/video/BV1zkTz6aETC/">原视频</a></td><td>终端与曲谱对应</td></tr>
+<tr><td>24</td><td><a href="notes/24.html">分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制</a></td><td><a href="https://www.bilibili.com/video/BV1dSTz6oEhL/">原视频</a></td><td>终端与曲谱对应</td></tr>
+<tr><td>25</td><td><a href="notes/25.html">分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制</a></td><td><a href="https://www.bilibili.com/video/BV1vQTz6xE53/">原视频</a></td><td>命令和曲谱直接对应</td></tr>
+<tr><td>26</td><td><a href="notes/26.html">Discrete TTL PSG Demo 2</a></td><td><a href="https://www.bilibili.com/video/BV1FkT86rE9Q/">原视频</a></td><td>曲库候选</td></tr>
+<tr><td>27</td><td><a href="notes/27.html">全球首款分立 5片TTL PSG 音准音阶测试</a></td><td><a href="https://www.bilibili.com/video/BV1sATw6eEKj/">原视频</a></td><td>节奏对应脚本候选</td></tr>
+<tr><td>28</td><td><a href="notes/28.html">全国首款自制分立TTL PSG原型测试</a></td><td><a href="https://www.bilibili.com/video/BV1GtTw67Eh2/">原视频</a></td><td>画面有接线文档</td></tr>
+</table></div></article></main></body></html>

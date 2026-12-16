@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04　分立TTL WSG 快速波形切换测试2</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="04.md">Markdown</a></nav></header>
+<main><article><h1>04　分立TTL WSG 快速波形切换测试2</h1>
+<p><a href="03.html">上一条</a>　<a href="../README.html">合集</a>　<a href="05.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV1GyN86pEg6/">原视频</a></p>
+<p>2026-07-15　·　BV1GyN86pEg6　·　23.24 s　·　1080 × 1920</p>
+<p>终端直接对应 rev.d · WSG · 快速换页 Ⅱ</p>
+<h2>rev.d 波表　·　19 片 IC　·　约 220 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>0–9 秒是屏幕，10–12 秒穿过键盘，13 秒后左右扫过高低不一的线束。几排芯片间能见明显空孔带。</td></tr>
+<tr><td>上位机</td><td>拍到 PSG3 v0.5 rev.d 横幅及从旧工作目录启动的路径。0x8B 处于连续换页区，历史输出不能当作当前控制值。</td></tr>
+<tr><td>外设与时钟</td><td>键盘、显示器、桌面线缆、板上供电区。没有可连续追到端点的音频输出线。</td></tr>
+<tr><td>对应硬件</td><td>共用前端按两片 373、04、三片 08 和地址 374 计七片。第 7 页再加三片数据 374、3×161 分频、00 重装、2×161 指针、一片 SST Flash 和 2×7524。图纸 040，实物可能用 010。 对应总线为 C0–7 分时送地址和数据，D4–7 分别为 A0、/WR、/RST、/CS。</td></tr>
+<tr><td>接线估计</td><td>第 1＋7 页共 316 个端点、95 张网，折算 221 个连接，其中电源地 74 个。旧文字表另有 74、273 等差异。按第 7 页及 256 点驱动解释，不能借用 d2 的 64 点 RTL。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>片头短暂环境声后有一阵上冲的粗声，3–9 秒从短音变成持续音并掠过很尖的音色。10–17 秒再来一轮，18 秒以后延长的亮音变粗，尾声又转为断续。</p>
+<p><a href="../full/04.csv">逐秒音频与画面变化</a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.5/host/psg3_rev_d_test.py.txt">psg3_rev_d_test.py</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.5/docs/wiring-table-bus.md.txt">wiring-table-bus.md</a> · <a href="../ref/0.5/docs/bus-write-timing.md.txt">bus-write-timing.md</a> · <a href="../ref/0.5/docs/wiring-table-rev-d.md.txt">wiring-table-rev-d.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.5/host/gen_rev_d_rom.py.txt">gen_rev_d_rom.py</a> · rev_d_wavetable.bin（本地归档） · SCH_PSG4-v0.52_2026-07-15.json（本地归档）</td></tr>
+<tr><td>图纸、网表与器件资料</td><td><a href="../frames/sch1.png">sch1.png</a> · <a href="../frames/sch7.png">sch7.png</a> · Schematic_PSG4-v0.52_2026-07-15.pdf（本地归档） · <a href="../ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt">rev.e-PCM_2026-07-15.net</a></td></tr>
+<tr><td>实验及分析记录</td><td><a href="../ref/0.5/docs/wavetable-rev-d-list.md.txt">wavetable-rev-d-list.md</a> · <a href="../index/pages.csv">pages.csv</a> · <a href="../index/pins.csv">pins.csv</a> · <a href="../index/wave.csv">wave.csv</a></td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV1GyN86pEg6/?t=1">1.20 秒</a>　终端保留多次运行记录，工作目录为 v0.4，启动路径指向 v0.5。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1GyN86pEg6/?t=4">4.80 秒</a>　当前行 A0、27.50 Hz、音量 15、0x8B 谐波 46。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1GyN86pEg6/?t=18">18.00 秒</a>　镜头从屏幕移到多板实物，右侧空孔区被长线跨过。</h3>
+<h2>听到什么</h2>
+<p>低音基底上的泛音快速变化。4.8 秒中心窗最强峰约 278.7 Hz，不在 27.5 Hz 的基频位置。</p>
+<h2>与旧库对照</h2>
+<p>读最后一行，避免拿已退出那轮的 G#2 和 0xA4 对音。按 A0 计算 P=0xDC8，三个寄存器目标 C8 DF 8B。页起点 0x8B00。</p>
+<p>快速换页期间同一个 240 ms 窗可能覆盖多页，分析也排除了 50 Hz 以下的主峰。这帧能确定选页命令含义，无法从录音独立锁定第 8B 页。</p>
+<p><a href="../listen/d8B.wav">ROM 页 8B 理想试听</a> · 按驱动分频合成两秒，图为一周期的原始 256 个字节。</p>
+<p><a href="../frames/d8B.png"><img src="../frames/d8B.png" alt="8B" loading="lazy"></a></p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -23.54 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/04_s.png"><img src="../frames/04_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="03.html">上一条</a>　<a href="../README.html">合集</a>　<a href="05.html">下一条</a></p></article></main></body></html>

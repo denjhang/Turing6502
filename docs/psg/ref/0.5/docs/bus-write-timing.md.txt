@@ -1,0 +1,251 @@
+# PSG3 FT232H 总线写入时序规范
+
+> ⭐ **核心铁律**: 所有 A0/CS 跳变必须在 WR=0 期间, WR 上升沿只在 A0/CS 稳定后给出.
+> v0.4 验证稳定 (2026-07-07 修复频率抖动 + 占空比失效 bug 后定的).
+> rev.d/d2/e 全部遵守此时序.
+>
+> 本文档记录正确时序 + 常见错误 + 驱动实现要点.
+
+---
+
+## 一、总线信号
+
+```
+FT232H D 口 (控制):
+  D4 = A0    (地址/数据选择: 0=地址相, 1=数据相)
+  D5 = /WR   (写脉冲, 低有效, 上升沿锁存)
+  D6 = /RST  (复位, 低有效, 运行时=1)
+  D7 = /CS   (片选, 低有效, 事务期间=0, 空闲=1)
+
+FT232H C 口 (数据):
+  C0-C7 = D0-D7 数据总线 (地址或数据, 分时复用)
+```
+
+---
+
+## 二、锁存触发条件 (关键!)
+
+接口层用 HC374 (上升沿锁存) + HC08 (地址译码):
+
+```
+addr_cp     = NOT(CS) AND NOT(A0) AND WR    → 上升沿锁存地址到接口层
+data_strobe = NOT(CS) AND A0     AND WR    → 上升沿锁存数据到被选中的 reg
+```
+
+**任何让 addr_cp / data_strobe 从 0→1 的跳变都会锁存!**
+
+### 危险跳变分析
+
+| 信号 | WR=0 时跳变 | WR=1 时跳变 |
+|------|-----------|-----------|
+| A0 0→1 | data_strobe = NOT(CS) AND 1 AND 0 = **0** (安全) | data_strobe = NOT(CS) AND 1 AND 1 = **可能 1** (误锁存!) |
+| CS 1→0 | addr_cp = 0 AND NOT(A0) AND 0 = **0** (安全) | addr_cp = 0 AND NOT(A0) AND 1 = **可能 1** (误锁存!) |
+| WR 0→1 | addr_cp / data_strobe 取决于 A0/CS 当前值 (**唯一合法锁存**) | — |
+
+**结论**: A0 和 CS 的跳变**必须**在 WR=0 时进行. WR 上升沿 (0→1) 是唯一合法的锁存触发.
+
+---
+
+## 三、正确时序 (一次完整 _bus_write 事务)
+
+```
+空闲态: CS=1, A0=0, WR=1 → addr_cp=0, data_strobe=0 (无锁存)
+
+第 0 步: WR=0 (CS=1, A0=0 仍)
+  → addr_cp = 0 AND 1 AND 0 = 0 (安全)
+
+第 1 步: CS=0 (WR=0 期间, CS 跳变安全)
+  → addr_cp = 1 AND 1 AND 0 = 0 (安全, WR=0)
+
+第 2 步: C 口 = 地址 (总线更新, 不锁存)
+
+第 3 步: A0=0 稳定 (WR=0, 不跳变)
+
+第 4 步: WR↑ (0→1) → addr_cp = 1 AND 1 AND 1 = **1 上升沿 → 锁存地址** ✅
+  (此时 CS=0, A0=0, WR=1, 地址已稳定 → 锁到正确地址)
+
+第 5 步: WR=0 (准备下一拍)
+
+第 6 步: C 口 = 数据 (总线更新)
+
+第 7 步: A0=1 (WR=0 期间, A0 跳变安全)
+  → data_strobe = 1 AND 1 AND 0 = 0 (安全, WR=0)
+
+第 8 步: WR↑ (0→1) → data_strobe = 1 AND 1 AND 1 = **1 上升沿 → 锁存数据** ✅
+  (此时 CS=0, A0=1, WR=1, 数据已稳定 → 锁到正确 reg)
+
+第 9 步: WR=0 (准备结束)
+
+第 10 步: CS=1 (WR=0 期间, CS 跳变安全)
+  → addr_cp = 0 (安全)
+
+第 11 步: A0=0, WR=1 (回到空闲态)
+```
+
+### 时序图
+
+```
+CS  ‾‾‾‾‾‾‾‾‾‾‾‾‾╲___...________________╱‾‾‾‾‾‾‾‾
+A0  ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾╱‾‾‾‾╲‾‾‾‾‾‾
+WR  ‾‾‾‾‾‾‾‾‾‾‾╲___╱‾‾╲___...___╱‾‾╲___╱‾‾‾‾‾‾‾‾
+                   ↑ 锁地址        ↑ 锁数据
+C口 [      地址      ][      数据      ][         ]
+```
+
+---
+
+## 四、常见错误 (已修复, 勿重犯)
+
+### 错误 1: A0 在 WR=1 时跳变
+
+```python
+# 错误: A0 跳变时 WR=1 → data_strobe 0→1 误锁存
+buf += cmd_d(RST | M_A0 | M_WR)   # 同时 A0=1 和 WR=1! A0 跳变触发误锁存
+```
+
+**正确**: 先 WR=0, 再 A0=1, 再 WR↑:
+```python
+buf += cmd_d(RST | M_A0)          # A0=1 (WR=0 期间, 安全)
+buf += cmd_d(RST | M_A0 | M_WR)   # WR↑ (A0 已稳定, 唯一合法锁存)
+```
+
+### 错误 2: CS 在 WR=1 时跳变
+
+```python
+# 错误: CS 跳变时 WR=1 → addr_cp 0→1 误锁存
+buf += cmd_d(RST | M_CS | M_WR)   # CS 和 WR 同时跳变! CS 跳变触发误锁存
+```
+
+**正确**: 先 WR=0, 再 CS=1:
+```python
+buf += cmd_d(RST | M_A0)          # WR=0
+buf += cmd_d(RST | M_CS | M_A0)   # CS=1 (WR=0 期间, 安全)
+buf += cmd_d(RST | M_CS | M_WR)   # WR=1 (CS 已稳定)
+```
+
+### 错误 3: 只写单个 reg 时不更新相关 reg
+
+reg4 = period_hi<<4 | vol. 改 period 时 reg4 高 4 位也变, **必须重写 reg4**.
+```python
+# 错误: 改 period 只写 reg3, 忘了 reg4 高位也变
+bus_write(0x08, period_lo)   # reg3 改了
+# reg4 高 4 位还是旧 period_hi → 频率错!
+
+# 正确: 改 period 要写 reg3 + reg4
+bus_write(0x08, period_lo)   # reg3
+bus_write(0x10, (period_hi<<4)|vol)   # reg4 (高 4 位 = 新 period_hi)
+```
+
+### 错误 4: 退出不拉 RST
+
+```python
+# 错误: close() 只写 vol=0, 不拉 RST
+bus_write(0x10, vol=0)   # 软件静音
+dev.close()              # 引脚跳变 → 可能冒音!
+
+# 正确: 先软件静音, 再 RST 拉低按住计数器 + CS 拉高禁锁存
+bus_write(0x08, 0xFF)    # 最低频
+bus_write(0x10, vol=0)   # 静音
+self._d = CS=1, RST=0    # RST 按住 (物理静音), CS 禁锁存
+sleep(20ms)              # 等 RST 生效
+dev.close()              # 引脚跳变不会冒音 (计数器被按住, 锁存器不响应)
+```
+
+---
+
+## 五、驱动实现要点
+
+### 1. 只写变化的 reg (不需要保险全写)
+
+v0.4 不需要全写, 时序对就稳定. rev.d 同理:
+```python
+set_period(p12):  if p12 变了 → 写 reg3 + reg4
+set_vol(vol):     if vol 变了 → 写 reg4
+set_wave(sel):    if sel 变了 → 写 reg5
+```
+状态跟踪 `_cur_period12/_cur_vol/_cur_wave`, 没变就不写.
+
+### 2. 不需要延时/空写
+
+USB 往返 (dev.write 之间) 天然 ~1-2ms, 远大于 YM2413 的 100µs 要求.
+MPSSE 批量命令在 FT232H 内部执行是 µs 级, 但一次 dev.write 发出一批, 下一次 dev.write 要等 USB 往返.
+
+### 3. 启动初始化 (init_all)
+
+第一次必须强制写全部 reg (状态跟踪是 None, 不判断变化):
+```python
+init_all(period, vol, wave):
+    _cur_period12 = period; _cur_vol = vol; _cur_wave = wave
+    bus_write(reg3); bus_write(reg4); bus_write(reg5)
+```
+
+### 4. 退出清理 (close)
+
+```python
+close():
+    bus_write(reg3, 0xFF)              # 最低频
+    bus_write(reg4, period_hi|0)       # vol=0
+    D口 = CS=1, RST=0                  # RST 按住计数器, CS 禁锁存
+    C口 = 0                            # 数据总线清零
+    sleep(20ms)                        # 等 RST 生效
+    dev.close()
+```
+
+### 5. Ctrl+C 安全
+
+```python
+try:
+    while ... (主循环)
+except KeyboardInterrupt:
+    print("Ctrl+C")
+finally:
+    psg.close()   # q/ESC 或 Ctrl+C 都走 close
+```
+
+---
+
+## 六、Python 实现参考 (rev.d)
+
+```python
+def _bus_write(self, addr, data):
+    M_A0, M_WR, M_RST, M_CS = 1<<4, 1<<5, 1<<6, 1<<7
+    RST = M_RST
+    buf = bytearray()
+    buf += self._cmd_d(RST)                    # WR=0 (CS=1,A0=0 仍)
+    buf += self._cmd_d(RST)                    # CS=0 (WR=0 期间, 安全)
+    buf += self._cmd_c(addr)                   # C 口 = 地址
+    buf += self._cmd_d(RST)                    # A0=0 稳定
+    buf += self._cmd_d(RST | M_WR)             # WR↑ 锁地址
+    buf += self._cmd_d(RST)                    # WR=0
+    buf += self._cmd_c(data)                   # C 口 = 数据
+    buf += self._cmd_d(RST | M_A0)             # A0=1 (WR=0 期间, 安全)
+    buf += self._cmd_d(RST | M_A0 | M_WR)      # WR↑ 锁数据
+    buf += self._cmd_d(RST | M_A0)             # WR=0
+    buf += self._cmd_d(RST | M_CS | M_A0)      # CS=1 (WR=0 期间, 安全)
+    buf += self._cmd_d(RST | M_CS | M_WR)      # A0=0, WR=1 (空闲)
+    self.dev.write(bytes(buf))
+    self._d = RST | M_CS | M_WR
+```
+
+> MPSSE 命令: `_cmd_d(val)` = `0x80 val 0xFF` (写 D 口), `_cmd_c(val)` = `0x82 val 0xFF` (写 C 口).
+> 批量打包一次 dev.write 发出, FT232H 按顺序执行 (µs 级).
+
+---
+
+## 七、验证标准
+
+驱动写好后, 验证:
+1. **快速连写不丢**: 连续写 reg5 (切波形) 100 次, 每次都能锁存 (不无声/跑调)
+2. **改 vol 不影响 period**: set_vol 后音高不变
+3. **改 period 不影响 vol**: set_period 后音量不变
+4. **改 wave 不影响 period/vol**: set_wave 后音高音量不变
+5. **退出干净**: q/ESC/Ctrl+C 都静音, 不冒音
+6. **启动正常**: init_all 后立即出声, 无残留噪音
+
+---
+
+## 八、历史教训
+
+- **2026-07-07 (v0.4)**: 修复 A0 在 WR=1 时跳变导致的频率抖动 + 占空比失效. 定下"A0/CS 跳变在 WR=0"铁律.
+- **2026-07-14 (rev.d)**: 切波形有时无声 → 原因: 只写 reg5 但 reg3/4 被误锁存破坏. 修复: reg4 = period_hi|vol, 改 period 要重写 reg4.
+- **2026-07-14 (rev.d)**: 退出冒音 → 原因: close() 只写 vol=0, dev.close() 引脚跳变冒音. 修复: RST 拉低 + CS 拉高.

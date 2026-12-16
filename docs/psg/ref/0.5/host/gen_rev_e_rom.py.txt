@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+# gen_rev_e_rom.py — PSG3 v0.5 rev.e 波形+PCM ROM 生成
+#
+# 输出: rev_e_rom.hex (128K, 烧 SST39SF010)
+# 每槽 8K = 8192 字节, 16 槽 = 128K
+#
+# 布局 (rev.e: sel 4 位 → A13-16, 每槽 8K):
+#   sel=0x00-0x0F (0x00000-0x07FFF, 波形模式用 256 点, 采样模式用 8K):
+#     波形模式: 每槽前 256 字节 = 波形, 其余不用
+#     采样模式: 整个 8K = PCM 采样
+#
+# rev.e 双模式:
+#   mode=0 (波形): A8-12=0, A0-7 步进 256 点, sel 选波形 (前 256 字节)
+#   mode=1 (采样): A0-12 步进 8K, sel 选采样槽 (整个 8K)
+#
+# 16 槽分配:
+#   0x00-0x09: 波形 (sine/tri/saw/rsaw/sq50 + wt.c + pacman, 波形模式用)
+#   0x0A-0x0F: (可作波形或采样, 看软件 mode)
+#   实际: 同一 sel 两模式共享 8K 区, mode 区分读 256 还是 8K
+#
+# 本脚本:
+#   每槽前 256 字节 = 波形 (mode=0 读这段)
+#   每槽 256-8191 = PCM 采样尾部 (mode=1 读整个 8K)
+#   鼓声/乐器: 前 256 字节放波形(波形模式用), 0-8191 放 PCM(采样模式用)
+#
+# 简化: 每槽独立, 前 256 波形, 全 8K 采样.
+
+import math
+import sys
+import wave
+import os
+import struct
+
+SLOT_SIZE = 8192      # 每槽 8K
+WAVE_POINTS = 256     # 波形模式 256 点
+NUM_SLOTS = 16        # 16 槽
+TARGET_RATE = 8000    # PCM 重采样到 8kHz
+
+def clamp(v, lo=0, hi=255):
+    return max(lo, min(hi, int(round(v))))
+
+# ============================================================
+# 波形生成 (前 256 字节, mode=0 读)
+# ============================================================
+def w_sine():
+    return [clamp(128 + 127 * math.sin(2*math.pi*i/WAVE_POINTS)) for i in range(WAVE_POINTS)]
+
+def w_triangle():
+    return [clamp(255 * (1 - abs(2*(i/WAVE_POINTS) - 1))) for i in range(WAVE_POINTS)]
+
+def w_saw():
+    return [clamp(i * 255 / WAVE_POINTS) for i in range(WAVE_POINTS)]
+
+def w_rsaw():
+    return [clamp(255 - i * 255 / WAVE_POINTS) for i in range(WAVE_POINTS)]
+
+def w_pulse(duty_n):
+    return [255 if i < duty_n else 0 for i in range(WAVE_POINTS)]
+
+def w_square50():
+    return w_pulse(128)
+
+# wt.c sine 变体 (128 点 → 256 插值)
+def from_wt_signed(signed_128):
+    norm = [v / 31.0 for v in signed_128]
+    out = []
+    for i in range(WAVE_POINTS):
+        pos = i * 128 / 256
+        idx0 = int(pos) % 128
+        idx1 = (idx0 + 1) % 128
+        frac = pos - int(pos)
+        val = norm[idx0] * (1 - frac) + norm[idx1] * frac
+        out.append(clamp(128 + 127 * val))
+    return out
+
+def _sine128(amp=31):
+    return [round(amp * math.sin(2*math.pi*i/128)) for i in range(128)]
+
+def _halfsin128():
+    return [v if v >= 0 else 0 for v in _sine128()]
+
+def _abssin128():
+    return [abs(v) for v in _sine128()]
+
+# pacman 32 点 → 256 插值
+def expand_32_to_256(wave32):
+    out = []
+    for i in range(WAVE_POINTS):
+        pos = i * 32 / 256
+        idx0 = int(pos) % 32
+        idx1 = (idx0 + 1) % 32
+        frac = pos - int(pos)
+        val = wave32[idx0] * (1 - frac) + wave32[idx1] * frac
+        out.append(clamp(val))
+    return out
+
+# 16 种波形 (对应 sel 0x00-0x0F, 波形模式)
+WAVEFORMS = [
+    ('sine',        w_sine()),
+    ('triangle',    w_triangle()),
+    ('saw',         w_saw()),
+    ('rsaw',        w_rsaw()),
+    ('square50',    w_square50()),
+    ('pulse25',     w_pulse(64)),
+    ('pulse12',     w_pulse(32)),
+    ('wt.sin',      from_wt_signed(_sine128())),
+    ('wt.halfsin',  from_wt_signed(_halfsin128())),
+    ('wt.abssin',   from_wt_signed(_abssin128())),
+    ('pacman.sine', expand_32_to_256([int(8 + 7 * math.sin(2*math.pi*i/32)) for i in range(32)])),
+    ('pacman.tri',  expand_32_to_256([min(i, 31-i) for i in range(32)])),
+    ('pacman.saw',  expand_32_to_256([i for i in range(32)])),
+    ('pacman.step4',expand_32_to_256([int(i/8) for i in range(32)])),
+    ('pulse75',     w_pulse(192)),
+    ('pulse37',     w_pulse(96)),
+]
+
+
+# ============================================================
+# PCM 采样加载 (8K/槽, mode=1 读)
+# ============================================================
+PCM_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'pcm')
+
+PCM_SOURCES = [
+    # (文件相对路径, 名称, 是否循环)
+    ('drum/2608_BD.WAV',   'BD (底鼓)',     False),
+    ('drum/2608_SD.WAV',   'SD (军鼓)',     False),
+    ('drum/2608_HH.WAV',   'HH (踩镲)',     False),
+    ('drum/2608_TOM.WAV',  'TOM (嗵鼓)',    False),
+    ('drum/2608_RIM.WAV',  'RIM (边击)',    False),
+    ('drum/2608_TOP.WAV',  'TOP (踩镲开)',  False),
+    ('ins/01_piano.wav',   'Piano (钢琴)',  True),
+    ('ins/02_slapbass.wav','SlapBass (贝斯)', True),
+    ('ins/04_oboe.wav',    'Oboe (双簧管)', True),
+    ('ins/05_trumpet.wav', 'Trumpet (小号)', True),
+    ('ins/08_strings.wav', 'Strings (弦乐)', True),
+    ('ins/09_harp.wav',    'Harp (竖琴)',   True),
+    ('ins/10_guitar.wav',  'Guitar (吉他)', True),
+    ('ins/03_shakuhachi.wav','Shakuhachi (尺八)', True),
+    ('ins/06_blow.wav',    'Blow (吹管)',   True),
+    ('ins/07_oboe2.wav',   'Oboe2',         True),
+]
+
+def load_wav_pcm(filepath, target_rate=TARGET_RATE, target_len=SLOT_SIZE, loop=False):
+    """加载 WAV, 重采样到 target_rate, 转无符号 8-bit, 截断/填充到 target_len."""
+    w = wave.open(filepath)
+    rate = w.getframerate()
+    n_channels = w.getnchannels()
+    sampwidth = w.getsampwidth()
+    n_frames = w.getnframes()
+    raw = w.readframes(n_frames)
+    w.close()
+
+    # 解码 16-bit 有符号 → float (-1..1)
+    if sampwidth == 2:
+        samples = struct.unpack(f'<{n_frames}h', raw)
+    elif sampwidth == 1:
+        samples = struct.unpack(f'<{n_frames}B', raw)
+        samples = [s - 128 for s in samples]
+    else:
+        samples = [0] * n_frames
+
+    # 多声道取第 0 声道
+    if n_channels > 1:
+        samples = samples[::n_channels]
+
+    # 重采样 (线性插值, source rate → target rate)
+    ratio = target_rate / rate
+    new_len = int(len(samples) * ratio)
+    resampled = []
+    for i in range(new_len):
+        src_pos = i / ratio
+        idx0 = int(src_pos)
+        idx1 = min(idx0 + 1, len(samples) - 1)
+        frac = src_pos - idx0
+        val = samples[idx0] * (1 - frac) + samples[idx1] * frac
+        resampled.append(val)
+
+    # 归一化 16-bit 有符号 → 8-bit 无符号 (0-255, 128=静音)
+    max_abs = max(abs(v) for v in resampled) if resampled else 1
+    if max_abs == 0:
+        max_abs = 1
+    pcm = [clamp(128 + 127 * v / max_abs) for v in resampled]
+
+    # 循环: crossfade 首尾 (无缝循环)
+    if loop and len(pcm) > 100:
+        cf_len = min(64, len(pcm) // 4)
+        for i in range(cf_len):
+            # 首尾交叉淡化
+            fade_out = (cf_len - i) / cf_len
+            fade_in = i / cf_len
+            pcm[i] = clamp(pcm[i] * fade_out + pcm[-cf_len + i] * fade_in)
+        # 裁掉尾部 cf_len (已合并到头部)
+        pcm = pcm[:-cf_len]
+
+    # 截断/填充到 target_len
+    if len(pcm) >= target_len:
+        pcm = pcm[:target_len]
+    else:
+        # 不足填充静音 (128)
+        pcm = pcm + [128] * (target_len - len(pcm))
+
+    return pcm
+
+
+# ============================================================
+# 组装 16 槽 × 8K
+# ============================================================
+def build_rom():
+    rom = bytearray(SLOT_SIZE * NUM_SLOTS)   # 128K
+
+    for slot in range(NUM_SLOTS):
+        base = slot * SLOT_SIZE
+
+        # 前 256 字节: 波形 (mode=0 读)
+        wave_name, wave_data = WAVEFORMS[slot]
+        for i in range(WAVE_POINTS):
+            rom[base + i] = wave_data[i]
+
+        # 整个 8K: PCM 采样 (mode=1 读, 覆盖前 256 字节)
+        # 注意: PCM 覆盖前 256, 波形模式 mode=0 读的是前 256
+        # 但两模式互斥 (mode 选择), 不冲突
+        pcm_file, pcm_name, is_loop = PCM_SOURCES[slot]
+        pcm_path = os.path.join(PCM_DIR, pcm_file)
+        if os.path.exists(pcm_path):
+            pcm = load_wav_pcm(pcm_path, TARGET_RATE, SLOT_SIZE, loop=is_loop)
+            for i in range(SLOT_SIZE):
+                rom[base + i] = pcm[i]
+            print(f'槽 0x{slot:02X} ({wave_name:14s} / PCM {pcm_name:18s}): '
+                  f'{os.path.basename(pcm_file)} {"循环" if is_loop else "单次"}')
+        else:
+            print(f'槽 0x{slot:02X}: PCM 文件不存在 {pcm_path}', file=sys.stderr)
+
+    return rom
+
+
+def write_bin(rom, filename):
+    with open(filename, 'wb') as f:
+        f.write(bytes(rom))
+    print(f'\n生成 {filename}: {len(rom)} 字节 (128K, SST39SF010)')
+
+
+def print_layout():
+    print('\n=== PSG3 v0.5 rev.e ROM 布局 (16 槽 × 8K) ===\n')
+    print(f'{"sel":>5}  {"波形 (mode=0)":20s}  {"PCM 采样 (mode=1)":30s}')
+    print('-' * 70)
+    for slot in range(NUM_SLOTS):
+        wave_name = WAVEFORMS[slot][0]
+        pcm_file, pcm_name, is_loop = PCM_SOURCES[slot]
+        mode_str = '循环' if is_loop else '单次'
+        print(f'  0x{slot:02X}  {wave_name:20s}  {pcm_name:25s} ({mode_str})')
+
+
+def main():
+    rom = build_rom()
+    out_file = sys.argv[1] if len(sys.argv) > 1 else 'rev_e_rom.bin'
+    write_bin(rom, out_file)
+    print_layout()
+
+
+if __name__ == '__main__':
+    main()

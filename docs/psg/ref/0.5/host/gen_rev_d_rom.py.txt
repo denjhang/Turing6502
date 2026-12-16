@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+# gen_rev_d_rom.py — PSG3 v0.5 rev.d 波形表 ROM 生成
+#
+# 输出: rev_d_wavetable.hex (64K, 烧 SST39SF010 前 64K)
+# 每波形 256 点 × 8-bit (0-255, 128=静音中心), 一个完整周期.
+#
+# 波形布局:
+#   0x00-0x03: 基础数学波 (sine/tri/saw/rsaw)
+#   0x04-0x43: 方波占空比 64 档 (0%-50%, 步进 2 点)
+#   0x44-0x53: wt.c 波形 (16 种, 从 STC32G12K128/wt.c 移植)
+#   0x54-0x5D: wsg3 pacman 波形 (10 种)
+#   0x5E-0x9D: 谐波合成 (64 种)
+#   0x9E-0xDD: 复合波形 (64 种)
+#   0xDE-0xFF: 预留 (静音/测试/用户自定义)
+
+import math
+import sys
+
+N = 256
+TOTAL_WAVES = 256
+
+def clamp(v, lo=0, hi=255):
+    return max(lo, min(hi, int(round(v))))
+
+def normalize_to_8bit(wave):
+    lo, hi = min(wave), max(wave)
+    if hi == lo:
+        return [128] * len(wave)
+    return [clamp(255 * (v - lo) / (hi - lo)) for v in wave]
+
+
+# ============================================================
+# 基础数学波
+# ============================================================
+def w_sine():
+    return [clamp(128 + 127 * math.sin(2*math.pi*i/N)) for i in range(N)]
+
+def w_triangle():
+    return [clamp(255 * (1 - abs(2*(i/N) - 1))) for i in range(N)]
+
+def w_saw():
+    return [clamp(i * 255 / N) for i in range(N)]
+
+def w_rsaw():
+    return [clamp(255 - i * 255 / N) for i in range(N)]
+
+
+# ============================================================
+# 方波占空比 (64 档, 0%-50%)
+# ============================================================
+def w_pulse(duty_n):
+    """duty_n 个点高 (255), 其余低 (0)."""
+    return [255 if i < duty_n else 0 for i in range(N)]
+
+def gen_duty_waves():
+    """64 档占空比: 0x04=0%, 0x24=25%, 0x43=49.2% (步进 2 点)."""
+    waves = []
+    for i in range(64):
+        duty_n = i * 2   # 0,2,4,...,126
+        waves.append(w_pulse(duty_n))
+    return waves
+
+
+# ============================================================
+# wt.c 波形移植 (16 种, 从 STC32G12K128/wt.c)
+# ============================================================
+def from_wt_signed(signed_128):
+    """wt.c 128 点有符号 (-31..31) → 256 点无符号 (0-255)."""
+    norm = [v / 31.0 for v in signed_128]
+    out = []
+    for i in range(N):
+        pos = i * 128 / 256
+        idx0 = int(pos) % 128
+        idx1 = (idx0 + 1) % 128
+        frac = pos - int(pos)
+        val = norm[idx0] * (1 - frac) + norm[idx1] * frac
+        out.append(clamp(128 + 127 * val))
+    return out
+
+def _sine128(amp=31):
+    return [round(amp * math.sin(2*math.pi*i/128)) for i in range(128)]
+
+def _clipsin128():
+    return [max(-20, min(20, round(31 * math.sin(2*math.pi*i/128)))) for i in range(128)]
+
+def _abssin128():
+    return [abs(v) for v in _sine128()]
+
+def _halfsin128():
+    return [v if v >= 0 else 0 for v in _sine128()]
+
+def _qsin128():
+    s = _sine128()
+    return [s[i] if (i // 32) % 2 == 0 else 0 for i in range(128)]
+
+def _altsin128():
+    return [round(31 * math.sin(2*math.pi*i/64)) if (i // 16) % 2 == 0 else 0 for i in range(128)]
+
+def _althalfsin128():
+    return [max(0, round(31 * math.sin(2*math.pi*i/64))) if (i // 16) == 0 else 0 for i in range(128)]
+
+def _tri128():
+    return [min(i, 127-i) - 32 for i in range(128)]
+
+def _saw128():
+    return [i - 64 for i in range(128)]
+
+WT_WAVES = {
+    'sq12': [-21]*112 + [21]*16,
+    'sq25': [21]*32 + [-21]*96,
+    'pulse50': [-21]*64 + [21]*64,
+    'sq75': [21]*96 + [-21]*32,
+    'sin': _sine128(),
+    'clipsin': _clipsin128(),
+    'abssin': _abssin128(),
+    'halfsin': _halfsin128(),
+    'qsin': _qsin128(),
+    'altsin': _altsin128(),
+    'althalfsin': _althalfsin128(),
+    'tri': _tri128(),
+    'saw': _saw128(),
+    'gb_dmg': [
+         8, 8, 8, 8,16,16,16,16,20,20,20,20,20,20,20,20,
+        20,20,20,20, 8, 8, 8, 8,-16,-16,-16,-16, 0, 0, 0, 0,
+       -20,-20,-20,-20,-8,-8,-8,-8,-32,-32,-32,-32,-24,-24,-24,-24,
+        16,16,16,16,28,28,28,28,-28,-28,-28,-28,-8,-8,-8,-8,
+       -24,-24,-24,-24,16,16,16,16,-32,-32,-32,-32,-16,-16,-16,-16,
+        24,24,24,24,-12,-12,-12,-12,-24,-24,-24,-24,16,16,16,16,
+         8, 8, 8, 8,16,16,16,16,20,20,20,20,20,20,20,20,
+        20,20,20,20, 8, 8, 8, 8,-16,-16,-16,-16, 0, 0, 0, 0
+    ],
+    # 补 2 个 (凑 16)
+    'pulse25': [21]*32 + [-21]*96,
+    'pulse75': [21]*96 + [-21]*32,
+}
+
+
+# ============================================================
+# wsg3 pacman 波形 (10 种, 32 点 → 256 插值)
+# ============================================================
+def expand_32_to_256(wave32):
+    out = []
+    for i in range(N):
+        pos = i * 32 / 256
+        idx0 = int(pos) % 32
+        idx1 = (idx0 + 1) % 32
+        frac = pos - int(pos)
+        val = wave32[idx0] * (1 - frac) + wave32[idx1] * frac
+        out.append(clamp(val))
+    return out
+
+PACMAN_RAW = {
+    'sine': [int(8 + 7 * math.sin(2*math.pi*i/32)) for i in range(32)],
+    'square': [15 if i < 16 else 0 for i in range(32)],
+    'triangle': [min(i, 31-i) for i in range(32)],
+    'sawtooth': [i for i in range(32)],
+    'rsaw': [31-i for i in range(32)],
+    'pulse_25': [15 if i < 8 else 0 for i in range(32)],
+    'pulse_75': [15 if i < 24 else 0 for i in range(32)],
+    'step4': [int(i/8) for i in range(32)],
+    'sine_octave': [int(8 + 7 * math.sin(2*math.pi*i/16)) for i in range(32)],
+    'noise': [12,3,15,7,9,0,14,5,11,8,2,13,6,10,4,1,
+              15,0,9,6,3,12,14,7,1,10,5,13,8,2,11,4],
+}
+
+
+# ============================================================
+# 谐波合成 (64 种)
+# ============================================================
+def w_harmonics(harmonics_list):
+    out = []
+    for i in range(N):
+        val = sum(amp * math.sin(2*math.pi*i*n/N) for n, amp in harmonics_list)
+        out.append(val)
+    return normalize_to_8bit(out)
+
+def gen_harmonic_waves():
+    waves = []
+    # 1-16 次单一谐波
+    for n in range(1, 17):
+        waves.append(w_harmonics([(n, 1.0)]))
+    # 奇次谐波累加 (1, 1+3, ..., 1+3+...+15)
+    for k in range(1, 9):
+        waves.append(w_harmonics([(2*m+1, 1.0/(2*m+1)) for m in range(k)]))
+    # 全谐波累加 (锯齿逼近)
+    for k in range(2, 10):
+        waves.append(w_harmonics([(m, 1.0/m) for m in range(1, k+1)]))
+    # 偶次谐波 (八度感)
+    for k in range(1, 5):
+        waves.append(w_harmonics([(2*m, 1.0/(2*m)) for m in range(1, k+1)]))
+    # 特定组合
+    presets = [
+        [(1,1.0),(2,0.5)], [(1,1.0),(3,0.5)], [(1,1.0),(2,0.5),(3,0.3)],
+        [(1,0.7),(2,1.0)], [(1,1.0),(5,0.3)], [(1,1.0),(7,0.2)],
+        [(2,1.0),(3,0.7)], [(1,1.0),(4,0.5)], [(1,1.0),(6,0.4)],
+        [(1,0.3),(2,0.3),(3,0.3),(4,0.3),(5,0.3)],
+        [(1,1.0),(2,0.7),(3,0.5),(4,0.3)], [(1,1.0),(3,1.0)],
+        [(1,0.5),(3,1.0)], [(1,1.0),(2,0.2),(4,0.2),(6,0.2),(8,0.2)],
+    ]
+    for p in presets:
+        waves.append(w_harmonics(p))
+    while len(waves) < 64:
+        waves.append(w_harmonics([(1, 1.0)]))
+    return waves[:64]
+
+
+# ============================================================
+# 复合波形 (64 种)
+# ============================================================
+def w_mix(a, b, r=0.5):
+    return [clamp(x * r + y * (1-r)) for x, y in zip(a, b)]
+
+def gen_composite_waves():
+    waves = []
+    sine = w_sine(); tri = w_triangle(); saw = w_saw()
+    rsaw = w_rsaw(); sq = w_pulse(128)
+    for r in [0.2, 0.4, 0.5, 0.6, 0.8]:
+        waves.append(w_mix(sine, tri, r))
+        waves.append(w_mix(sine, saw, r))
+        waves.append(w_mix(sine, sq, r))
+    waves.append(w_mix(sine, rsaw, 0.5))
+    for r in [0.3, 0.5, 0.7]:
+        waves.append(w_mix(tri, saw, r))
+        waves.append(w_mix(tri, sq, r))
+        waves.append(w_mix(tri, rsaw, r))
+        waves.append(w_mix(saw, sq, r))
+    for r in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]:
+        waves.append(w_mix(saw, sine, 1-r))   # 软锯齿
+    for r in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]:
+        waves.append(w_mix(tri, sq, 1-r))     # 硬三角
+    for r in [0.2, 0.4, 0.5, 0.6, 0.8]:
+        waves.append(w_mix(rsaw, sine, r))
+        waves.append(w_mix(rsaw, tri, r))
+    waves.append(w_mix(rsaw, sq, 0.5))
+    waves.append(w_mix(saw, rsaw, 0.5))
+    while len(waves) < 64:
+        waves.append(sine[:])
+    return waves[:64]
+
+
+# ============================================================
+# 伪随机噪声 (34 种, 不同种子/平滑度)
+# ============================================================
+def lfsr_noise(seed, n, smooth=0):
+    """LFSR 伪随机噪声. seed=初始值, smooth=平滑次数 (0=白噪, 高=低频).
+    返回 n 点 0-255 无符号."""
+    # 16-bit LFSR (Galois, 多项式 x^16+x^14+x^13+x^11+1)
+    lfsr = seed & 0xFFFF
+    if lfsr == 0:
+        lfsr = 0xACE1   # 避免全 0 死锁
+    raw = []
+    for _ in range(n):
+        # 8-bit 输出: 取高 8 位
+        out = (lfsr >> 8) & 0xFF
+        raw.append(out)
+        # LFSR 移位
+        lfsr <<= 1
+        if lfsr & 0x10000:
+            lfsr ^= 0x002D   # 反馈
+        lfsr &= 0xFFFF
+    # 平滑 (移动平均, 模拟低通 = 低频噪声)
+    for _ in range(smooth):
+        smoothed = list(raw)
+        for i in range(n):
+            smoothed[i] = (raw[i] + raw[(i-1) % n] + raw[(i+1) % n]) // 3
+        raw = smoothed
+    return raw
+
+def gen_noise_waves():
+    """34 种伪随机噪声: 不同种子 + 不同平滑度."""
+    waves = []
+    # 白噪 (smooth=0), 不同种子 (34 种)
+    seeds = [0xACE1, 0x1234, 0xBEEF, 0xDEAD, 0xCAFE, 0xF00D,
+             0x0BADC0DE & 0xFFFF, 0x9999, 0x5555, 0xAAAA,
+             0x1357, 0x2468, 0x369C, 0x48CF, 0x5BEE, 0x6F77,
+             0x7070, 0x8181, 0x9292, 0xA3A3, 0xB4B4, 0xC5C5,
+             0xD6D6, 0xE7E7, 0xF8F8, 0x0F0F, 0x1F1F, 0x2F2F,
+             0x3F3F, 0x4F4F, 0x5F5F, 0x6F6F, 0x7F7F, 0x8F8F]
+    # 前 22 种: 白噪 (smooth=0)
+    for s in seeds[:22]:
+        waves.append(lfsr_noise(s, N, smooth=0))
+    # 后 12 种: 低频噪声 (smooth=1,2,3, 不同种子)
+    for smooth in [1, 2, 3]:
+        for s in seeds[22:26]:
+            waves.append(lfsr_noise(s, N, smooth=smooth))
+    while len(waves) < 34:
+        waves.append(lfsr_noise(seeds[len(waves) % len(seeds)], N, smooth=0))
+    return waves[:34]
+
+
+# ============================================================
+# 组装
+# ============================================================
+def build_all_waves():
+    all_w = [None] * TOTAL_WAVES
+
+    # 0x00-0x03: 基础
+    all_w[0x00] = w_sine()
+    all_w[0x01] = w_triangle()
+    all_w[0x02] = w_saw()
+    all_w[0x03] = w_rsaw()
+
+    # 0x04-0x43: 方波占空比 64 档 (0%-50%)
+    duty_waves = gen_duty_waves()
+    for i, w in enumerate(duty_waves):
+        all_w[0x04 + i] = w
+
+    # 0x44-0x53: wt.c (16 种)
+    wt_names = ['sq12','sq25','pulse50','sq75','sin','clipsin','abssin',
+                'halfsin','qsin','altsin','althalfsin','tri','saw','gb_dmg',
+                'pulse25','pulse75']
+    for i, name in enumerate(wt_names):
+        all_w[0x44 + i] = from_wt_signed(WT_WAVES[name])
+
+    # 0x54-0x5D: pacman (10 种)
+    pac_names = ['sine','square','triangle','sawtooth','rsaw',
+                 'pulse_25','pulse_75','step4','sine_octave','noise']
+    for i, name in enumerate(pac_names):
+        all_w[0x54 + i] = expand_32_to_256(PACMAN_RAW[name])
+
+    # 0x5E-0x9D: 谐波合成 (64 种)
+    harm = gen_harmonic_waves()
+    for i, w in enumerate(harm):
+        all_w[0x5E + i] = w
+
+    # 0x9E-0xDD: 复合波形 (64 种)
+    comp = gen_composite_waves()
+    for i, w in enumerate(comp):
+        all_w[0x9E + i] = w
+
+    # 0xDE-0xFF: 伪随机噪声 (34 种)
+    noise = gen_noise_waves()
+    for i, w in enumerate(noise):
+        all_w[0xDE + i] = w
+
+    return all_w
+
+
+def write_bin(all_waves, filename):
+    with open(filename, 'wb') as f:
+        for wave in all_waves:
+            f.write(bytes(wave))
+    print(f'生成 {filename}: {TOTAL_WAVES} 波形 × {N} 点 = {TOTAL_WAVES*N} 字节 (64K)')
+
+
+def print_wave_list():
+    print('\n=== PSG3 v0.5 rev.d 波形列表 (256 种) ===\n')
+    print(f'{"reg5":>6}  内容')
+    print('-' * 60)
+    print('  0x00     sine (正弦)')
+    print('  0x01     triangle (三角)')
+    print('  0x02     saw (锯齿)')
+    print('  0x03     rsaw (反锯齿)')
+    print('  0x04-43  ⭐ 方波占空比 64 档 (0%-50%, 步进 2 点)')
+    for d in [0, 16, 32, 64, 96, 126]:
+        i = d // 2
+        print(f'           0x{0x04+i:02X} = {d}/256 ({d/256*100:.1f}%)')
+    print('  0x44-53  wt.c 波形 (16 种):')
+    wt_names = ['sq12','sq25','pulse50','sq75','sin','clipsin','abssin',
+                'halfsin','qsin','altsin','althalfsin','tri','saw','gb_dmg',
+                'pulse25','pulse75']
+    for i, name in enumerate(wt_names):
+        print(f'           0x{0x44+i:02X} = wt.{name}')
+    print('  0x54-5D  wsg3 pacman (10 种):')
+    pac_names = ['sine','square','triangle','sawtooth','rsaw',
+                 'pulse_25','pulse_75','step4','sine_octave','noise']
+    for i, name in enumerate(pac_names):
+        print(f'           0x{0x54+i:02X} = pacman.{name}')
+    print('  0x5E-9D  谐波合成 (64 种, 1-16 次谐波 + 组合)')
+    print('  0x9E-DD  复合波形 (64 种, sine+tri/saw/sq 混合)')
+    print('  0xDE-FF  伪随机噪声 (34 种, LFSR 不同种子 + 平滑度)')
+    print('           0xDE-F3 = 白噪声 (22 种不同种子)')
+    print('           0xF4-FF = 低频噪声 (12 种, 平滑 1-3 次)')
+
+
+def main():
+    all_waves = build_all_waves()
+    for i, w in enumerate(all_waves):
+        if w is None:
+            print(f'错误: 波形 0x{i:02X} 未定义!', file=sys.stderr); sys.exit(1)
+        if len(w) != N:
+            print(f'错误: 波形 0x{i:02X} 点数={len(w)}', file=sys.stderr); sys.exit(1)
+    out_file = sys.argv[1] if len(sys.argv) > 1 else 'rev_d_wavetable.bin'
+    write_bin(all_waves, out_file)
+    print_wave_list()
+
+
+if __name__ == '__main__':
+    main()

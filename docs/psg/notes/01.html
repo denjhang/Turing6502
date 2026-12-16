@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>01　分立TTL PCM 程控鼓机 Demo 3</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="01.md">Markdown</a></nav></header>
+<main><article><h1>01　分立TTL PCM 程控鼓机 Demo 3</h1>
+<p><a href="../README.html">合集</a>　<a href="02.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV1qgN66xEvs/">原视频</a></p>
+<p>2026-07-16　·　BV1qgN66xEvs　·　68.03 s　·　1080 × 1920</p>
+<p>同日实验记录 · PCM · 手动改线</p>
+<h2>rev.e3 循环 PCM 候选　·　约 20–21 片 IC　·　约 200–250 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>镜头大部分时间盯着右手动线，5 秒左右白线进入手中，末尾松开。板边宽 DIP、白回线和横穿上方的长蓝线构成局部参照。</td></tr>
+<tr><td>上位机</td><td>未拍到窗口。e3 键盘程序能改速度和槽，但镜头明确有人工改线，不把每次重音都算成主机事件。</td></tr>
+<tr><td>外设与时钟</td><td>只看见板外桌面和引线。时钟、桥、电源、放音末端都在取景外。</td></tr>
+<tr><td>对应硬件</td><td>共用前端按两片 373、04、三片 08 和地址 374 计七片。按专表，3×161 分频、4×161 寻址、1 片 Flash、2×7524 共十片。再算前端七片及三个寄存器共二十片，若重装反相另占封装则再加一片。 对应总线为 C0–7 分时送地址和数据，D4–7 分别为 A0、/WR、/RST、/CS。</td></tr>
+<tr><td>接线估计</td><td>按文字表外推，局部特写无法清点整板。参照原理图仅取第 1 页的接口。第 8 页和 rev.e RTL 有双模式逻辑，不计入 e3。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>0–8 秒金属打击逐渐加密，约 9 秒突入较响的连串低声。15–30 秒短敲和亮声交错，30–45 秒变成成组滚击。45 秒后是一组响、一组弱的连续节奏，末尾再加密。</p>
+<p><a href="../full/01.csv">逐秒音频与画面变化</a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.5/host/psg3_rev_e3_test.py.txt">psg3_rev_e3_test.py</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.5/docs/wiring-table-rev-e3.md.txt">wiring-table-rev-e3.md</a> · <a href="../ref/0.5/docs/wiring-table-bus.md.txt">wiring-table-bus.md</a> · <a href="../ref/0.5/docs/bus-write-timing.md.txt">bus-write-timing.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.5/host/gen_rev_e3_rom.py.txt">gen_rev_e3_rom.py</a> · rev_e3_rom.bin（本地归档） · rev_e3_rom_4x.bin（本地归档） · SCH_PSG4-v0.52_2026-07-15.json（本地归档）</td></tr>
+<tr><td>图纸、网表与器件资料</td><td>Schematic_PSG4-v0.52_2026-07-15.pdf（本地归档） · <a href="../ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt">rev.e-PCM_2026-07-15.net</a> · <a href="../frames/sch1.png">sch1.png</a></td></tr>
+<tr><td>实验及分析记录</td><td><a href="../ref/0.5/docs/findings-2026-07-14.md.txt">findings-2026-07-14.md</a> · <a href="../index/period.csv">period.csv</a> · <a href="../index/pcm.csv">pcm.csv</a> · <a href="../index/slots.csv">slots.csv</a> · 2608_BD.WAV（本地归档） · 2608_SD.WAV（本地归档） · 2608_TOP.WAV（本地归档）</td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV1qgN66xEvs/?t=2">2.10 秒</a>　板边的大封装和白色短线。手在右排孔位旁动线，蓝线从上方跨过。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1qgN66xEvs/?t=20">20.00 秒</a>　手指捏住一根白线，靠近黑色跳线头。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1qgN66xEvs/?t=51">51.00 秒</a>　右手仍在同一区域，旁边的白色回线保持搭接。</h3>
+<h2>听到什么</h2>
+<p>鼓点快慢显著变化，后段有重复的小组。开头约 236.56 ms 的间隔，到 36 秒附近缩为 93.19 ms，49 秒后可找到约 134.1 ms 的重复。</p>
+<h2>与旧库对照</h2>
+<p>旧记录第十二节专门谈 A12 改接产生节奏变化。若低十二位顺数且 A12 固定，每 4096 步就重访同一地址。白线用途没有拍到两端，不能直接指认为 A12。</p>
+<p>开头与后段的部分窗偏向 4× BD 前半槽。21 秒的 BD 与 TOM 相关只差 0.0008，8 秒附近连周期本身也不稳定。不能认定整片都在放底鼓。</p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -31.58 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/01_s.png"><img src="../frames/01_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="../README.html">合集</a>　<a href="02.html">下一条</a></p></article></main></body></html>

@@ -1,0 +1,18 @@
+{
+  "holes": 3320,
+  "pins": 476,
+  "wires": 327,
+  "ends": 654,
+  "occupied": 1130,
+  "blocked": 378,
+  "free": 1812,
+  "rejected": [
+    "('overlap', 'A.e20', 'W001', 'U0a.1')",
+    "('overlap', 'A.d23', 'W002', 'W001')",
+    "('blocked', 'A.e5', 'FT')",
+    "('blocked', 'B.e2', 'U2')",
+    "('blocked', 'B.h59', 'X1')",
+    "('open', 'C0', {'Ac13U', 'Cc2L'})",
+    "('short', 'Cc2L', {'C0', '+5V'})"
+  ]
+}

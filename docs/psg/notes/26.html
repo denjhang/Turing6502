@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26　Discrete TTL PSG Demo 2</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="26.md">Markdown</a></nav></header>
+<main><article><h1>26　Discrete TTL PSG Demo 2</h1>
+<p><a href="25.html">上一条</a>　<a href="../README.html">合集</a>　<a href="27.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV1FkT86rE9Q/">原视频</a></p>
+<p>2026-07-01　·　BV1FkT86rE9Q　·　75.23 s　·　1080 × 1920</p>
+<p>曲库候选 · 早期乐曲 · Demo 2</p>
+<h2>v0.1 或 v0.2　·　6–8 片 IC　·　约 70–85 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>左下发生器、上方桥板和密集主板同框。约 35 秒画面变暗，直到 60 秒左右恢复，音乐仍在进行。</td></tr>
+<tr><td>上位机</td><td>v01 的 play_songs.py 与 v02 早期包络程序都有 64 kHz 歌曲逻辑。画面不含命令，不能从画面变暗推断供电关闭。</td></tr>
+<tr><td>外设与时钟</td><td>3.8 秒 ZK-PP1 读数 64.00、050%。白色 USB 线和黑色供电接头同时入镜。</td></tr>
+<tr><td>对应硬件</td><td>早期是 373 锁周期、双 161、00 和 74，另有接口 373。后一版再加 374 和 7524 做可编程音量。单凭长音无法确定多出的两片。 v02 用 C0–7 送数据，D4、D5、D6 为 LE、A0、复位。更早的 play_songs.py 在 D5 控制 gate。</td></tr>
+<tr><td>接线估计</td><td>两代图面分别为 71 和 83–84 个连接，按两种配置给范围。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>先是起伏平滑的旋律，约 18 秒后有高音段和停顿，约 36 秒又出现一组清楚的起句。后半反复到片尾，亮度变化未使声音中断。</p>
+<p><a href="../full/26.csv">逐秒音频与画面变化</a></p>
+<p><a href="https://www.bilibili.com/video/BV1FkT86rE9Q/?t=3">3.8 秒局部，回到原片</a></p>
+<p><a href="../frames/f26_3.8.jpg"><img src="../frames/f26_3.8.jpg" alt="局部 3.8 s" loading="lazy"></a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.1/host/play_songs.py.txt">play_songs.py</a> · <a href="../ref/0.2/host/psg_songs_env_v02.py.txt">psg_songs_env_v02.py</a> · <a href="../ref/0.2/host/psg_ft232h_v02.py.txt">psg_ft232h_v02.py</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.1/docs/wiring-table.md.txt">wiring-table.md</a> · <a href="../ref/0.1/docs/mcu-interface.md.txt">mcu-interface.md</a> · <a href="../ref/0.2/docs/wiring-table.md.txt">wiring-table.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.1/rtl/psg_voice.v.txt">psg_voice.v</a> · <a href="../ref/0.2/rtl/psg_voice_v02.v.txt">psg_voice_v02.v</a> · SCH_PSG1-v0.2_2026-07-02.json（本地归档）</td></tr>
+<tr><td>图纸、网表与器件资料</td><td>Schematic_PSG1-v0.1_2026-06-30.pdf（本地归档） · <a href="../ref/0.1/Sheet_1_2026-06-30.net.txt">Sheet_1_2026-06-30.net</a> · <a href="../ref/0.2/Main_2026-07-02.net.txt">Main_2026-07-02.net</a> · Schematic_PSG1-v0.2_2026-07-02.pdf（本地归档） · tlc7524.pdf（本地归档） · <a href="../ref/0.2/Main_2026-07-01.net.txt">Main_2026-07-01.net</a></td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV1FkT86rE9Q/?t=3">3.76 秒</a>　能看到蓝色外接模块、白色 USB、板上灯光和板边接线。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1FkT86rE9Q/?t=26">26.33 秒</a>　俯拍中心，右侧跳线跨越多列。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1FkT86rE9Q/?t=63">63.95 秒</a>　镜头靠近上方供电模块及右侧芯片。</h3>
+<h2>听到什么</h2>
+<p>旋律连续，间有重复长音与停顿，后面重新进入较高音区。</p>
+<h2>与旧库对照</h2>
+<p>旧库 v0.1 的 play_songs.py 内嵌四首曲目，v0.2 又有独立的音量和包络脚本。此片可用于比较早期乐曲与 7 月 2 日简谱宏的听感。</p>
+<p>没有拍到脚本名。拍摄时的文件状态可能早于本地保存版本，不据日期选定控制协议。</p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -32.94 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/26_s.png"><img src="../frames/26_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="25.html">上一条</a>　<a href="../README.html">合集</a>　<a href="27.html">下一条</a></p></article></main></body></html>

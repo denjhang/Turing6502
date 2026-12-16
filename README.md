@@ -1,28 +1,72 @@
-# Turing6502 · 分立 TTL CPU 研究
+# Turing6502 · Chiptune 分支
 
-这个仓库用于研究用 74 系列逻辑、ROM、寄存器和 RAM 实现处理器、微码控制与时序电路。主分支保留 [Turing6502 上游](https://github.com/Turing6502/Turing6502) 的原始文件和历史，收录中文视频笔记、可行性分析和可重复的软件检查。[上游原说明](docs/upstream/README.md) 单独保存。
+[返回 TTL CPU 主线](https://github.com/denjhang/Turing6502/tree/main) · [七个上游项目复现报告](研究报告.md) · [相位累加验算](docs/psg/相位累加.md)
 
-**[Chiptune 分支](https://github.com/denjhang/Turing6502/tree/Chiptune)** 把相同的 ROM 查表思路用于音乐芯片。包含 28 条实物演示分析、分段相位累加示例、Namco WSG 数字模型和 MB-102 面包板研究。
+**把 Turing 6502 的 ROM 查表思路用到分立音乐芯片上。**
 
-## 先从哪一项读起
+一片 Flash 可以存波形，也可以存“给定当前相位、音高和进位，下一步应该输出什么”。这里把两种用途放在一起研究，目标是用手头的 74 系列逻辑、SST39SF040 和 7524 做出能在面包板上演奏、能读回验算的音源。
 
-|问题|材料|能核对的内容|
+[8 秒试听](demo/preview.wav) · [28 条实板记录](docs/psg/README.md) · [121 集课程笔记](docs/course/目录.md) · [验收标准](docs/psg/验收标准.md)
+
+![旧版 PSG 实板全景，录像第 10 条 30.72 秒](docs/psg/frames/10-30.72.jpg)
+
+上图来自[早期 PSG 演示](docs/psg/notes/10.md)。当时 PC 播放器已经能同时安排旋律和噪声鼓点。下文的 ROM 相位实验和 WSG 设计是后续工作，尚未取得整板实测结论。
+
+## 一片 ROM 能算什么
+
+[Dr Matt Regan 的课程](https://www.youtube.com/@DrMattRegan)和 [Turing6502 的公开工程](https://github.com/Turing6502)给出的启发是将状态和输入拼成地址，在 ROM 中预先写好动作和后继状态。用在音源上，可以分步做加法、选波形、译码和排时序。寄存器或 SRAM 保存正在变化的状态。表越宽、并行输出越多，越容易受引脚数和访问时间限制。
+
+用 Python 3.10 或更新版本运行下面的例子。仅用标准库，不访问 USB 和烧录器，无需游戏 ROM。
+
+```sh
+python demo/rom_voice.py
+```
+
+[演示程序](demo/rom_voice.py)生成 `out/demo.bin` 和 `out/demo.wav`。一张 512 KiB 表，每次读出一个字节。四次读取把 16 位相位从低到高加完，第四次同时给出当前相位的 3 位音频。每秒切换一种音色，前四秒依次为正弦、三角、锯齿和方波。试听副本做了去直流和短淡入淡出。
+
+|引脚|作用|
+|---|---|
+|A0–3、A4–7|旧相位和频率增量的当前四位|
+|A8、A9–10|进位输入和分段编号，最低段忽略进位|
+|A11–13、A14–17、A18|音色页、旧相位前一段、发声使能|
+|D0–3、D4|当前段的和、进位输出|
+|D5–7|最后一段读出波形码，其他时间输出静音中心码 4|
+
+32 kHz 采样时，440 Hz 对应增量 901，实际约 439.94 Hz。四次查表每秒最少需要 128000 次读取，还需安排外部寄存、选通和写回。程序将 12288 组结果与直接加法和波形函数比较。**一片仅指演示用的查找表。** 相位、进位、增量寄存器、四步时序、输出锁存与 DAC 都要另外实现。
+
+## 从实物到新设计
+
+|阶段|已有证据|可以复查的内容|
 |---|---|---|
-|怎样把逻辑写进 ROM|[121 集中文笔记](docs/course/目录.md) · [Word 版](docs/course/DrMattRegan.docx)|17 个专题、带时间码的原视频、关键画面和对应代码版本|
-|视频比开源仓库多讲了什么|[逐项评估](docs/course/逐项评估.md) · [七个仓库复现报告](研究报告.md)|从继电器、SAP1、6502 到 ZX Spectrum，逐项区分原理、软件结果和硬件证据|
-|一张表能否取代 CPU|[图灵机和 ZX 48K](docs/course/ZX48.md) · [交互计算器](docs/course/计算器.html)|输入状态数、单片容量、输出位宽、时序与片数如何相互制约|
-|怎样验算|[软件核查记录](docs/course/results.txt) · [原始版本及哈希](manifest.csv) · [检查脚本](analysis/check.py)|核对 TuringSAP1 输出、视频状态机周期和 SAP6502 指令行为|
+|PSG 实板|CJMCU FT232H 桥接，多片 161 分频与寻址，SST39SF010 或 040 存波形，7524 输出|[第 07 条同音换波](docs/psg/notes/07.md) 的实录约 520.6 Hz，与 4 MHz ÷ 30 ÷ 256 一致。两种 Flash 的高位地址和速度分别核对|
+|循环 PCM|拍到手动操作，录音有连击和重音分组。旧库追到 rev.e3|[第 01 条](docs/psg/notes/01.md) · [声音复核](docs/psg/声音复核.md)。录音无法唯一确定烧录镜像|
+|WSG 实验|四张查找表分别负责主机命令、时序、写回和音频。SRAM 保存状态|[查表生成器](WSG/flash/pack.py) · [读回测试](WSG/test_read.py) · [布线](WSG/board/jumpers.csv)。当前草图共 18 片 IC、327 根跳线，WSG10 是实验名称|
+|装板判断|**不通过，禁止照草图整板接线**|[实测边界](docs/psg/实测边界.md) · [时基和规模](docs/psg/实板规模与验收.md)。数字模型不能证明接收端时序、电气裕量或模拟输出|
 
-![第 012 集的规则存储器和寄存器](docs/course/插图/ZX-846.png)
+## 复查 WSG 模型
 
-[第 012 集](docs/course/逐集/012.md) 展示了控制规则与寄存器的分工。ROM 提供固定映射，寄存器保留上一拍的结果。反馈经过多少级逻辑、在什么时刻锁存，决定了电路能按多快的时钟工作。
+不接硬件也能核对四块 MB-102 的占孔与连接，脚本同时注入重孔、遮挡、开路和短路检查能否检出。
 
-## 复查方法
+```sh
+python WSG/board/audit.py
+```
 
-下载仓库后，在浏览器打开 [暗色 HTML 目录](docs/course/目录.html)。正文和插图可离线阅读，时间码指向 [Dr Matt Regan 原频道](https://www.youtube.com/@DrMattRegan)的视频。HTML 由 Python 3.10 以上运行 `python tools/docs.py` 生成。另有 [121 条视频清单](docs/course/catalog.csv)和[媒体校验记录](docs/course/media-checks.csv)。
+完整 WSG 仿真以原始 PROM 为基准。自行准备各 256 字节的 `WSG/prom/82s126.1m` 和 `WSG/prom/82s126.3m`。加载器检查 SHA-256。以下命令在 Windows、Python 和 OSS CAD Suite 的 Icarus Verilog 下测试。默认工具路径为 `D:/Program Files/oss-cad-suite`，其中调用 Icarus 的四条命令支持 `--suite` 指定目录。
 
-软件复测使用 Windows、Python 3 与 Visual Studio C++ Build Tools。按 [manifest.csv](manifest.csv) 中的提交和 SHA-256 核对七份 ZIP，保存到清单指定路径。将外层档案展开到 `src/`，内层工程展开到 `projects/<仓库名>-main/`。使用 [check.cmd](analysis/check.cmd) 运行，或在 VS x64 开发者命令提示符中执行 `python analysis/check.py`。上游 main 会变动，重新下载的 ZIP 需要核对哈希。原下载包、完整视频、字幕和生成的可执行文件不随仓库发布。
+```sh
+python WSG/run.py
+python WSG/test_spfm.py
+python WSG/test_wsg10.py
+python WSG/test_phase.py
+python WSG/test_read.py
+python WSG/board/build.py
+```
 
-## 新的 TTL CPU 实验如何记录
+最后一步使用前面的读回轨迹和四张生成表，生成本地 3D 页面 `WSG/board/index.html`。可按芯片筛选和逐根查看，左键平移，滚轮缩放。公开版用几何模型表示 USB-C 模块。仿真中的 SPFM 测试不代表已接入实际播放器。
 
-每个实验同时保留逻辑来源、状态表、位宽、时钟、输入向量、预期输出、失败样例和复测方式。软件模型、带延迟的器件仿真和实物测试分别标注。实物结论需列明具体 HC、HCT、LS 型号、电源、时序余量及测量条件。能播放示例程序不等于指令集、标志位、总线和中断均已兼容。
+## 资料与来源
+
+- [旧库逐份核对](docs/psg/资料核对.md)和[上位机与硬件](docs/psg/硬件与控制.md)对应 [74HC-Chiptune](https://github.com/denjhang/74HC-Chiptune)。归档副本包含工作区版本。哈希表记录原始本地文件，公开文本部分路径做了脱敏。
+- [课程可行性评估](docs/course/逐项评估.md)、[图灵机与 ZX 48K](docs/course/ZX48.md)和[七个上游仓库版本](manifest.csv)。视频时间码指向原作者平台，课程代码链接固定到归档时的提交。
+- 克隆后打开 [暗色笔记首页](docs/psg/README.html)。修改 Markdown 后运行 `python tools/docs.py` 重建阅读页。完整视频、第三方工程压缩包、原始游戏 ROM 和本机库存留在离线档案中。
+- 三维查看器使用 [Three.js](WSG/board/three.LICENSE)。面包板网格由[几何脚本](WSG/board/grid.py)生成，孔位对照过 Chip Hippo 模型。

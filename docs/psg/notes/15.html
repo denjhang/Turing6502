@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15　自制分立TTL PSG 软件控制 噪音频率切换</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="15.md">Markdown</a></nav></header>
+<main><article><h1>15　自制分立TTL PSG 软件控制 噪音频率切换</h1>
+<p><a href="14.html">上一条</a>　<a href="../README.html">合集</a>　<a href="16.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV16EMc6tEa4/">原视频</a></p>
+<p>2026-07-04　·　BV16EMc6tEa4　·　46.05 s　·　1080 × 1920</p>
+<p>界面与曲库对应 · 软件音色 · 噪声</p>
+<h2>v0.3 音色　·　12–19 片 IC　·　约 120–230 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>终端约 12 秒后切到板组，红光附近蓝线及中央白色长跳线交错。后半段不断在不同板区间横移。</td></tr>
+<tr><td>上位机</td><td>读到 mode、REF 和乐谱行，按 v03 方波程序归档。频率切换不能自动等同后来独立 CH1 的选通方式。</td></tr>
+<tr><td>外设与时钟</td><td>屏幕、实体键盘、板顶部供电板、白色 USB 线、红绿指示光。片内没有清楚的时钟数字。</td></tr>
+<tr><td>对应硬件</td><td>CH0 清单 U0–U11 含 2×373、2×161、00、2×74、374、7524、08、153、4053。控制字扩展占空比、mode 和 REF。若另接全套 CH1 再加七片。开关切出噪声不能单独证明独立通道已经全部装上。 v03 用 C0–7 送数据，D4–7 对应 LE、A0、复位、A1。</td></tr>
+<tr><td>接线估计</td><td>按 CH0 下限与两路合计两种配置估算。v0.3 存档以文字接线表与分模块 RTL 为主，完整板级网表缺失。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>开头旋律与较高的弱音交替，6 秒附近是小星星起句，约 9 秒后被多种密度的噪声取代。25 秒附近有短音穿插，末段噪声按组收放。</p>
+<p><a href="../full/15.csv">逐秒音频与画面变化</a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.3/host/psg_adsr_songs_v03.py.txt">psg_adsr_songs_v03.py</a> · <a href="../ref/0.3/host/psg_songs.ini.txt">psg_songs.ini</a> · <a href="../ref/0.3/host/psg_config.ini.txt">psg_config.ini</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.3/docs/wiring-table.md.txt">wiring-table.md</a> · <a href="../ref/0.3/docs/wiring-table-rev-a.md.txt">wiring-table-rev-a.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.3/rtl/psg_square_duty_v03.v.txt">psg_square_duty_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_374_v03.v.txt">psg_noise_374_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_v03.v.txt">psg_noise_v03.v</a></td></tr>
+<tr><td>实验及分析记录</td><td><a href="../ref/0.3/docs/design.md.txt">design.md</a> · <a href="../index/score.csv">score.csv</a></td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEa4/?t=6">6.91 秒</a>　程序打印简谱、模式与 REF 的变更。</h3>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEa4/?t=18">18.00 秒</a>　镜头对准连着白色 USB 线的模块和并排板组。</h3>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEa4/?t=34">34.00 秒</a>　靠近红色灯和跨越中央的白色线束。</h3>
+<h2>听到什么</h2>
+<p>先有短旋律，后面多次出现嘶声和断奏。6 秒附近能找到小星星开头的 1、1、5、5、6、6、5。</p>
+<h2>与旧库对照</h2>
+<p>对照 v03 的 CH0 音色开关和曲谱，观察噪声如何跟着乐句出现。单独的 CH1 测试另见第 13 条。</p>
+<p>命令行显示 mode 和 REF，比仅凭标题推断为独立噪声寄存器可靠。没有逐拍总线记录。</p>
+<p>按曲首十音搜索候选片段。表中是窗中心与最强频率。低命中或时间重叠的行不作曲目认定。</p>
+<div class="scroll"><table>
+<tr><th>曲号</th><th>秒</th><th>命中</th><th>简谱</th><th>录音峰值 Hz</th></tr>
+<tr><td>1</td><td>2.4–8.08</td><td>3/10</td><td>1 2 3 1 1 2 3 1 3 4</td><td>275.5 294.5 239.0 242.0 263.0 1178.0 263.5 263.0 391.5 440.0</td></tr>
+<tr><td>2</td><td>6.16–9.78</td><td>7/10</td><td>1 1 5 5 6 6 5 4 4 3</td><td>263.0 262.5 391.0 391.5 439.0 439.0 391.5 392.5 214.5 259.5</td></tr>
+</table></div>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -35.57 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/15_s.png"><img src="../frames/15_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="14.html">上一条</a>　<a href="../README.html">合集</a>　<a href="16.html">下一条</a></p></article></main></body></html>

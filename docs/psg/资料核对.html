@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>旧库对照与版本冲突</title><link rel="stylesheet" href="../style.css">
+<body><header><nav><a href="../course/目录.html">TTL / CPU</a>
+<a href="../course/逐项评估.html">逐项评估</a><a href="../course/计算器.html">ZX 48K</a>
+<a href="../psg/README.html">TTL / 音源</a><a href="../psg/实板规模与验收.html">实板与时基</a><a href="资料核对.md">Markdown</a></nav></header>
+<main><article><h1>旧库对照与版本冲突</h1>
+<p><a href="README.html">回到合集</a> · <a href="实板规模与验收.html">实板规模与验收</a> · <a href="硬件与控制.html">硬件与控制</a> · <a href="声音复核.html">声音复核</a></p>
+<p>本次范围为 74HC-Chiptune 的 psg_voice 下 PSG1 v0.1、v0.2、PSG2 v0.3、PSG3 v0.4、v0.5 五个目录。194 份快照逐文件核对 SHA-256，35 份 Markdown 共 11825 行。对文本逐行编索引，按主题匹配后，按每份文件分别核对与视频相关的主张、接线、程序和版本差异。索引中的匹配标签仅供检索。旧文件内的“成功”、仿真声音和目录名都不能证明全部实装。</p>
+<p>本地检查涵盖 46 份 Python、35 份 Verilog、配置、接线、图纸和器件文档。公开版保留核对结果、原始文件哈希及关键文本。</p>
+<p><a href="index/sources.csv">原路径与哈希</a> · <a href="index/file-review.csv">逐文件检查</a> · <a href="index/map.csv">逐片对应</a></p>
+<h2>35 份旧文档逐份判读</h2>
+<div class="scroll"><table>
+<tr><th>文件</th><th>行数</th><th>片号</th><th>复核结果</th></tr>
+<tr><td><a href="ref/0.1/docs/development-log.md.txt">0.1/development-log</a></td><td>523</td><td>28、27</td><td>保留从比较器到计满同步预置的设计演进。以 00 合并门功能解释标题的五片，不能用历次图稿累计片数。</td></tr>
+<tr><td><a href="ref/0.1/docs/mcu-interface.md.txt">0.1/mcu-interface</a></td><td>364</td><td>28、27</td><td>早期接口的 LE 和 gate 都要由主机操作。文中电平经验不能代替实际 LS 输出与 HC 输入的上下限核算。</td></tr>
+<tr><td><a href="ref/0.1/docs/wiring-table.md.txt">0.1/wiring-table</a></td><td>310</td><td>28</td><td>把 U0 LS373 另列于五片核心，说明早先的 377 改为 373。透明 LE 和边沿触发的控制条件不同。第 27 条的多调脚本又换了端口。</td></tr>
+<tr><td><a href="ref/0.1/README.md.txt">0.1/README</a></td><td>141</td><td>28、27</td><td>单通道计满后翻转，算音高须再除 2。标题只统计发声核心。</td></tr>
+<tr><td><a href="ref/0.2/docs/design.md.txt">0.2/design</a></td><td>132</td><td>26–21</td><td>规划增加 374 与四位音量。正文的规划状态不能取代后来的播放器和第 25 条实际运行界面。</td></tr>
+<tr><td><a href="https://github.com/denjhang/74HC-Chiptune/blob/9612728b5b917227818379b94455ed9d5551b8ea/psg_voice/PSG1%20v0.2/docs/handoff.md">0.2/handoff</a></td><td>167</td><td>25、21</td><td>记录使用 REF 输入、OUT1 输出，以及七曲、移调和颤音。软件生成的包络和板上持续发音分开归因。</td></tr>
+<tr><td><a href="ref/0.2/docs/wiring-table.md.txt">0.2/wiring-table</a></td><td>171</td><td>25–21</td><td>D5 从 gate 改成 A0 选周期或音量，静音改写零音量。与 7 月 2 日网表八个 DIP 位号合看。</td></tr>
+<tr><td><a href="ref/0.3/docs/design.md.txt">0.3/design</a></td><td>1080</td><td>20–13</td><td>方波的占空比、REF、mode 与独立噪声的时钟、反馈分别列出。稿中 RTL 及 WAV 试听成功只作设计记录。</td></tr>
+<tr><td><a href="https://github.com/denjhang/74HC-Chiptune/blob/9612728b5b917227818379b94455ed9d5551b8ea/psg_voice/PSG2%20v0.3/docs/handoff.md">0.3/handoff</a></td><td>164</td><td>16–13</td><td>交接称 CH0、CH1 rev.a 完成。第 13 条支持出现 CH1 控制与噪声变化，芯片后缀和启动电路依旧按证据分开记。</td></tr>
+<tr><td><a href="ref/0.3/docs/wiring-table-rev-a.md.txt">0.3/wiring-table-rev-a</a></td><td>451</td><td>13、12</td><td>噪声七片方案用 374、CD4070 并借 U4 的门。清单重复列 U4，实物估算只计一次。与另一版 164 互斥。</td></tr>
+<tr><td><a href="ref/0.3/docs/wiring-table.md.txt">0.3/wiring-table</a></td><td>611</td><td>20–13</td><td>按 U0–U11 核算 CH0 十二片，4053 控制 mode 和 REF，153 选占空比。第 14 条的 D、S、W 可以逐项对应。</td></tr>
+<tr><td><a href="ref/0.3/README.md.txt">0.3/README</a></td><td>187</td><td>16–13</td><td>总览用于定位两个通道。模拟音频和首创性表述都不用于认定现场器件。</td></tr>
+<tr><td><a href="ref/0.4/docs/design.md.txt">0.4/design</a></td><td>476</td><td>12–10</td><td>由专用选通改为地址数据复用，D4 对应 A0，D5 对应 /WR。独热地址一次只选一位，视频能对应 01、02、04 的程序路径。</td></tr>
+<tr><td><a href="https://github.com/denjhang/74HC-Chiptune/blob/9612728b5b917227818379b94455ed9d5551b8ea/psg_voice/PSG3%20v0.4/docs/handoff.md">0.4/handoff</a></td><td>218</td><td>11、10</td><td>事件预录和范围回放对应 --song 1-4。两段第一曲的 764 和 784 事件不同，不能复制一份事件表冒充两次运行。</td></tr>
+<tr><td><a href="ref/0.4/docs/wiring-table-bus.md.txt">0.4/wiring-table-bus</a></td><td>311</td><td>12–10</td><td>标题写 13 片。按两片 373、一片地址 374、八片数据 374、一片 04、三片 08 相加是 15。只看三个已分配寄存器则为 10。文中 reg6 又与脚本 reg2 冲突。</td></tr>
+<tr><td><a href="ref/0.4/docs/wiring-table-noise.md.txt">0.4/wiring-table-noise</a></td><td>71</td><td>12–10</td><td>噪声支路有分频、选择、反馈和独立 DAC。表中提到混音、耦合、运放和喇叭。照片无法识别最终放大器及负载。</td></tr>
+<tr><td><a href="ref/0.4/docs/wiring-table-square.md.txt">0.4/wiring-table-square</a></td><td>70</td><td>11、10</td><td>输出表的 sq_audio 与噪声分路。对照两段旋律空隙中的持续节拍，不借用后期 PCM 鼓声解释。</td></tr>
+<tr><td><a href="ref/0.5/docs/bus-write-timing.md.txt">0.5/bus-write-timing</a></td><td>251</td><td>07、06、04</td><td>要求 /WR 低时切 A0 与片选。rev.d 驱动开头 E0 到 40 在一条命令内同时改变 /CS 与 /WR，重复 40 也无法提前其中一个边沿。</td></tr>
+<tr><td><a href="ref/0.5/docs/findings-2026-07-14.md.txt">0.5/findings-2026-07-14</a></td><td>384</td><td>09–01</td><td>第十二节更新到 7 月 16 日，提到 A12、亮度与音量差和 PCM 噪声。清单中的改进建议与板上实装分列。第 01 条的线头不能定位到 A12。</td></tr>
+<tr><td><a href="https://github.com/denjhang/74HC-Chiptune/blob/9612728b5b917227818379b94455ed9d5551b8ea/psg_voice/PSG3%20v0.5/docs/handoff.md">0.5/handoff</a></td><td>527</td><td>09、08</td><td>文首仍以统一版和新增通道为主，明确保留原来两路。可用来估算未拆除时的整板工作量，不能指认三路同时发声。</td></tr>
+<tr><td><a href="https://github.com/denjhang/74HC-Chiptune/blob/9612728b5b917227818379b94455ed9d5551b8ea/psg_voice/PSG3%20v0.5/docs/inventory.md">0.5/inventory</a></td><td>570</td><td>全组</td><td>库存是候选器件目录，不能证明镜头里有某个后缀或实际数量。作者补充 010、040 常混用，040 较多。新项目不加 RN 和分立电阻。</td></tr>
+<tr><td><a href="ref/0.5/docs/wavetable-rev-d-list.md.txt">0.5/wavetable-rev-d-list</a></td><td>260</td><td>07–04</td><td>页名和地址按 256 字节一组与 BIN 对照。256 页只有 220 种不同字节序列，命名为 PacMan 的页不自动等于 Namco 原始 PROM。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-bus.md.txt">0.5/wiring-table-bus</a></td><td>354</td><td>09–01</td><td>按分配表 reg2 为噪声，reg3 到 reg5 为新通道。旧表在 reg3 的一处仍写预留，以驱动实际写 08、10、20 为准。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-noise.md.txt">0.5/wiring-table-noise</a></td><td>53</td><td>12 对照</td><td>此表改噪声为 reg3，和同版总线表、psg3_noisetest_v05.py 的 reg2 不一致。按它接会占用波形周期低字节的地址。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-prescaler.md.txt">0.5/wiring-table-prescaler</a></td><td>137</td><td>08 对照</td><td>4 MHz 除 63 为 63.492 kHz，重装 C1。与外部 64.00 读数和 64.16 读数分别记录，不能视作同一来源。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-a.md.txt">0.5/wiring-table-rev-a</a></td><td>387</td><td>08</td><td>分频链加四位权重。稿内先后写五、七片，又修正为三片 74 才放得下五个触发器。按修正后分项估算。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-b.md.txt">0.5/wiring-table-rev-b</a></td><td>307</td><td>09</td><td>方向位和四位 XOR 产生 32 步。表头列四片 74，明细 U23–25 只有三片，六个触发器。与统一版折返 30 步区分。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-c.md.txt">0.5/wiring-table-rev-c</a></td><td>423</td><td>对照</td><td>提出 86 加 4066 和电容组调音。第 06 条控制台用波形页换脉宽，不据此认定有可调 RC。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-d.md.txt">0.5/wiring-table-rev-d</a></td><td>484</td><td>07–04</td><td>表中含 010、74、273。第 7 页画 040 及直接到 7524 的数据线。片数取选定图页，实物型号另看第 07 条局部。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-d2.md.txt">0.5/wiring-table-rev-d2</a></td><td>144</td><td>07 对照</td><td>每页 64 字节，地址宽度和驱动都改变。16 KiB 镜像与 256 点版本分开。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-e.md.txt">0.5/wiring-table-rev-e</a></td><td>470</td><td>03–01 对照</td><td>双模式和触发、循环位见第 8 页相关资料。生成器的 PCM 写入可覆盖同槽波形。第 8 页无权代替 e3。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-e2.md.txt">0.5/wiring-table-rev-e2</a></td><td>502</td><td>03–01 对照</td><td>模式与触发存在，软件短脉冲后清触发。没有足以分辨单次停止的片段，不认定双模式通过。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-rev-e3.md.txt">0.5/wiring-table-rev-e3</a></td><td>404</td><td>03–01</td><td>四片 161 寻址，槽选择占 A13–16。专表十片只算通道，地址计数连续回绕。供电脚描述和第 7 页异型 Flash 不可套用。</td></tr>
+<tr><td><a href="ref/0.5/docs/wiring-table-uni.md.txt">0.5/wiring-table-uni</a></td><td>573</td><td>09、08</td><td>CD4029 加选择逻辑，16 步与 30 步路径。目录中同名顶层和软件只作对照，不等同于 rev.a 或 rev.b 分频链。</td></tr>
+<tr><td><a href="ref/0.5/README.md.txt">0.5/README</a></td><td>148</td><td>09–01</td><td>总览止于 e2，另有 e3 接线、生成器、驱动、两份 128 KiB 镜像和实验记录。时间顺序按文件和提交交叉判断。</td></tr>
+</table></div>
+<h2>跨版本的实质差异</h2>
+<p>v0.4 物理网表把 U35.8、U12.11、U25.11、U37.11 分在 REG_CP[2 一组。后两条噪声图页按替代路线选取。REG_CP[6 只有 U36.8。播放器和噪声脚本写 04，RTL 的 reg6 路径与它们不相容。v0.5 专门的噪声文字稿又写成 08，与同版波形低字节撞地址。任何复现都要同时核对程序写值和最终接收脚。</p>
+<p>rev.d2 的 host 与 tb 两份 HEX 解析后均与 16384 字节 BIN 完全一致。d2、e 各自在 rtl 与 tb 下的顶层副本相同，rev.e 两份初始化 HEX 也相同。不能把这些副本当作多次独立实验。rev.d 的 256 点和 e3 的纯循环 PCM 分支有各自脚本与生成器，本次五个目录中找不到这两版专属的同名 RTL。第 7 页图和 e3 专表分别作为比对依据。</p>
+<p>旧库的 37 份 WAV 分成 16 份 PCM 原始素材和 21 份仿真试听，均与视频录音分开。复算普通版和 4× 版均逐槽逐字节对上。与手机拾音的比较只能支持部分候选，不能由此补出拍摄日烧录文件的哈希。</p></article></main></body></html>

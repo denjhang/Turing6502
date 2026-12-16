@@ -1,0 +1,345 @@
+﻿序号,BV,标题,文档,对应程度,旧库原文件,快照或数据
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/host/psg3_rev_e3_test.py,ref/0.5/host/psg3_rev_e3_test.py.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/host/gen_rev_e3_rom.py,ref/0.5/host/gen_rev_e3_rom.py.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/host/rev_e3_rom.bin,ref/0.5/host/rev_e3_rom.bin
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/host/rev_e3_rom_4x.bin,ref/0.5/host/rev_e3_rom_4x.bin
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/docs/wiring-table-rev-e3.md,ref/0.5/docs/wiring-table-rev-e3.md.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/docs/findings-2026-07-14.md,ref/0.5/docs/findings-2026-07-14.md.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,,index/period.csv
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,,index/pcm.csv
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,,index/slots.csv
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/pcm/drum/2608_BD.WAV,ref/0.5/pcm/drum/2608_BD.WAV
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/pcm/drum/2608_SD.WAV,ref/0.5/pcm/drum/2608_SD.WAV
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/pcm/drum/2608_TOP.WAV,ref/0.5/pcm/drum/2608_TOP.WAV
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+01,BV1qgN66xEvs,分立TTL PCM 程控鼓机 Demo 3,notes/01.md,同日实验记录,,frames/sch1.png
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/host/psg3_rev_e3_test.py,ref/0.5/host/psg3_rev_e3_test.py.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/host/gen_rev_e3_rom.py,ref/0.5/host/gen_rev_e3_rom.py.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/host/rev_e3_rom.bin,ref/0.5/host/rev_e3_rom.bin
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/host/rev_e3_rom_4x.bin,ref/0.5/host/rev_e3_rom_4x.bin
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/docs/wiring-table-rev-e3.md,ref/0.5/docs/wiring-table-rev-e3.md.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/docs/findings-2026-07-14.md,ref/0.5/docs/findings-2026-07-14.md.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,,index/period.csv
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,,index/pcm.csv
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,,index/slots.csv
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/pcm/drum/2608_BD.WAV,ref/0.5/pcm/drum/2608_BD.WAV
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/pcm/drum/2608_SD.WAV,ref/0.5/pcm/drum/2608_SD.WAV
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/pcm/drum/2608_TOP.WAV,ref/0.5/pcm/drum/2608_TOP.WAV
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+02,BV1qgN66xE4o,分立TTL PCM 程控鼓机 Demo 2,notes/02.md,听音与时序对照,,frames/sch1.png
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/host/psg3_rev_e3_test.py,ref/0.5/host/psg3_rev_e3_test.py.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/host/gen_rev_e3_rom.py,ref/0.5/host/gen_rev_e3_rom.py.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/host/rev_e3_rom.bin,ref/0.5/host/rev_e3_rom.bin
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/host/rev_e3_rom_4x.bin,ref/0.5/host/rev_e3_rom_4x.bin
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/docs/wiring-table-rev-e3.md,ref/0.5/docs/wiring-table-rev-e3.md.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/docs/findings-2026-07-14.md,ref/0.5/docs/findings-2026-07-14.md.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,,index/period.csv
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,,index/pcm.csv
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,,index/slots.csv
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/pcm/drum/2608_BD.WAV,ref/0.5/pcm/drum/2608_BD.WAV
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/pcm/drum/2608_SD.WAV,ref/0.5/pcm/drum/2608_SD.WAV
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/pcm/drum/2608_TOP.WAV,ref/0.5/pcm/drum/2608_TOP.WAV
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+03,BV197N66DE4K,分立TTL PCM 程控鼓机 Demo 1,notes/03.md,器件特写与录音,,frames/sch1.png
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/host/psg3_rev_d_test.py,ref/0.5/host/psg3_rev_d_test.py.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/host/gen_rev_d_rom.py,ref/0.5/host/gen_rev_d_rom.py.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/host/rev_d_wavetable.bin,ref/0.5/host/rev_d_wavetable.bin
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/docs/wavetable-rev-d-list.md,ref/0.5/docs/wavetable-rev-d-list.md.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,,frames/sch1.png
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,,frames/sch7.png
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,,index/pages.csv
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,,index/pins.csv
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,,index/wave.csv
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+04,BV1GyN86pEg6,分立TTL WSG 快速波形切换测试2,notes/04.md,终端直接对应 rev.d,PSG3 v0.5/docs/wiring-table-rev-d.md,ref/0.5/docs/wiring-table-rev-d.md.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/host/psg3_rev_d_test.py,ref/0.5/host/psg3_rev_d_test.py.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/host/gen_rev_d_rom.py,ref/0.5/host/gen_rev_d_rom.py.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/host/rev_d_wavetable.bin,ref/0.5/host/rev_d_wavetable.bin
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/docs/wavetable-rev-d-list.md,ref/0.5/docs/wavetable-rev-d-list.md.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,,frames/sch1.png
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,,frames/sch7.png
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,,index/pages.csv
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,,index/pins.csv
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+05,BV13yN86pEUj,分立TTL WSG 快速波形切换测试,notes/05.md,同场景对照,PSG3 v0.5/docs/wiring-table-rev-d.md,ref/0.5/docs/wiring-table-rev-d.md.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/host/psg3_rev_d_test.py,ref/0.5/host/psg3_rev_d_test.py.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/host/gen_rev_d_rom.py,ref/0.5/host/gen_rev_d_rom.py.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/host/rev_d_wavetable.bin,ref/0.5/host/rev_d_wavetable.bin
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/docs/wavetable-rev-d-list.md,ref/0.5/docs/wavetable-rev-d-list.md.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,,frames/sch1.png
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,,frames/sch7.png
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,,index/pages.csv
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,,index/pins.csv
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,,index/wave.csv
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+06,BV1ayN86pEJT,分立TTL WSG 占空比调整测试,notes/06.md,终端与字节对应,PSG3 v0.5/docs/wiring-table-rev-d.md,ref/0.5/docs/wiring-table-rev-d.md.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/host/psg3_rev_d_test.py,ref/0.5/host/psg3_rev_d_test.py.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/host/gen_rev_d_rom.py,ref/0.5/host/gen_rev_d_rom.py.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/host/rev_d_wavetable.bin,ref/0.5/host/rev_d_wavetable.bin
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/docs/wavetable-rev-d-list.md,ref/0.5/docs/wavetable-rev-d-list.md.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,,frames/sch1.png
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,,frames/sch7.png
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,,index/pages.csv
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,,index/pins.csv
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,,index/wave.csv
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+07,BV1y5Nt6NEx3,分立TTL WSG 波形切换测试,notes/07.md,终端、频谱、ROM 对照,PSG3 v0.5/docs/wiring-table-rev-d.md,ref/0.5/docs/wiring-table-rev-d.md.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/docs/wiring-table-rev-a.md,ref/0.5/docs/wiring-table-rev-a.md.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/host/psg3_test_v05.py,ref/0.5/host/psg3_test_v05.py.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/docs/wiring-table-uni.md,ref/0.5/docs/wiring-table-uni.md.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/host/uni_sim.c,ref/0.5/host/uni_sim.c.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/host/uni_period_table.h,ref/0.5/host/uni_period_table.h.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+08,BV13WNQ6jEiX,分立TTL PSG 4bit 锯齿波合成测试,notes/08.md,结构候选 rev.a,PSG3 v0.5/rtl/psg3_top.v,ref/0.5/rtl/psg3_top.v.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/docs/wiring-table-rev-b.md,ref/0.5/docs/wiring-table-rev-b.md.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/host/psg3_test_v05.py,ref/0.5/host/psg3_test_v05.py.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/docs/wiring-table-uni.md,ref/0.5/docs/wiring-table-uni.md.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/host/uni_sim.c,ref/0.5/host/uni_sim.c.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/host/uni_period_table.h,ref/0.5/host/uni_period_table.h.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/sch/SCH_PSG4-v0.52_2026-07-15.json,ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/sch/rev.e-PCM_2026-07-15.net,ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/docs/wiring-table-bus.md,ref/0.5/docs/wiring-table-bus.md.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/docs/bus-write-timing.md,ref/0.5/docs/bus-write-timing.md.txt
+09,BV1aWNQ6jEWd,分立TTL PSG 4bit 三角波合成测试,notes/09.md,结构候选 rev.b,PSG3 v0.5/rtl/psg3_top.v,ref/0.5/rtl/psg3_top.v.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/host/psg_adsr_songs_v04.py,ref/0.4/host/psg_adsr_songs_v04.py.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/host/psg_songs.ini,ref/0.4/host/psg_songs.ini.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/docs/wiring-table-bus.md,ref/0.4/docs/wiring-table-bus.md.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/docs/wiring-table-square.md,ref/0.4/docs/wiring-table-square.md.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/docs/wiring-table-noise.md,ref/0.4/docs/wiring-table-noise.md.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,,index/score.csv
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/host/psg_config.ini,ref/0.4/host/psg_config.ini.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/rtl/psg3_top.v,ref/0.4/rtl/psg3_top.v.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/MCU_Port_2026-07-08.net,ref/0.4/MCU_Port_2026-07-08.net.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/SCH_PSG3-v0.4_2026-07-08.json,ref/0.4/SCH_PSG3-v0.4_2026-07-08.json.txt
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/Schematic_PSG3-v0.4_2026-07-08.pdf,ref/0.4/Schematic_PSG3-v0.4_2026-07-08.pdf
+10,BV19UMa6ME2T,Discrete TTL PSG3 - Music & Rhythm,notes/10.md,命令直接对应 v0.4,PSG3 v0.4/host/psg_noisetest_v04.py,ref/0.4/host/psg_noisetest_v04.py.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/host/psg_adsr_songs_v04.py,ref/0.4/host/psg_adsr_songs_v04.py.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/host/psg_songs.ini,ref/0.4/host/psg_songs.ini.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/docs/wiring-table-bus.md,ref/0.4/docs/wiring-table-bus.md.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/docs/wiring-table-square.md,ref/0.4/docs/wiring-table-square.md.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/docs/wiring-table-noise.md,ref/0.4/docs/wiring-table-noise.md.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,,index/score.csv
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/host/psg_config.ini,ref/0.4/host/psg_config.ini.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/rtl/psg3_top.v,ref/0.4/rtl/psg3_top.v.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/MCU_Port_2026-07-08.net,ref/0.4/MCU_Port_2026-07-08.net.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/SCH_PSG3-v0.4_2026-07-08.json,ref/0.4/SCH_PSG3-v0.4_2026-07-08.json.txt
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/Schematic_PSG3-v0.4_2026-07-08.pdf,ref/0.4/Schematic_PSG3-v0.4_2026-07-08.pdf
+11,BV19SMa6qEjc,Discrete TTL PSG2 - Music & Rhythm,notes/11.md,标题 PSG2，实际命令 v0.4,PSG3 v0.4/host/psg_noisetest_v04.py,ref/0.4/host/psg_noisetest_v04.py.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/host/psg_noisetest_v03.py,ref/0.3/host/psg_noisetest_v03.py.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/host/psg_noisetest_v04.py,ref/0.4/host/psg_noisetest_v04.py.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/docs/wiring-table-noise.md,ref/0.4/docs/wiring-table-noise.md.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/docs/wiring-table-bus.md,ref/0.4/docs/wiring-table-bus.md.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/rtl/psg_noise_374_v03.v,ref/0.3/rtl/psg_noise_374_v03.v.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/rtl/psg_noise_v03.v,ref/0.3/rtl/psg_noise_v03.v.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG2 v0.3/docs/wiring-table-rev-a.md,ref/0.3/docs/wiring-table-rev-a.md.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/rtl/psg3_top.v,ref/0.4/rtl/psg3_top.v.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/MCU_Port_2026-07-08.net,ref/0.4/MCU_Port_2026-07-08.net.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/SCH_PSG3-v0.4_2026-07-08.json,ref/0.4/SCH_PSG3-v0.4_2026-07-08.json.txt
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/Schematic_PSG3-v0.4_2026-07-08.pdf,ref/0.4/Schematic_PSG3-v0.4_2026-07-08.pdf
+12,BV1SZMa6wEbR,Discrete TTL PSG - LFSR Noise Sweep,notes/12.md,界面对应，版本未唯一确定,PSG3 v0.4/docs/wiring-table-square.md,ref/0.4/docs/wiring-table-square.md.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/host/psg_noisetest_v03.py,ref/0.3/host/psg_noisetest_v03.py.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/docs/wiring-table-rev-a.md,ref/0.3/docs/wiring-table-rev-a.md.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/docs/design.md,ref/0.3/docs/design.md.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_noise_374_v03.v,ref/0.3/rtl/psg_noise_374_v03.v.txt
+13,BV1kKMb6gEtG,分立TTL PSG LFSR噪音 编程控制,notes/13.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_noise_v03.v,ref/0.3/rtl/psg_noise_v03.v.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/host/psg_songs.ini,ref/0.3/host/psg_songs.ini.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/docs/design.md,ref/0.3/docs/design.md.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,,index/score.csv
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/host/psg_config.ini,ref/0.3/host/psg_config.ini.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_noise_374_v03.v,ref/0.3/rtl/psg_noise_374_v03.v.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/rtl/psg_noise_v03.v,ref/0.3/rtl/psg_noise_v03.v.txt
+14,BV1yuMc6eEpc,自制分立TTL PSG 软件控制 音色/占空比切换,notes/14.md,终端直接对应 v0.3,PSG2 v0.3/docs/wiring-table-rev-a.md,ref/0.3/docs/wiring-table-rev-a.md.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/host/psg_songs.ini,ref/0.3/host/psg_songs.ini.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/docs/design.md,ref/0.3/docs/design.md.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,,index/score.csv
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/host/psg_config.ini,ref/0.3/host/psg_config.ini.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/rtl/psg_noise_374_v03.v,ref/0.3/rtl/psg_noise_374_v03.v.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/rtl/psg_noise_v03.v,ref/0.3/rtl/psg_noise_v03.v.txt
+15,BV16EMc6tEa4,自制分立TTL PSG 软件控制 噪音频率切换,notes/15.md,界面与曲库对应,PSG2 v0.3/docs/wiring-table-rev-a.md,ref/0.3/docs/wiring-table-rev-a.md.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/host/psg_songs.ini,ref/0.3/host/psg_songs.ini.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/docs/design.md,ref/0.3/docs/design.md.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,,index/score.csv
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/host/psg_config.ini,ref/0.3/host/psg_config.ini.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/rtl/psg_noise_374_v03.v,ref/0.3/rtl/psg_noise_374_v03.v.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/rtl/psg_noise_v03.v,ref/0.3/rtl/psg_noise_v03.v.txt
+16,BV16EMc6tEjy,自制分立TTL PSG 占空比/音色/噪音 软件控制切换,notes/16.md,同期实物对照,PSG2 v0.3/docs/wiring-table-rev-a.md,ref/0.3/docs/wiring-table-rev-a.md.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+17,BV1t8Tn6ZEop,分立TTL PSG 白噪实验,notes/17.md,早期实物,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+18,BV1U8Tn6ZEPb,分立TTL PSG 音色切换 3,notes/18.md,早期实物,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+19,BV1yBTn6pEeq,分立TTL PSG 音色切换 2,notes/19.md,早期实物,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG2 v0.3/host/psg_adsr_songs_v03.py,ref/0.3/host/psg_adsr_songs_v03.py.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG2 v0.3/rtl/psg_square_duty_v03.v,ref/0.3/rtl/psg_square_duty_v03.v.txt
+20,BV1NBTn6WEjJ,分立TTL PSG 音色切换,notes/20.md,早期实物,PSG2 v0.3/docs/wiring-table.md,ref/0.3/docs/wiring-table.md.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,,index/score.csv
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+21,BV1zrTz6AEqb,分立逻辑TTL PSG 自制简谱宏 演奏Demo 带音量和颤音控制,notes/21.md,终端与曲谱对应 v0.2,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,,index/score.csv
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+22,BV1fkTz6aEnd,分立逻辑TTL PSG 自制简谱宏 演奏 叮叮当 带音量和颤音控制,notes/22.md,曲谱和录音对应,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,,index/score.csv
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+23,BV1zkTz6aETC,分立逻辑TTL PSG 自制简谱宏 演奏 粉刷匠 带音量和颤音控制,notes/23.md,终端与曲谱对应,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,,index/score.csv
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+24,BV1dSTz6oEhL,分立逻辑TTL PSG 自制简谱宏 演奏 生日快乐 带音量和颤音控制,notes/24.md,终端与曲谱对应,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/host/psg_adsr_songs_v02.py,ref/0.2/host/psg_adsr_songs_v02.py.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/host/psg_songs.ini,ref/0.2/host/psg_songs.ini.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,,index/score.csv
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/host/psg_config.ini,ref/0.2/host/psg_config.ini.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+25,BV1vQTz6xE53,分立逻辑TTL PSG 自制简谱宏 演奏欢乐颂 带音量和颤音控制,notes/25.md,命令和曲谱直接对应,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/host/play_songs.py,ref/0.1/host/play_songs.py.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/host/psg_songs_env_v02.py,ref/0.2/host/psg_songs_env_v02.py.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/host/psg_ft232h_v02.py,ref/0.2/host/psg_ft232h_v02.py.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/rtl/psg_voice.v,ref/0.1/rtl/psg_voice.v.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/Schematic_PSG1-v0.1_2026-06-30.pdf,ref/0.1/Schematic_PSG1-v0.1_2026-06-30.pdf
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/Sheet_1_2026-06-30.net,ref/0.1/Sheet_1_2026-06-30.net.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/docs/wiring-table.md,ref/0.1/docs/wiring-table.md.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.1/docs/mcu-interface.md,ref/0.1/docs/mcu-interface.md.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/rtl/psg_voice_v02.v,ref/0.2/rtl/psg_voice_v02.v.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/Main_2026-07-02.net,ref/0.2/Main_2026-07-02.net.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/SCH_PSG1-v0.2_2026-07-02.json,ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/docs/wiring-table.md,ref/0.2/docs/wiring-table.md.txt
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/tlc7524.pdf,ref/0.2/tlc7524.pdf
+26,BV1FkT86rE9Q,Discrete TTL PSG Demo 2,notes/26.md,曲库候选,PSG1 v0.2/Main_2026-07-01.net,ref/0.2/Main_2026-07-01.net.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/host/play_all_scales.py,ref/0.1/host/play_all_scales.py.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/host/play_scale_loop.py,ref/0.1/host/play_scale_loop.py.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/host/play_sweep.py,ref/0.1/host/play_sweep.py.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/docs/wiring-table.md,ref/0.1/docs/wiring-table.md.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,,index/scale-clock.csv
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/rtl/psg_voice.v,ref/0.1/rtl/psg_voice.v.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/Schematic_PSG1-v0.1_2026-06-30.pdf,ref/0.1/Schematic_PSG1-v0.1_2026-06-30.pdf
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/Sheet_1_2026-06-30.net,ref/0.1/Sheet_1_2026-06-30.net.txt
+27,BV1sATw6eEKj,全球首款分立 5片TTL PSG 音准音阶测试,notes/27.md,节奏对应脚本候选,PSG1 v0.1/docs/mcu-interface.md,ref/0.1/docs/mcu-interface.md.txt
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/host/play_scale_loop.py,ref/0.1/host/play_scale_loop.py.txt
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/docs/wiring-table.md,ref/0.1/docs/wiring-table.md.txt
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/docs/mcu-interface.md,ref/0.1/docs/mcu-interface.md.txt
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,,index/scale-clock.csv
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/rtl/psg_voice.v,ref/0.1/rtl/psg_voice.v.txt
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/Schematic_PSG1-v0.1_2026-06-30.pdf,ref/0.1/Schematic_PSG1-v0.1_2026-06-30.pdf
+28,BV1GtTw67Eh2,全国首款自制分立TTL PSG原型测试,notes/28.md,画面有接线文档,PSG1 v0.1/Sheet_1_2026-06-30.net,ref/0.1/Sheet_1_2026-06-30.net.txt

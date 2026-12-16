@@ -22,6 +22,7 @@
 !/WSG/test_read.py
 !/WSG/test_spfm.py
 !/WSG/test_wsg10.py
+!/WSG/test_phase.py
 !/WSG/tools/
 /WSG/tools/*
 !/WSG/tools/check_trace.py

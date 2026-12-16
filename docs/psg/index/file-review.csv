@@ -1,0 +1,195 @@
+﻿快照文件,检查类型,逐行数或字节,检查内容
+ref/0.1/docs/development-log.md.txt,.md,523,行数分项可重叠，时钟40、主机29、总线33、硬件109、存储及输出0、证据性质53
+ref/0.1/docs/mcu-interface.md.txt,.md,364,行数分项可重叠，时钟34、主机19、总线32、硬件41、存储及输出5、证据性质10
+ref/0.1/docs/wiring-table.md.txt,.md,310,行数分项可重叠，时钟6、主机30、总线31、硬件133、存储及输出1、证据性质6
+ref/0.1/host/analyze_duty.py.txt,.py,44,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/analyze_freq.py.txt,.py,40,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_cport.py.txt,.py,43,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_d1d2.py.txt,.py,40,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_gate_hold.py.txt,.py,55,2 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_high_note.py.txt,.py,54,2 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_long.py.txt,.py,74,3 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/diag_period_change.py.txt,.py,67,2 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/play_all_scales.py.txt,.py,122,10 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/play_scale_loop.py.txt,.py,87,9 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/play_songs.py.txt,.py,194,10 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/play_sweep.py.txt,.py,116,12 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/play_sweep_low.py.txt,.py,117,12 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/psg_ft232h.py.txt,.py,112,11 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_eeprom_read.py.txt,.py,91,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_ftdi.py.txt,.py,47,0 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_ftdi2.py.txt,.py,45,0 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_ftdi3.py.txt,.py,18,0 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_gpio_led.py.txt,.py,87,2 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_gpio_running.py.txt,.py,66,5 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_gpio_selfcheck.py.txt,.py,81,3 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_modes.py.txt,.py,85,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/host/test_running_all.py.txt,.py,49,1 个函数。直接 _bus_write 的行与地址 无
+ref/0.1/README.md.txt,.md,141,行数分项可重叠，时钟13、主机14、总线8、硬件15、存储及输出0、证据性质12
+ref/0.1/rtl/psg_voice.v.txt,.v,145,模块 psg_voice，只读源文件
+ref/0.1/Schematic_PSG1-v0.1_2026-06-30.pdf,.pdf,45,1 页，PDF 文字层单独保留
+ref/0.1/Schematic_PSG1-v0.1_2026-06-30.png,.png,439954,"(2923, 2068)"
+ref/0.1/Schematic_PSG1-v0.1_2026-06-30.svg.txt,.svg,5,
+ref/0.1/Sheet_1_2026-06-30.net.txt,.net,75,31 组信号，116 个不同端点
+ref/0.1/tb/psg_debug_tb.v.txt,.v,57,模块 psg_debug_tb，只读源文件
+ref/0.1/tb/psg_mcu_if_tb.v.txt,.v,100,模块 psg_mcu_if_tb，只读源文件
+ref/0.1/tb/psg_voice_tb.v.txt,.v,129,模块 psg_voice_tb，只读源文件
+ref/0.2/docs/design.md.txt,.md,132,行数分项可重叠，时钟0、主机3、总线24、硬件52、存储及输出41、证据性质6
+ref/0.2/docs/handoff.md.txt,.md,167,行数分项可重叠，时钟8、主机17、总线15、硬件33、存储及输出38、证据性质19
+ref/0.2/docs/wiring-table.md.txt,.md,171,行数分项可重叠，时钟2、主机12、总线15、硬件79、存储及输出40、证据性质4
+ref/0.2/host/psg_adsr_songs_v02.py.txt,.py,697,47 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/host/psg_adsr_v02.py.txt,.py,257,14 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/host/psg_config.ini.txt,.ini,9,配置节 [tempo] [vibrato]
+ref/0.2/host/psg_env_v02.py.txt,.py,109,8 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/host/psg_ft232h_v02.bak.py.txt,.py,140,9 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/host/psg_ft232h_v02.py.txt,.py,140,9 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/host/psg_songs.ini.txt,.ini,105,配置节 [song_1] [song_2] [song_3] [song_4] [song_5] [song_6] [song_7]
+ref/0.2/host/psg_songs_env_v02.py.txt,.py,189,11 个函数。直接 _bus_write 的行与地址 无
+ref/0.2/Main_2026-07-01.net.txt,.net,88,36 组信号，134 个不同端点
+ref/0.2/Main_2026-07-02.net.txt,.net,88,36 组信号，133 个不同端点
+ref/0.2/rtl/psg_voice_v02.v.txt,.v,94,模块 psg_voice_v02，只读源文件
+ref/0.2/run_sim.bat.txt,.bat,28,
+ref/0.2/SCH_PSG1-v0.2_2026-07-02.json.txt,.json,267,1 页，共 225 个图形记录，按原始文档页序提取 LIB
+ref/0.2/Schematic_PSG1-v0.2_2026-07-02.pdf,.pdf,114,1 页，PDF 文字层单独保留
+ref/0.2/tb/psg_v02_debug.v.txt,.v,44,模块 psg_v02_debug，只读源文件
+ref/0.2/tb/psg_voice_v02_tb.v.txt,.v,139,模块 psg_voice_v02_tb，只读源文件
+ref/0.2/tlc7524.docx,.docx,1599,
+ref/0.2/tlc7524.pdf,.pdf,875,28 页，PDF 文字层单独保留
+ref/0.2/tlc7528.pdf,.pdf,1345,33 页，PDF 文字层单独保留
+ref/0.3/docs/design.md.txt,.md,1080,行数分项可重叠，时钟143、主机5、总线55、硬件243、存储及输出256、证据性质103
+ref/0.3/docs/handoff.md.txt,.md,164,行数分项可重叠，时钟10、主机6、总线1、硬件31、存储及输出34、证据性质30
+ref/0.3/docs/wiring-table-rev-a.md.txt,.md,451,行数分项可重叠，时钟31、主机11、总线15、硬件202、存储及输出68、证据性质22
+ref/0.3/docs/wiring-table.md.txt,.md,611,行数分项可重叠，时钟44、主机23、总线41、硬件293、存储及输出75、证据性质17
+ref/0.3/host/psg_adsr_songs_v03.py.txt,.py,845,64 个函数。直接 _bus_write 的行与地址 无
+ref/0.3/host/psg_config.ini.txt,.ini,9,配置节 [tempo] [vibrato]
+ref/0.3/host/psg_noisetest_v03.py.txt,.py,188,11 个函数。直接 _bus_write 的行与地址 无
+ref/0.3/host/psg_songs.ini.txt,.ini,105,配置节 [song_1] [song_2] [song_3] [song_4] [song_5] [song_6] [song_7]
+ref/0.3/host/psg_voltest_v03.py.txt,.py,205,11 个函数。直接 _bus_write 的行与地址 无
+ref/0.3/README.md.txt,.md,187,行数分项可重叠，时钟17、主机1、总线10、硬件41、存储及输出46、证据性质24
+ref/0.3/rtl/psg_noise_374_v03.v.txt,.v,112,模块 psg_noise_374_v03，只读源文件
+ref/0.3/rtl/psg_noise_v03.v.txt,.v,109,模块 psg_noise_v03，只读源文件
+ref/0.3/rtl/psg_square_duty_v03.v.txt,.v,146,模块 psg_square_duty_v03，只读源文件
+ref/0.3/tb/bind_C3.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/bind_C4.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/bind_C5.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/bind_C6.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/bind_C7.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/duty_125_A2.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/duty_25_A2.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/duty_25_A3.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/duty_50_A4.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/noise374_test.wav,旧仿真音频，排除实录,1280044,64000 Hz / 1 ch / 16 bit / 1280000 字节音频
+ref/0.3/tb/psg_duty_verify_tb.v.txt,.v,101,模块 psg_duty_verify_tb，只读源文件
+ref/0.3/tb/psg_duty_wav_tb.v.txt,.v,83,模块 psg_duty_wav_tb，只读源文件
+ref/0.3/tb/psg_lfsr_lock_tb.v.txt,.v,90,模块 psg_lfsr_lock_tb，只读源文件
+ref/0.3/tb/psg_noise_374_tb.v.txt,.v,160,模块 psg_noise_374_tb，只读源文件
+ref/0.3/tb/psg_noise_374_wav_tb.v.txt,.v,155,模块 psg_noise_374_wav_tb，只读源文件
+ref/0.3/tb/psg_noise_bind_wav_tb.v.txt,.v,150,模块 psg_noise_bind_wav_tb，只读源文件
+ref/0.3/tb/psg_noise_v03_tb.v.txt,.v,154,模块 psg_noise_v03_tb，只读源文件
+ref/0.3/tb/psg_noise_wav_tb.v.txt,.v,141,模块 psg_noise_wav_tb，只读源文件
+ref/0.3/tb/白噪_独立_÷16.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/白噪_独立_÷2.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/白噪_独立_÷4.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.3/tb/白噪_独立_÷8.wav,旧仿真音频，排除实录,64044,64000 Hz / 1 ch / 16 bit / 64000 字节音频
+ref/0.4/docs/design.md.txt,.md,476,行数分项可重叠，时钟21、主机22、总线152、硬件91、存储及输出52、证据性质53
+ref/0.4/docs/handoff.md.txt,.md,218,行数分项可重叠，时钟18、主机14、总线28、硬件21、存储及输出30、证据性质21
+ref/0.4/docs/wiring-table-bus.md.txt,.md,311,行数分项可重叠，时钟4、主机9、总线64、硬件169、存储及输出18、证据性质2
+ref/0.4/docs/wiring-table-noise.md.txt,.md,71,行数分项可重叠，时钟4、主机2、总线11、硬件31、存储及输出14、证据性质4
+ref/0.4/docs/wiring-table-square.md.txt,.md,70,行数分项可重叠，时钟4、主机4、总线15、硬件31、存储及输出7、证据性质2
+ref/0.4/host/psg_adsr_songs_v04.py.txt,.py,1358,88 个函数。直接 _bus_write 的行与地址 195=2 / 211=1 / 223=4 / 1239=2 / 1241=4
+ref/0.4/host/psg_config.ini.txt,.ini,9,配置节 [tempo] [vibrato]
+ref/0.4/host/psg_noisetest_v04.py.txt,.py,231,14 个函数。直接 _bus_write 的行与地址 129=4 / 134=1
+ref/0.4/host/psg_songs.ini.txt,.ini,215,配置节 [noise_1] [noise_2] [noise_3] [noise_4] [square_1] [square_2] [square_3] [song_1] [song_2] [song_3] [song_4] [song_5] [song_6] [song_7] [song_8] [song_9]
+ref/0.4/host/psg_squaretest_v04.py.txt,.py,227,12 个函数。直接 _bus_write 的行与地址 116=1 / 126=2
+ref/0.4/MCU_Port_2026-07-08.net.txt,.net,293,122 组信号，579 个不同端点
+ref/0.4/rtl/psg3_top.v.txt,.v,209,模块 psg3_top，只读源文件
+ref/0.4/SCH_PSG3-v0.4_2026-07-08.json.txt,.json,1064,5 页，共 890 个图形记录，按原始文档页序提取 LIB
+ref/0.4/Schematic_PSG3-v0.4_2026-07-08.pdf,.pdf,409,5 页，PDF 文字层单独保留
+ref/0.4/tb/psg3_bus_tb.v.txt,.v,213,模块 psg3_bus_tb，只读源文件
+ref/0.4/tb/psg3_top_tb.v.txt,.v,145,模块 psg3_top_tb，只读源文件
+ref/0.5/docs/bus-write-timing.md.txt,.md,251,行数分项可重叠，时钟3、主机10、总线88、硬件4、存储及输出5、证据性质19
+ref/0.5/docs/findings-2026-07-14.md.txt,.md,384,行数分项可重叠，时钟66、主机1、总线36、硬件41、存储及输出98、证据性质42
+ref/0.5/docs/handoff.md.txt,.md,527,行数分项可重叠，时钟41、主机12、总线100、硬件63、存储及输出92、证据性质27
+ref/0.5/docs/inventory.md.txt,.md,570,行数分项可重叠，时钟62、主机16、总线32、硬件41、存储及输出45、证据性质32
+ref/0.5/docs/wavetable-rev-d-list.md.txt,.md,260,行数分项可重叠，时钟0、主机0、总线257、硬件1、存储及输出65、证据性质3
+ref/0.5/docs/wiring-table-bus.md.txt,.md,354,行数分项可重叠，时钟2、主机9、总线71、硬件203、存储及输出57、证据性质1
+ref/0.5/docs/wiring-table-noise.md.txt,.md,53,行数分项可重叠，时钟7、主机0、总线5、硬件11、存储及输出8、证据性质1
+ref/0.5/docs/wiring-table-prescaler.md.txt,.md,137,行数分项可重叠，时钟17、主机0、总线9、硬件40、存储及输出6、证据性质0
+ref/0.5/docs/wiring-table-rev-a.md.txt,.md,387,行数分项可重叠，时钟39、主机0、总线14、硬件159、存储及输出39、证据性质14
+ref/0.5/docs/wiring-table-rev-b.md.txt,.md,307,行数分项可重叠，时钟21、主机0、总线5、硬件100、存储及输出16、证据性质4
+ref/0.5/docs/wiring-table-rev-c.md.txt,.md,423,行数分项可重叠，时钟16、主机0、总线30、硬件115、存储及输出27、证据性质8
+ref/0.5/docs/wiring-table-rev-d.md.txt,.md,484,行数分项可重叠，时钟23、主机3、总线95、硬件177、存储及输出98、证据性质3
+ref/0.5/docs/wiring-table-rev-d2.md.txt,.md,144,行数分项可重叠，时钟17、主机2、总线24、硬件20、存储及输出21、证据性质1
+ref/0.5/docs/wiring-table-rev-e.md.txt,.md,470,行数分项可重叠，时钟17、主机1、总线105、硬件217、存储及输出71、证据性质4
+ref/0.5/docs/wiring-table-rev-e2.md.txt,.md,502,行数分项可重叠，时钟19、主机1、总线118、硬件227、存储及输出75、证据性质6
+ref/0.5/docs/wiring-table-rev-e3.md.txt,.md,404,行数分项可重叠，时钟23、主机0、总线86、硬件170、存储及输出31、证据性质9
+ref/0.5/docs/wiring-table-uni.md.txt,.md,573,行数分项可重叠，时钟20、主机9、总线29、硬件299、存储及输出50、证据性质6
+ref/0.5/host/gen_rev_d2_rom.py.txt,.py,332,28 个函数。直接 _bus_write 的行与地址 无
+ref/0.5/host/gen_rev_d_rom.py.txt,.py,389,29 个函数。直接 _bus_write 的行与地址 无
+ref/0.5/host/gen_rev_e3_rom.py.txt,.py,145,5 个函数。直接 _bus_write 的行与地址 无
+ref/0.5/host/gen_rev_e_rom.py.txt,.py,261,17 个函数。直接 _bus_write 的行与地址 无
+ref/0.5/host/psg3_noisetest_v05.py.txt,.py,232,14 个函数。直接 _bus_write 的行与地址 130=4 / 135=1
+ref/0.5/host/psg3_rev_d2_test.py.txt,.py,196,14 个函数。直接 _bus_write 的行与地址 113=8 / 114=16 / 115=32
+ref/0.5/host/psg3_rev_d_test.py.txt,.py,294,16 个函数。直接 _bus_write 的行与地址 150=8 / 152=16 / 161=16 / 169=32 / 179=8 / 180=16 / 181=32 / 186=8 / 187=16
+ref/0.5/host/psg3_rev_e2_test.py.txt,.py,315,20 个函数。直接 _bus_write 的行与地址 140=32 / 149=8 / 151=16 / 160=16 / 197=8 / 198=16 / 204=8 / 205=16
+ref/0.5/host/psg3_rev_e3_test.py.txt,.py,263,16 个函数。直接 _bus_write 的行与地址 123=8 / 125=16 / 134=16 / 142=32 / 152=8 / 153=16 / 154=32 / 159=8 / 160=16
+ref/0.5/host/psg3_rev_e_test.py.txt,.py,271,16 个函数。直接 _bus_write 的行与地址 130=8 / 132=16 / 139=16 / 146=32 / 153=8 / 154=16 / 155=32 / 164=8 / 165=16
+ref/0.5/host/psg3_test_v05.py.txt,.py,244,12 个函数。直接 _bus_write 的行与地址 131=8 / 133=16 / 139=32
+ref/0.5/host/rev_d2_wavetable.bin,镜像尺寸,16384,256 组 × 64 字节
+ref/0.5/host/rev_d2_wavetable.hex.txt,.hex,16384,
+ref/0.5/host/rev_d_wavetable.bin,镜像尺寸,65536,256 组 × 256 字节
+ref/0.5/host/rev_e3_rom.bin,镜像尺寸,131072,16 组 × 8192 字节
+ref/0.5/host/rev_e3_rom_4x.bin,镜像尺寸,131072,16 组 × 8192 字节
+ref/0.5/host/rev_e_rom.bin,镜像尺寸,131072,16 组 × 8192 字节
+ref/0.5/host/uni_period_table.h.txt,.h,189,
+ref/0.5/host/uni_sim.c.txt,.c,383,
+ref/0.5/pcm/drum/2608_BD.WAV,源采样,5352,48000 Hz / 1 ch / 16 bit / 5004 字节音频
+ref/0.5/pcm/drum/2608_HH.WAV,源采样,5040,48000 Hz / 1 ch / 16 bit / 4692 字节音频
+ref/0.5/pcm/drum/2608_RIM.WAV,源采样,4170,48000 Hz / 1 ch / 16 bit / 3822 字节音频
+ref/0.5/pcm/drum/2608_SD.WAV,源采样,7734,48000 Hz / 1 ch / 16 bit / 7386 字节音频
+ref/0.5/pcm/drum/2608_TOM.WAV,源采样,13824,48000 Hz / 1 ch / 16 bit / 13476 字节音频
+ref/0.5/pcm/drum/2608_TOP.WAV,源采样,62290,48000 Hz / 1 ch / 16 bit / 61942 字节音频
+ref/0.5/pcm/ins/01_piano.wav,源采样,4700,17640 Hz / 1 ch / 16 bit / 4656 字节音频
+ref/0.5/pcm/ins/02_slapbass.wav,源采样,7382,17640 Hz / 1 ch / 16 bit / 7338 字节音频
+ref/0.5/pcm/ins/03_shakuhachi.wav,源采样,7846,17640 Hz / 1 ch / 16 bit / 7802 字节音频
+ref/0.5/pcm/ins/04_oboe.wav,源采样,8086,17640 Hz / 1 ch / 16 bit / 8042 字节音频
+ref/0.5/pcm/ins/05_trumpet.wav,源采样,8440,17640 Hz / 1 ch / 16 bit / 8396 字节音频
+ref/0.5/pcm/ins/06_blow.wav,源采样,10350,17640 Hz / 1 ch / 16 bit / 10306 字节音频
+ref/0.5/pcm/ins/07_oboe2.wav,源采样,10980,17640 Hz / 1 ch / 16 bit / 10936 字节音频
+ref/0.5/pcm/ins/08_strings.wav,源采样,12674,17640 Hz / 1 ch / 16 bit / 12630 字节音频
+ref/0.5/pcm/ins/09_harp.wav,源采样,14790,17640 Hz / 1 ch / 16 bit / 14746 字节音频
+ref/0.5/pcm/ins/10_guitar.wav,源采样,14932,17640 Hz / 1 ch / 16 bit / 14888 字节音频
+ref/0.5/README.md.txt,.md,148,行数分项可重叠，时钟9、主机4、总线17、硬件30、存储及输出43、证据性质24
+ref/0.5/rtl/psg3_top.v.txt,.v,327,模块 psg3_top，只读源文件
+ref/0.5/rtl/rev_d2/psg3_rev_d2_top.v.txt,.v,133,模块 psg3_rev_d2_top，只读源文件
+ref/0.5/rtl/rev_e/psg3_rev_e_inst.v.txt,.v,279,模块 psg3_rev_e_inst，只读源文件
+ref/0.5/rtl/rev_e/psg3_rev_e_top.v.txt,.v,204,模块 psg3_rev_e_top，只读源文件
+ref/0.5/rtl/rev_e/rev_e_rom_init.hex.txt,.hex,53,
+ref/0.5/sch/Noise_2026-07-15.net.txt,.net,477,194 组信号，1153 个不同端点
+ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt,.net,477,194 组信号，1153 个不同端点
+ref/0.5/sch/SCH_PSG4-v0.52_2026-07-15.json.txt,.json,1996,8 页，共 1737 个图形记录，按原始文档页序提取 LIB
+ref/0.5/sch/Schematic_PSG4-v0.52_2026-07-15.pdf,.pdf,631,8 页，PDF 文字层单独保留
+ref/0.5/tb/cd4029_tb.v.txt,.v,141,模块 cd4029_tb，只读源文件
+ref/0.5/tb/cd4029_tri_tb.v.txt,.v,106,模块 cd4029_tri_tb，只读源文件
+ref/0.5/tb/duty_saw.wav,旧仿真音频，排除实录,4000044,250000 Hz / 1 ch / 16 bit / 4000000 字节音频
+ref/0.5/tb/duty_sq.wav,旧仿真音频，排除实录,4000044,250000 Hz / 1 ch / 16 bit / 4000000 字节音频
+ref/0.5/tb/duty_tri.wav,旧仿真音频，排除实录,4000044,250000 Hz / 1 ch / 16 bit / 4000000 字节音频
+ref/0.5/tb/psg3_uni_tb.v.txt,.v,120,模块 psg3_uni_tb，只读源文件
+ref/0.5/tb/rev_d2/psg3_rev_d2_tb.v.txt,.v,60,模块 psg3_rev_d2_tb，只读源文件
+ref/0.5/tb/rev_d2/psg3_rev_d2_top.v.txt,.v,133,模块 psg3_rev_d2_top，只读源文件
+ref/0.5/tb/rev_d2/rev_d2_wavetable.hex.txt,.hex,16384,
+ref/0.5/tb/rev_d2/run.bat.txt,.bat,6,
+ref/0.5/tb/rev_e/debug_tb.v.txt,.v,35,模块 debug_tb，只读源文件
+ref/0.5/tb/rev_e/psg3_rev_e_inst_tb.v.txt,.v,121,模块 psg3_rev_e_inst_tb，只读源文件
+ref/0.5/tb/rev_e/psg3_rev_e_tb.v.txt,.v,166,模块 psg3_rev_e_tb，只读源文件
+ref/0.5/tb/rev_e/psg3_rev_e_top.v.txt,.v,204,模块 psg3_rev_e_top，只读源文件
+ref/0.5/tb/rev_e/rev_e_rom_init.hex.txt,.hex,53,
+ref/0.5/tb/rev_e/run.bat.txt,.bat,6,
+ref/0.5/tb/rev_e/run_dbg.bat.txt,.bat,6,
+ref/0.5/tb/rev_e/run_inst.bat.txt,.bat,14,
+ref/0.5/tb/rev_e/run_sim.bat.txt,.bat,16,
+ref/0.5/tb/rev_e/test.v.txt,.v,1,模块 t，只读源文件
+ref/0.5/tb/rsaw_sweep.wav,旧仿真音频，排除实录,12750044,250000 Hz / 1 ch / 16 bit / 12750000 字节音频
+ref/0.5/tb/saw_sweep.wav,旧仿真音频，排除实录,12750044,250000 Hz / 1 ch / 16 bit / 12750000 字节音频
+ref/0.5/tb/sq_sweep.wav,旧仿真音频，排除实录,12750044,250000 Hz / 1 ch / 16 bit / 12750000 字节音频
+ref/0.5/tb/tri_sweep.wav,旧仿真音频，排除实录,12750044,250000 Hz / 1 ch / 16 bit / 12750000 字节音频

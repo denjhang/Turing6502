@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18　分立TTL PSG 音色切换 3</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="18.md">Markdown</a></nav></header>
+<main><article><h1>18　分立TTL PSG 音色切换 3</h1>
+<p><a href="17.html">上一条</a>　<a href="../README.html">合集</a>　<a href="19.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV1U8Tn6ZEPb/">原视频</a></p>
+<p>2026-07-03　·　BV1U8Tn6ZEPb　·　80.11 s　·　1080 × 1920</p>
+<p>早期实物 · 音色 Ⅲ · 长镜头</p>
+<h2>手动音色过渡　·　8–12 片 IC　·　约 80–145 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>开头可见大部分板面，之后集中在右手、黄色线和白色线圈，末尾镜头重新拉开。</td></tr>
+<tr><td>上位机</td><td>无运行横幅。可对照 v02 包络乐谱和 v03 的控制位；不能确定由哪个引脚实际切换。</td></tr>
+<tr><td>外设与时钟</td><td>可辨上部供电和灯光、手动跳线。时钟模块及音箱的位置无法从该取景判断。</td></tr>
+<tr><td>对应硬件</td><td>以 v0.2 的 2×373、2×161、00、74、374 和 7524 为起点。对照 v0.3 新增的 74、08、153、4053，不借镜头补全这些实物型号。 v02 用 C0–7 送数据，D4、D5、D6 为 LE、A0、复位。更早的 play_songs.py 在 D5 控制 gate。</td></tr>
+<tr><td>接线估计</td><td>只估旋律和音色路径。按早期双板 83 个连接至 CH0 十二片推算。若同时接完整独立噪声链，另看第 13 条。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>0–25 秒前后两组音区明显不同，之后有停顿。约 35 秒起听到重复高音，40 秒后音量多次骤降，50 秒后声音偏细、偏远，尾段仍能辨认旋律。</p>
+<p><a href="../full/18.csv">逐秒音频与画面变化</a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.2/host/psg_adsr_songs_v02.py.txt">psg_adsr_songs_v02.py</a> · <a href="../ref/0.2/host/psg_songs.ini.txt">psg_songs.ini</a> · <a href="../ref/0.3/host/psg_adsr_songs_v03.py.txt">psg_adsr_songs_v03.py</a> · <a href="../ref/0.2/host/psg_config.ini.txt">psg_config.ini</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.2/docs/wiring-table.md.txt">wiring-table.md</a> · <a href="../ref/0.3/docs/wiring-table.md.txt">wiring-table.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.2/rtl/psg_voice_v02.v.txt">psg_voice_v02.v</a> · SCH_PSG1-v0.2_2026-07-02.json（本地归档） · <a href="../ref/0.3/rtl/psg_square_duty_v03.v.txt">psg_square_duty_v03.v</a></td></tr>
+<tr><td>图纸、网表与器件资料</td><td><a href="../ref/0.2/Main_2026-07-02.net.txt">Main_2026-07-02.net</a> · Schematic_PSG1-v0.2_2026-07-02.pdf（本地归档） · tlc7524.pdf（本地归档）</td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV1U8Tn6ZEPb/?t=4">4.00 秒</a>　手在黄色和白色线旁操作。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1U8Tn6ZEPb/?t=42">42.00 秒</a>　近拍下半板，手指挡住跳线端部。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1U8Tn6ZEPb/?t=76">76.00 秒</a>　长镜头仍围绕同一小片孔区。</h3>
+<h2>听到什么</h2>
+<p>两组音区有明显差别，后段逐渐偏细，能听见多次响度变化。</p>
+<h2>与旧库对照</h2>
+<p>与第 19、20 条的短镜头互补。上位机可以承担旋律、音量和颤音，画面另有实物侧操作。</p>
+<p>无法把每次变化都归给软件或手动改线，不能给黄色线编造一个网络名。</p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -30.92 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/18_s.png"><img src="../frames/18_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="17.html">上一条</a>　<a href="../README.html">合集</a>　<a href="19.html">下一条</a></p></article></main></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12　Discrete TTL PSG - LFSR Noise Sweep</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="12.md">Markdown</a></nav></header>
+<main><article><h1>12　Discrete TTL PSG - LFSR Noise Sweep</h1>
+<p><a href="11.html">上一条</a>　<a href="../README.html">合集</a>　<a href="13.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV1SZMa6wEbR/">原视频</a></p>
+<p>2026-07-08　·　BV1SZMa6wEbR　·　65.02 s　·　1080 × 1920</p>
+<p>界面对应，版本未唯一确定 · LFSR · 扫频</p>
+<h2>v03 或 v04　·　19 或 26 片 IC　·　约 190–275 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>约 53 秒离开屏幕，随后 USB 模块、密集板组和外部发生器同时入镜。无法从该角度确认 164 或 374 路线。</td></tr>
+<tr><td>上位机</td><td>终端显示跟方波 TC 和独立分频。两代界面相近，v03 的 D7 选通与 v04 的 04 地址分列为两条路径。</td></tr>
+<tr><td>外设与时钟</td><td>电脑终端、键盘、USB 桥、供电、ZK-PP1 的四个端子均接线。59 秒读到 64.16、050%。</td></tr>
+<tr><td>对应硬件</td><td>CH1 的七片为 161、153、4070、00、7524、控制 374 和一片移位器件。原稿用 164，修订稿用另一片 374，另借 CH0 的 00。不能按音色认定是哪种接法。v04 则用独热地址，按有方波和噪声两路算。</td></tr>
+<tr><td>接线估计</td><td>v03 约 190–230 根，v04 图面约 270 根。档位和跟随界面两代都有。v04 两个 Python 入口都写 0x04。网表 REG_CP[2 从 U35.8 到 U12.11 或 U25.11，REG_CP[6 只列 U36.8。RTL 第 151–153 行却取 reg6，即 0x40。复核视频操作按程序与网表的 04 解读，不能按这个 RTL 重放。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>开头较轻，约 5 秒后有断续低噪和细嘶声。15–32 秒在风声和颗粒音之间来回，35–48 秒有明显由低向高的扫动。约 50 秒后连续变亮再转低，尾端是短促的几次低噪。</p>
+<p><a href="../full/12.csv">逐秒音频与画面变化</a></p>
+<p><a href="https://www.bilibili.com/video/BV1SZMa6wEbR/?t=59">59 秒局部，回到原片</a></p>
+<p><a href="../frames/f12_59.jpg"><img src="../frames/f12_59.jpg" alt="局部 59 s" loading="lazy"></a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.3/host/psg_noisetest_v03.py.txt">psg_noisetest_v03.py</a> · <a href="../ref/0.4/host/psg_noisetest_v04.py.txt">psg_noisetest_v04.py</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.4/docs/wiring-table-noise.md.txt">wiring-table-noise.md</a> · <a href="../ref/0.4/docs/wiring-table-bus.md.txt">wiring-table-bus.md</a> · <a href="../ref/0.3/docs/wiring-table.md.txt">wiring-table.md</a> · <a href="../ref/0.3/docs/wiring-table-rev-a.md.txt">wiring-table-rev-a.md</a> · <a href="../ref/0.4/docs/wiring-table-square.md.txt">wiring-table-square.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.3/rtl/psg_square_duty_v03.v.txt">psg_square_duty_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_374_v03.v.txt">psg_noise_374_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_v03.v.txt">psg_noise_v03.v</a> · <a href="../ref/0.4/rtl/psg3_top.v.txt">psg3_top.v</a> · SCH_PSG3-v0.4_2026-07-08.json（本地归档）</td></tr>
+<tr><td>图纸、网表与器件资料</td><td><a href="../ref/0.4/MCU_Port_2026-07-08.net.txt">MCU_Port_2026-07-08.net</a> · Schematic_PSG3-v0.4_2026-07-08.pdf（本地归档）</td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV1SZMa6wEbR/?t=15">15.00 秒</a>　终端同时有 ÷16、4 kHz、跟方波 TC 和后续独立分频状态。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1SZMa6wEbR/?t=40">40.00 秒</a>　右侧方波频率列持续变化，左侧是音量和档位。</h3>
+<h3><a href="https://www.bilibili.com/video/BV1SZMa6wEbR/?t=57">57.00 秒</a>　镜头切到 USB 模块、蓝色显示模块和实物排线。</h3>
+<p><a href="../frames/12-57.jpg"><img src="../frames/12-57.jpg" alt="12 / 57 秒" loading="lazy"></a></p>
+<h2>听到什么</h2>
+<p>宽带嘶声随操作由暗变亮又变窄，和单个音符的变调听感不同。</p>
+<h2>与旧库对照</h2>
+<p>绑定模式要看方波 TC 一栏，左侧固定档标签可能仍显示原值。v03 和 v04 测试器都提供类似界面，后者使用独热地址 01 和 04。</p>
+<p>4 kHz 和 32 kHz 是界面档名。录音不能直接量得 32 kHz 时钟，也不能还原反馈多项式。</p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -35.99 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/12_s.png"><img src="../frames/12_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="11.html">上一条</a>　<a href="../README.html">合集</a>　<a href="13.html">下一条</a></p></article></main></body></html>

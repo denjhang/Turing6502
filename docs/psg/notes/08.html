@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08　分立TTL PSG 4bit 锯齿波合成测试</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="08.md">Markdown</a></nav></header>
+<main><article><h1>08　分立TTL PSG 4bit 锯齿波合成测试</h1>
+<p><a href="07.html">上一条</a>　<a href="../README.html">合集</a>　<a href="09.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV13WNQ6jEiX/">原视频</a></p>
+<p>2026-07-14　·　BV13WNQ6jEiX　·　42.14 s　·　1080 × 1920</p>
+<p>结构候选 rev.a · 4 位 · 锯齿</p>
+<h2>rev.a 候选　·　约 17–20 片 IC　·　约 170–220 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>先对准右侧板，再移到左侧键盘。17 秒后镜头长时间停在疏一些的右侧，能看到线束从其他板跨进来。</td></tr>
+<tr><td>上位机</td><td>有实体按键动作，未读到脚本名。rev.a 逻辑和统一版都有 16 步锯齿，后者脚本只能作为操作对照。</td></tr>
+<tr><td>外设与时钟</td><td>键盘、紫色 USB 板、顶部供电板，10.6 秒左下角蓝色屏可见 64.00。哪些分区吃此时钟未在片中追线确认。</td></tr>
+<tr><td>对应硬件</td><td>共用前端按两片 373、04、三片 08 和地址 374 计七片。两片数据寄存器，加 3×161、按修订清单 3×74 和 2×7524，合计 17。接线稿有多次改数。 对应总线为 C0–7 分时送地址和数据，D4–7 分别为 A0、/WR、/RST、/CS。</td></tr>
+<tr><td>接线估计</td><td>按分频链估算。备选统一版按图第 1＋6 页为 20 片、216 个连接。附图和 RTL 描述统一版，不能替代 rev.a 专表。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>开头台阶上行到尖细高音，随即扫回，中段多次保持高音后停顿。约 30 秒突然滑到很低的粗嗡，又快速扫高，末尾回到中低区。</p>
+<p><a href="../full/08.csv">逐秒音频与画面变化</a></p>
+<p><a href="https://www.bilibili.com/video/BV13WNQ6jEiX/?t=10">10.6 秒局部，回到原片</a></p>
+<p><a href="../frames/f8_10.6.jpg"><img src="../frames/f8_10.6.jpg" alt="局部 10.6 s" loading="lazy"></a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.5/host/psg3_test_v05.py.txt">psg3_test_v05.py</a> · <a href="../ref/0.5/host/uni_sim.c.txt">uni_sim.c</a> · <a href="../ref/0.5/host/uni_period_table.h.txt">uni_period_table.h</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.5/docs/wiring-table-rev-a.md.txt">wiring-table-rev-a.md</a> · <a href="../ref/0.5/docs/wiring-table-uni.md.txt">wiring-table-uni.md</a> · <a href="../ref/0.5/docs/wiring-table-bus.md.txt">wiring-table-bus.md</a> · <a href="../ref/0.5/docs/bus-write-timing.md.txt">bus-write-timing.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td>SCH_PSG4-v0.52_2026-07-15.json（本地归档） · <a href="../ref/0.5/rtl/psg3_top.v.txt">psg3_top.v</a></td></tr>
+<tr><td>图纸、网表与器件资料</td><td>Schematic_PSG4-v0.52_2026-07-15.pdf（本地归档） · <a href="../ref/0.5/sch/rev.e-PCM_2026-07-15.net.txt">rev.e-PCM_2026-07-15.net</a></td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV13WNQ6jEiX/?t=10">10.54 秒</a>　按键、上方供电模块和整个板组同框。</h3>
+<h3><a href="https://www.bilibili.com/video/BV13WNQ6jEiX/?t=19">19.00 秒</a>　靠右的纵列 DIP 与红、蓝、白线交叉。</h3>
+<h3><a href="https://www.bilibili.com/video/BV13WNQ6jEiX/?t=35">35.00 秒</a>　右侧一列有较多空孔，跨板线进入另一侧。</h3>
+<h2>听到什么</h2>
+<p>能听到台阶式变调，从较高的明亮声转到低音区的嗡鸣，低音时颗粒感更明显。</p>
+<h2>与旧库对照</h2>
+<p>rev.a 记录利用 1、2、4、8 权重组合四个二进制位，形成 0 到 15 的 16 步锯齿。另一份统一驱动也有 16 步模式，两份都附在下方。</p>
+<p>没有端口波形或可辨别的程序名，无法从声音区分分频链叠加与统一计数器。不能按 rev.d 的 256 点反算。</p>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -34.0 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/08_s.png"><img src="../frames/08_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="07.html">上一条</a>　<a href="../README.html">合集</a>　<a href="09.html">下一条</a></p></article></main></body></html>

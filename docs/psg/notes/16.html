@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16　自制分立TTL PSG 占空比/音色/噪音 软件控制切换</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="../../psg/README.html">TTL / 音源</a><a href="../../psg/实板规模与验收.html">实板与时基</a><a href="16.md">Markdown</a></nav></header>
+<main><article><h1>16　自制分立TTL PSG 占空比/音色/噪音 软件控制切换</h1>
+<p><a href="15.html">上一条</a>　<a href="../README.html">合集</a>　<a href="17.html">下一条</a>　　<a href="https://www.bilibili.com/video/BV16EMc6tEjy/">原视频</a></p>
+<p>2026-07-04　·　BV16EMc6tEjy　·　41.59 s　·　1080 × 1920</p>
+<p>同期实物对照 · 软件音色 · 整板</p>
+<h2>v0.3 音色　·　12–19 片 IC　·　约 120–230 根跳线的工作量</h2>
+<div class="scroll"><table>
+<tr><th>核对项</th><th>现场与资料</th></tr>
+<tr><td>镜头与布局</td><td>片头有短暂的屏幕，接着镜头固定在板面。中央线束与两侧的松散回线对比明显。</td></tr>
+<tr><td>上位机</td><td>0.33 秒可见占空比、REF、音色更新和曲目行。支持 v03 播放器系列，文件名和参数未入镜。</td></tr>
+<tr><td>外设与时钟</td><td>显示器、键盘、USB 线、带绿灯的供电模块和红灯。仅有蓝色边缘的画面不用于读取时钟。</td></tr>
+<tr><td>对应硬件</td><td>CH0 清单 U0–U11 含 2×373、2×161、00、2×74、374、7524、08、153、4053。控制字扩展占空比、mode 和 REF。若另接全套 CH1 再加七片。开关切出噪声不能单独证明独立通道已经全部装上。 v03 用 C0–7 送数据，D4–7 对应 LE、A0、复位、A1。</td></tr>
+<tr><td>接线估计</td><td>按 CH0 下限与两路合计两种配置估算。v0.3 存档以文字接线表与分模块 RTL 为主，完整板级网表缺失。</td></tr>
+</table></div>
+<p>按对应功能区估计，桥、时钟、电源模块另计。跳线数按网表或相邻版本折算。保留在板上的旧电路、共用铜夹、跨轨桥线及未入镜部分都可能改变实数。<a href="../实板规模与验收.html">查看计数依据与时基</a></p>
+<h2>从片头听到片尾</h2>
+<p>先是高音，随后转为带颤动的较低音。约 13–21 秒之间音符夹着短沙声，后半高低两个音区交替，尾段再次出现短促的高音。</p>
+<p><a href="../full/16.csv">逐秒音频与画面变化</a></p>
+<p><a href="https://www.bilibili.com/video/BV16EMc6tEjy/?t=0">0.33 秒局部，回到原片</a></p>
+<h2>本片对应文件</h2>
+<p>源码和接线稿按归档版本对应，文本副本加 .txt。文件名后标注本地归档的资源未随公开仓库分发。</p>
+<div class="scroll"><table>
+<tr><th>用途</th><th>点开原件</th></tr>
+<tr><td>上位机及曲谱</td><td><a href="../ref/0.3/host/psg_adsr_songs_v03.py.txt">psg_adsr_songs_v03.py</a> · <a href="../ref/0.3/host/psg_songs.ini.txt">psg_songs.ini</a> · <a href="../ref/0.3/host/psg_config.ini.txt">psg_config.ini</a></td></tr>
+<tr><td>接线表与总线</td><td><a href="../ref/0.3/docs/wiring-table.md.txt">wiring-table.md</a> · <a href="../ref/0.3/docs/wiring-table-rev-a.md.txt">wiring-table-rev-a.md</a></td></tr>
+<tr><td>设计源码、波表与镜像</td><td><a href="../ref/0.3/rtl/psg_square_duty_v03.v.txt">psg_square_duty_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_374_v03.v.txt">psg_noise_374_v03.v</a> · <a href="../ref/0.3/rtl/psg_noise_v03.v.txt">psg_noise_v03.v</a></td></tr>
+<tr><td>实验及分析记录</td><td><a href="../ref/0.3/docs/design.md.txt">design.md</a> · <a href="../index/score.csv">score.csv</a></td></tr>
+</table></div>
+<p><a href="../资料核对.html">旧库逐份核对</a> · <a href="../index/components.csv">器件位号</a> · <a href="../index/links-by-net.csv">分网端点</a></p>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEjy/?t=6">6.24 秒</a>　USB、亮灯和密集黄红白线束。</h3>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEjy/?t=22">22.87 秒</a>　镜头近拍交叉的长跳线和居中的芯片区域。</h3>
+<h3><a href="https://www.bilibili.com/video/BV16EMc6tEjy/?t=35">35.35 秒</a>　回到板组全貌，两侧功能区域之间有大量连线。</h3>
+<h2>听到什么</h2>
+<p>几种有确定音高的音色交替，间有粗糙的噪声。部分旋律可追到同期曲库。</p>
+<h2>与旧库对照</h2>
+<p>和第 14 条合看，可把控制面板中占空比、方波或白噪、REF 三个维度分开理解。</p>
+<p>镜头没有给出清晰的命令和寄存器值。不能逐次给音色变化指定某一位，也不能推断所有逻辑门型号。</p>
+<p>按曲首十音搜索候选片段。表中是窗中心与最强频率。低命中或时间重叠的行不作曲目认定。</p>
+<div class="scroll"><table>
+<tr><th>曲号</th><th>秒</th><th>命中</th><th>简谱</th><th>录音峰值 Hz</th></tr>
+<tr><td>1</td><td>29.76–33.0</td><td>7/10</td><td>1 2 3 1 1 2 3 1 3 4</td><td>263.0 293.5 330.0 263.5 264.0 1178.0 204.0 241.5 331.5 348.0</td></tr>
+<tr><td>2</td><td>8.74–13.72</td><td>4/10</td><td>1 1 5 5 6 6 5 4 4 3</td><td>263.0 298.0 391.5 392.5 326.5 327.5 218.0 327.5 334.5 330.0</td></tr>
+</table></div>
+<p><a href="../硬件与控制.html">版本与接线辨析</a> · <a href="../声音复核.html">分析方法与限制</a></p>
+<h2>全片频谱</h2>
+<p>全片 RMS -34.51 dBFS。横轴从片头到片尾，纵轴从下至上约 0 至 6 kHz。</p>
+<p><a href="../frames/16_s.png"><img src="../frames/16_s.png" alt="频谱" loading="lazy"></a></p>
+<p><a href="15.html">上一条</a>　<a href="../README.html">合集</a>　<a href="17.html">下一条</a></p></article></main></body></html>

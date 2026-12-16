@@ -1,0 +1,294 @@
+#!/usr/bin/env python3
+# psg3_rev_d_test.py — PSG3 v0.5 rev.d ROM 查表波形通道测试
+#
+# rev.d = ROM 查表, reg5 全 8 位选 256 种波形.
+# reg5 = wave_sel 直接选 ROM 页 (0x00 sine, 0x01 tri, 0x04-0x43 方波占空比, ...)
+#
+# 寄存器 (独热码):
+#   reg3 (0x08): period12[7:0]
+#   reg4 (0x10): period12[11:8]<<4 | vol[3:0]
+#   reg5 (0x20): wave_sel[7:0] (256 种波形, 直接选页)
+#
+# 音高: freq = 4MHz / (256 × (4096 - period12))
+#   256 步/周期 (远超 NES 32 步), 全音域 <0.01% 误差
+#
+# FT232H: C0-C7=数据, D4=A0, D5=/WR, D6=/RST, D7=/CS
+#
+# 键盘:
+#   ←/→ = 音高 ∓1 半音 (A0-C8 全钢琴音域)
+#   ↑/↓ = 音量 ±1 (0-15)
+#   W   = 下一波形 (wave_sel +1)
+#   Q   = 上一波形 (wave_sel -1)
+#   数字键 0-9 = 快速选波形组 (0=sine,1=tri,2=saw,3=rsaw,4=方波起...)
+#   空格 = 静音
+#   q/ESC = 退出
+
+import ftd2xx
+import time
+import sys
+
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
+
+BIT_A0, BIT_WR, BIT_RST, BIT_CS = 4, 5, 6, 7
+CLK_HZ = 4000000   # 4MHz
+STEPS = 256        # rev.d 256 步/周期
+
+# 音名表 (MIDI 21=A0 .. 108=C8)
+_NOTE_NAMES = {
+    21:'A0',22:'A#0',23:'B0',
+    24:'C1',25:'C#1',26:'D1',27:'D#1',28:'E1',29:'F1',30:'F#1',31:'G1',32:'G#1',33:'A1',34:'A#1',35:'B1',
+    36:'C2',37:'C#2',38:'D2',39:'D#2',40:'E2',41:'F2',42:'F#2',43:'G2',44:'G#2',45:'A2',46:'A#2',47:'B2',
+    48:'C3',49:'C#3',50:'D3',51:'D#3',52:'E3',53:'F3',54:'F#3',55:'G3',56:'G#3',57:'A3',58:'A#3',59:'B3',
+    60:'C4',61:'C#4',62:'D4',63:'D#4',64:'E4',65:'F4',66:'F#4',67:'G4',68:'G#4',69:'A4',70:'A#4',71:'B4',
+    72:'C5',73:'C#5',74:'D5',75:'D#5',76:'E5',77:'F5',78:'F#5',79:'G5',80:'G#5',81:'A5',82:'A#5',83:'B5',
+    84:'C6',85:'C#6',86:'D6',87:'D#6',88:'E6',89:'F6',90:'F#6',91:'G6',92:'G#6',93:'A6',94:'A#6',95:'B6',
+    96:'C7',97:'C#7',98:'D7',99:'D#7',100:'E7',101:'F7',102:'F#7',103:'G7',104:'G#7',105:'A7',106:'A#7',107:'B7',
+    108:'C8',
+}
+NOTE_LIST = []
+for _midi in range(21, 109):
+    _freq = 440.0 * (2.0 ** ((_midi - 69) / 12.0))
+    NOTE_LIST.append((_midi, _NOTE_NAMES.get(_midi, f'M{_midi}'), _freq))
+
+# 波形名 (reg5 → 名称), 完整列表见 gen_rev_d_rom.py
+WAVE_NAMES = {
+    0x00: 'sine',
+    0x01: 'triangle',
+    0x02: 'saw',
+    0x03: 'rsaw',
+}
+# 方波占空比 (0x04-0x43)
+for _i in range(0x04, 0x44):
+    _duty = (_i - 0x04) * 2
+    WAVE_NAMES[_i] = f'pulse {int(_duty/256*100)}%'
+# wt.c (0x44-0x53)
+_wt = ['sq12','sq25','pulse50','sq75','sin','clipsin','abssin',
+       'halfsin','qsin','altsin','althalfsin','tri','saw','gb_dmg','pulse25','pulse75']
+for _i, _n in enumerate(_wt):
+    WAVE_NAMES[0x44 + _i] = f'wt.{_n}'
+# pacman (0x54-0x5D)
+_pac = ['sine','square','triangle','sawtooth','rsaw','pulse_25','pulse_75','step4','sine_octave','noise']
+for _i, _n in enumerate(_pac):
+    WAVE_NAMES[0x54 + _i] = f'pacman.{_n}'
+# 谐波 (0x5E-0x9D)
+for _i in range(0x5E, 0x9E):
+    WAVE_NAMES[_i] = f'谐波{_i-0x5D}'
+# 复合 (0x9E-0xDD)
+for _i in range(0x9E, 0xDE):
+    WAVE_NAMES[_i] = f'复合{_i-0x9D}'
+# 噪声 (0xDE-0xFF)
+for _i in range(0xDE, 0x100):
+    WAVE_NAMES[_i] = f'噪声{_i-0xDD}'
+
+
+class Psg:
+    """PSG3 rev.d ROM 查表波形通道驱动."""
+    def __init__(self):
+        self.dev = ftd2xx.open(0)
+        self.dev.resetDevice()
+        self.dev.setBitMode(0x00, 0x02)
+        M_A0, M_WR, M_RST, M_CS = 1<<BIT_A0, 1<<BIT_WR, 1<<BIT_RST, 1<<BIT_CS
+        self._d = M_WR | M_RST | M_CS
+        self.dev.write(bytes([0x80, self._d, 0xFF]))
+        self._c = 0
+        time.sleep(0.05)
+        self.reset()
+
+    @staticmethod
+    def _cmd_d(d_val):
+        return bytes([0x80, d_val & 0xFF, 0xFF])
+
+    @staticmethod
+    def _cmd_c(c_val):
+        return bytes([0x82, c_val & 0xFF, 0xFF])
+
+    def _sd(self, bit, v):
+        if v: self._d |= (1 << bit)
+        else: self._d &= ~(1 << bit)
+        self.dev.write(bytes([0x80, self._d & 0xFF, 0xFF]))
+        time.sleep(2e-3)
+
+    def _bus_write(self, addr, data):
+        """YM2413 两拍写 (完整事务), MPSSE 批量打包.
+        ⚠️ A0/CS 跳变必须在 WR=0 期间 (避免 strobe 误上升沿). 对齐 v0.4."""
+        M_A0, M_WR, M_RST, M_CS = 1<<BIT_A0, 1<<BIT_WR, 1<<BIT_RST, 1<<BIT_CS
+        RST = M_RST
+        buf = bytearray()
+        buf += self._cmd_d(RST)                                  # WR=0
+        buf += self._cmd_d(RST)                                  # CS=0 (WR=0 期间, 安全)
+        buf += self._cmd_c(addr)                                 # C 口 = 地址
+        buf += self._cmd_d(RST)                                  # A0=0 稳定
+        buf += self._cmd_d(RST | M_WR)                           # WR↑ 锁地址
+        buf += self._cmd_d(RST)                                  # WR=0
+        buf += self._cmd_c(data)                                 # C 口 = 数据
+        buf += self._cmd_d(RST | M_A0)                           # A0=1 (WR=0 期间, 安全)
+        buf += self._cmd_d(RST | M_A0 | M_WR)                    # WR↑ 锁数据
+        buf += self._cmd_d(RST | M_A0)                           # WR=0
+        buf += self._cmd_d(RST | M_CS | M_A0)                    # CS=1 (WR=0 期间)
+        buf += self._cmd_d(RST | M_CS | M_WR)                    # A0=0, WR=1 (空闲)
+        self.dev.write(bytes(buf))
+        self._d = RST | M_CS | M_WR
+
+    def reset(self):
+        self._sd(BIT_RST, 0); time.sleep(2e-3)
+        self._sd(BIT_RST, 1); time.sleep(2e-3)
+
+    # 状态跟踪 (只写变化的 reg, 对齐 v0.4 风格)
+    _cur_period12 = None
+    _cur_vol = None
+    _cur_wave = None
+
+    def set_period(self, period12):
+        """音高变了: 写 reg3 (period_lo) + reg4 (period_hi | vol)."""
+        period12 = max(0, min(4095, int(period12)))
+        if period12 == self._cur_period12:
+            return
+        self._cur_period12 = period12
+        self._bus_write(0x08, period12 & 0xFF)
+        v = self._cur_vol if self._cur_vol is not None else 0
+        self._bus_write(0x10, (((period12 >> 8) & 0x0F) << 4) | (v & 0x0F))
+
+    def set_vol(self, vol):
+        """音量变了: 写 reg4 (period_hi | vol)."""
+        vol = max(0, min(15, int(vol)))
+        if vol == self._cur_vol:
+            return
+        self._cur_vol = vol
+        p = self._cur_period12 if self._cur_period12 is not None else 0
+        self._bus_write(0x10, (((p >> 8) & 0x0F) << 4) | (vol & 0x0F))
+
+    def set_wave(self, wave_sel):
+        """波形变了: 写 reg5."""
+        wave_sel = max(0, min(255, int(wave_sel)))
+        if wave_sel == self._cur_wave:
+            return
+        self._cur_wave = wave_sel
+        self._bus_write(0x20, wave_sel)
+
+    def init_all(self, period12, vol, wave_sel):
+        """启动: 强制写全部 reg (初始化)."""
+        period12 = max(0, min(4095, int(period12)))
+        vol = max(0, min(15, int(vol)))
+        wave_sel = max(0, min(255, int(wave_sel)))
+        self._cur_period12 = period12
+        self._cur_vol = vol
+        self._cur_wave = wave_sel
+        self._bus_write(0x08, period12 & 0xFF)
+        self._bus_write(0x10, (((period12 >> 8) & 0x0F) << 4) | (vol & 0x0F))
+        self._bus_write(0x20, wave_sel)
+
+    def close(self):
+        """退出: vol=0 静音 + 最低频, 再 RST 拉低 + CS 拉高 (防冒音, 同 v0.4)."""
+        try:
+            self._bus_write(0x08, 0xFF)                              # reg3 = 最低频
+            self._bus_write(0x10, ((((0xFFF >> 8) & 0x0F) << 4) | 0))  # reg4 = period_hi + vol=0
+            self._d = (1 << BIT_CS)       # CS=1 (禁止锁存), RST=0 (按住计数器)
+            self._c = 0
+            self.dev.write(bytes([0x80, self._d, 0xFF]))
+            self.dev.write(bytes([0x82, self._c, 0xFF]))
+            time.sleep(0.02)
+        except: pass
+        self.dev.close()
+
+
+def freq_to_period12(freq, steps=STEPS):
+    """freq → period12 (12-bit). freq = CLK / (steps × (4096 - period12))."""
+    if freq <= 0:
+        return 4095
+    p = round(4096 - CLK_HZ / (steps * freq))
+    return max(1, min(4095, p))
+
+
+def wave_name(wave_sel):
+    return WAVE_NAMES.get(wave_sel, f'0x{wave_sel:02X}')
+
+
+def status(vol, note_idx, wave_sel):
+    midi, name, freq = NOTE_LIST[note_idx]
+    wn = wave_name(wave_sel)
+    print(f"\r  音={name:4s}({freq:7.2f}Hz)  vol={vol:2d}/15  "
+          f"波形=0x{wave_sel:02X}({wn:16s})    ",
+          end='', flush=True)
+
+
+def main():
+    psg = Psg()
+    vol = 10
+    note_idx = next(i for i, (m, n, f) in enumerate(NOTE_LIST) if n == 'A4')
+    wave_sel = 0x00   # 默认 sine
+
+    def cur_period():
+        return freq_to_period12(NOTE_LIST[note_idx][2])
+
+    # 启动: 强制初始化全部 reg
+    psg.init_all(cur_period(), vol, wave_sel)
+
+    print("=== PSG3 v0.5 rev.d ROM 查表波形通道测试 ===")
+    print("  ←/→ 音高 ∓1 半音 (A0-C8 全钢琴音域)")
+    print("  ↑/↓ 音量 ±1")
+    print("  W/E 下一波形/上一波形 (0x00-0xFF)")
+    print("  0=sine 1=tri 2=saw 3=rsaw 4=方波25% 5=方波50%")
+    print("  6=wt.sin 7=wt.gb_dmg 8=pacman.noise 9=噪声")
+    print("  空格 静音 | q/ESC 退出")
+    print()
+    status(vol, note_idx, wave_sel)
+    print()
+
+    stop = False
+    try:
+        while not stop:
+            if msvcrt and msvcrt.kbhit():
+                ch = msvcrt.getch()
+                if ch == b'\xe0':
+                    ch2 = msvcrt.getch()
+                    if ch2 == b'H':       # ↑ 音量
+                        vol = min(15, vol + 1); psg.set_vol(vol)
+                    elif ch2 == b'P':     # ↓ 音量
+                        vol = max(0, vol - 1); psg.set_vol(vol)
+                    elif ch2 == b'M':     # → 升半音
+                        note_idx = min(len(NOTE_LIST)-1, note_idx + 1); psg.set_period(cur_period())
+                    elif ch2 == b'K':     # ← 降半音
+                        note_idx = max(0, note_idx - 1); psg.set_period(cur_period())
+                elif ch in (b'w', b'W'):
+                    wave_sel = (wave_sel + 1) % 256; psg.set_wave(wave_sel)
+                elif ch in (b'e', b'E'):
+                    wave_sel = (wave_sel - 1) % 256; psg.set_wave(wave_sel)
+                elif ch == b'0':
+                    wave_sel = 0x00; psg.set_wave(wave_sel)
+                elif ch == b'1':
+                    wave_sel = 0x01; psg.set_wave(wave_sel)
+                elif ch == b'2':
+                    wave_sel = 0x02; psg.set_wave(wave_sel)
+                elif ch == b'3':
+                    wave_sel = 0x03; psg.set_wave(wave_sel)
+                elif ch == b'4':
+                    wave_sel = 0x24; psg.set_wave(wave_sel)
+                elif ch == b'5':
+                    wave_sel = 0x43; psg.set_wave(wave_sel)
+                elif ch == b'6':
+                    wave_sel = 0x48; psg.set_wave(wave_sel)
+                elif ch == b'7':
+                    wave_sel = 0x51; psg.set_wave(wave_sel)
+                elif ch == b'8':
+                    wave_sel = 0x5D; psg.set_wave(wave_sel)
+                elif ch == b'9':
+                    wave_sel = 0xDE; psg.set_wave(wave_sel)
+                elif ch == b' ':
+                    vol = 0; psg.set_vol(vol)
+                elif ch in (b'q', b'Q', b'\x1b'):
+                    stop = True
+                status(vol, note_idx, wave_sel)
+            time.sleep(0.02)
+    except KeyboardInterrupt:
+        print("\nCtrl+C 退出")
+    finally:
+        # 无论 q/ESC 还是 Ctrl+C, 都先清音量频率再关设备
+        psg.close()
+        print("已静音 (vol=0, freq=最低), 设备关闭")
+
+
+if __name__ == '__main__':
+    main()
