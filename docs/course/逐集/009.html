@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>009　跟着 AND 立即数走完数据通路</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="009.md">Markdown</a></nav></header>
+<main><article><h1>009　跟着 AND 立即数走完数据通路</h1>
+<p>专题 05 · 一位数据通路与专用运算器　｜　23:03</p>
+<p>CPU Design Principles - 6502 AND instruction</p>
+<p><a href="https://www.youtube.com/watch?v=EyOnTQPLUQA">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=EyOnTQPLUQA&amp;t=430s">07:10</a></strong>　从操作码表里定位 AND 立即数。取到指令后还要让 PC 指向操作数，并把地址送到主存。</p>
+<p><a href="../插图/009-1.jpg"><img src="../插图/009-1.jpg" alt="009 · 07:10 跟着 AND 立即数走完数据通路" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=EyOnTQPLUQA&amp;t=1204s">20:04</a></strong>　跟踪输入符号、输出符号、下一状态和暂存位置。22:21 起讨论锁存 ALU 输入、选择运算和允许写回的控制信号。</p>
+<p><a href="../插图/009-2.jpg"><img src="../插图/009-2.jpg" alt="009 · 20:04 跟着 AND 立即数走完数据通路" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>这两组课分别改变数据通路宽度和工作分配。一位机器仍能并行输出许多控制信号。增加寄存器可以少记状态，加入运算器可以把同一种运算从大表中移出来。比较时应分清状态数、每条指令经历的拍数和实际运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>One bit Apple2.pdf 对应第 5、4 集。第 15、9、8 集是另一组架构对照，用多位操作数说明查表的成本。两组课共享概念，不应把后者的状态号当成一位机的 ROM 内容。</p>
+<p><a href="https://github.com/Turing6502/OnebitApple2/blob/4288b72c71fa5eb81225b69c629d6ff05f20c948/One%20bit%20Apple2.pdf">对照文件 · One bit Apple2.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>专用 ALU 节省状态 · 较强 · 可行性中</strong>　AND 从 257 个状态降到 3 个有明确的逻辑解释。这里省的是表中分支数量，无法由此推出整机快了约 86 倍。</p>
+<p><a href="015.html">上一讲 015</a> · <a href="../目录.html">专题目录</a> · <a href="008.html">下一讲 008</a></p></article></main></body></html>

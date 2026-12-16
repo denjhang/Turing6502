@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>116　时钟、复位和中断补上什么信息</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="116.md">Markdown</a></nav></header>
+<main><article><h1>116　时钟、复位和中断补上什么信息</h1>
+<p>专题 09 · Apple II 的第一条总线事务　｜　10:55</p>
+<p>Apple 2 wire-by-wire build, Part 6.  The Control bus.</p>
+<p><a href="https://www.youtube.com/watch?v=m2oJ758YrDs">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=m2oJ758YrDs&amp;t=112s">01:52</a></strong>　区分普通中断请求和不可屏蔽中断。一个信号如何响应，要一起看有效电平、边沿与处理器状态。</p>
+<p><a href="../插图/116-1.jpg"><img src="../插图/116-1.jpg" alt="116 · 01:52 时钟、复位和中断补上什么信息" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=m2oJ758YrDs&amp;t=480s">08:00</a></strong>　ROM 有多出的高地址脚，固定它们才能确定读哪个存储区。临时控制线让调试阶段的总线状态可以预测。</p>
+<p><a href="../插图/116-2.jpg"><img src="../插图/116-2.jpg" alt="116 · 08:00 时钟、复位和中断补上什么信息" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>先问数据在哪里，再问谁有权送出它，最后问它在哪个时刻有效。前三个问题分别对应地址、驱动与控制。按这三个问题追一个字节，比按芯片逐个看完整张图容易。</p>
+<h2>与仓库的关系</h2>
+<p>这是使用现成处理器理解 Apple II 总线的系列。仓库重点保存后期的视频原理图。前七集补上主机框架、Arduino 观测接口和初始调试方法，不应和另一组自行实现 6502 的电路混为一谈。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/TuringAppleSmall.pdf">对照文件 · TuringAppleSmall.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>Apple II 地址、总线与片选 · 较强 · 可行性中</strong>　分步观察能解释地址选择和数据方向，后续阶段图可交叉比对。这一段只支持基本读写与启动分析。</p>
+<p><a href="117.html">上一讲 117</a> · <a href="../目录.html">专题目录</a> · <a href="115.html">下一讲 115</a></p></article></main></body></html>

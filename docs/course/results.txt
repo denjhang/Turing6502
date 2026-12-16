@@ -1,0 +1,39 @@
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.6.1
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+Archives and extracted files verified: 7 6155265 bytes
+TuringSAP1 original 10000 steps, exit 1, outputs 204 [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 1, 2, 3]
+TuringSAP_ROM0 524288 a6e65ce621b727250393700c227bf08b0d8c4afb016710f2d82346cef3b1ac6b matches supplied True
+TuringSAP_ROM1 524288 518298effb00c8c4f99fbd9f681356b428e417490ff0c9f041e61a3282aaaac8 matches supplied True
+TuringSAP_ROM2 524288 5af07a253dcea932528232bcbcdc299059900cca07c7d20b1878fb9b8e2ab17a matches supplied True
+TuringSAP_ROM3 524288 8b6b605079b0537e54b048c21dcb6fc0ece51d3583e3ec71ba33b992a8d1b86e matches supplied True
+TuringSAP_ROM4 524288 07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541 matches supplied True
+TuringSAP_ROM5 524288 07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541 matches supplied True
+TuringSAP_ROM6 524288 07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541 matches supplied True
+TuringSAP_ROM7 524288 07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541 matches supplied True
+ADD wrong next state 256/65536, SUB wrong dispatch 178/256, ADD(255,1) -> 439, SUB operand 1 -> 177
+Temporary expression-only comparison: ADD wrong next state 0/65536, SUB wrong dispatch 0/256, ADD(255,1) -> 437, SUB operand 1 -> 433
+ZX console 131072 a9e3806b2494614c0731cf5ab9fc67b6a1d4011bc9816cb7e2cdae55457c277c
+ZX-display matches console True
+ZX-display unique states 29925 expected 29925 returns to 0
+ZX-root matches console True
+ZX-root unique states 29925 expected 29925 returns to 0
+VIC20 supplied low/high match True True
+VIC20 interleaved equals separate supplied VideoFSA.bin False
+VIC20 after undoing the data pin permutation 0 mismatched words
+VIC20 unique states 16800 expected 16800 returns to 0
+Apple composite with assumed ROMSIZE=65536 131072 bytes 17030 unique states, expected 17030 returns to 0
+SAP6502 V3 explicit cases 149
+LDA #42, CLC, ADC #8, STA $10 -> RAM[$10]=50, PC=0207
+op=58 P=46 -> 44 PC=0301 cycles=2
+op=B8 P=46 -> 46 PC=0301 cycles=2
+op=00 P=46 -> 46 PC=0300 cycles=0
+op=40 P=46 -> 46 PC=0300 cycles=0
+PC clocks asserted both on fetch and step 1, flag bank 0: 111 opcodes
+SAP6502_ROM0.bin 131072 2953ef08ce5face478fd130d91be039ec2d3166cad4b55768a54cac3ac6f4c89
+SAP6502_ROM1.bin 131072 b82dde2307536940bbc35d0652851722777c4d9503930f4c6b3f54ac57a65afc
+SAP6502_ROM2.bin 131072 fc898b52d496db52387287d55d2f317e531f2f73dc97c73b7226649c2248c801
+SAP6502_ROM3.bin 131072 bfc956ca65b749d38684d52af2d88f7ebca35d8aa2283fa87daba04b816bf7ca
+SAP6502_ROM4.bin 131072 cfcec3aa8ba8dc8d9e2fd463b34b7b3a844544a2fd08ea041f14c1c8cf7f1d8c

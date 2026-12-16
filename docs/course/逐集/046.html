@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>046　相同的 16K 内存和近似主频为何体验不同</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="046.md">Markdown</a></nav></header>
+<main><article><h1>046　相同的 16K 内存和近似主频为何体验不同</h1>
+<p>专题 12 · Z80 为什么能一边取指一边显示　｜　19:22</p>
+<p>16K ZX81 vs 16K ZX Spectrum</p>
+<p><a href="https://www.youtube.com/watch?v=mL0K5u1zkko">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=mL0K5u1zkko&amp;t=635s">10:35</a></strong>　两台机器都使用 4116，区别在显示电路如何取得数据，以及处理器什么时候必须等待。</p>
+<p><a href="../插图/046-1.jpg"><img src="../插图/046-1.jpg" alt="046 · 10:35 相同的 16K 内存和近似主频为何体验不同" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=mL0K5u1zkko&amp;t=1007s">16:47</a></strong>　按一帧内实际能执行用户程序的时间估算差异。作者末尾的游戏速度比较有具体负载前提，不宜当作通用跑分。</p>
+<p><a href="../插图/046-2.jpg"><img src="../插图/046-2.jpg" alt="046 · 16:47 相同的 16K 内存和近似主频为何体验不同" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>先让处理器执行大量空操作以产生规则的访问，再让显示电路在这些访问里取得数据。HALT 并未终止全部总线活动。刷新与中断继续发生，为扫描提供了时间基准。</p>
+<h2>与仓库的关系</h2>
+<p>七个仓库中没有独立的 ZX81 工程。这个系列解释了后来 Spectrum 要解决的问题。当显示任务占用了处理器的取指时隙，主频不等于应用可用的运算能力。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>ZX80 / ZX81 完整兼容 · 有限 · 可行性低</strong>　要按原机节拍运行，须把取指、显示、刷新、系统 ROM 及输入组合验证。Spectrum 工程不能作为该系列整机附件。</p>
+<p><a href="047.html">上一讲 047</a> · <a href="../目录.html">专题目录</a> · <a href="045.html">下一讲 045</a></p></article></main></body></html>

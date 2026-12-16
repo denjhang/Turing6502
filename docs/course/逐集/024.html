@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>024　怎样用计数器产生不同音高</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="024.md">Markdown</a></nav></header>
+<main><article><h1>024　怎样用计数器产生不同音高</h1>
+<p>专题 15 · VIC-20 怎样同时产生文字、颜色与声音　｜　11:43</p>
+<p>VIC 20 build. Sound</p>
+<p><a href="https://www.youtube.com/watch?v=zlknpv7dIDM">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=zlknpv7dIDM&amp;t=244s">04:04</a></strong>　低、中、高声部使用不同的预分频，寄存器内容再决定计数周期。相同控制值在不同声部对应不同频率。</p>
+<p><a href="../插图/024-1.jpg"><img src="../插图/024-1.jpg" alt="024 · 04:04 怎样用计数器产生不同音高" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=zlknpv7dIDM&amp;t=657s">10:57</a></strong>　比较三个有音高的声部与原机听感。片尾把噪声通道留到下一集，提醒读者分清已演示和计划中的功能。</p>
+<p><a href="../插图/024-2.jpg"><img src="../插图/024-2.jpg" alt="024 · 10:57 怎样用计数器产生不同音高" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>屏幕上一格字符可能需要三类信息。屏幕矩阵告诉显示器取哪个字，字形表告诉它当前行哪些点亮，颜色存储区再决定点的颜色。加上 CPU 的读写，这些取数动作需要明确排班。</p>
+<h2>与仓库的关系</h2>
+<p>VIC20 Part1 至 Part 4 的图给出各阶段连接。VICRasterGen1 中的 VideoFSA.cpp 与第 27 集对应。第 24、21 集还讲了声部、周期和噪声，明显超出扫描 ROM 生成程序的范围。</p>
+<p><a href="https://github.com/Turing6502/VIC20/blob/0bcdf881168a727aeec13cb17f92290c3c8a96c8/VIC%2020%20Part%204.pdf">对照文件 · VIC 20 Part 4.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>VIC-20 声音与整机兼容 · 有限 · 可行性低</strong>　视频解释声音和噪声产生，附件集中在阶段图和扫描生成器。未见完整音频、图形寄存器及应用兼容结果。</p>
+<p><a href="025.html">上一讲 025</a> · <a href="../目录.html">专题目录</a> · <a href="021.html">下一讲 021</a></p></article></main></body></html>

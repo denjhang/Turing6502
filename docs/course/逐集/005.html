@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>005　一位 CPU 为什么有 32 位输出</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="005.md">Markdown</a></nav></header>
+<main><article><h1>005　一位 CPU 为什么有 32 位输出</h1>
+<p>专题 05 · 一位数据通路与专用运算器　｜　20:51</p>
+<p>1 bit CPU - Apple 2: Finite State Machine build</p>
+<p><a href="https://www.youtube.com/watch?v=bB0SDVYxEBw">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=bB0SDVYxEBw&amp;t=589s">09:49</a></strong>　图中四片 27C512 并行。输入由 15 位状态和 1 位数据组成。输出分为 15 位新状态、1 位数据、8 位控制和 8 位记事本地址。</p>
+<p><a href="../插图/005-1.jpg"><img src="../插图/005-1.jpg" alt="005 · 09:49 一位 CPU 为什么有 32 位输出" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=bB0SDVYxEBw&amp;t=1190s">19:50</a></strong>　把小型状态图编进 EPROM，再看按时钟跳转的结果。一位指的是每次处理的数据位数，控制端可以宽得多。</p>
+<p><a href="../插图/005-2.jpg"><img src="../插图/005-2.jpg" alt="005 · 19:50 一位 CPU 为什么有 32 位输出" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>这两组课分别改变数据通路宽度和工作分配。一位机器仍能并行输出许多控制信号。增加寄存器可以少记状态，加入运算器可以把同一种运算从大表中移出来。比较时应分清状态数、每条指令经历的拍数和实际运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>One bit Apple2.pdf 对应第 5、4 集。第 15、9、8 集是另一组架构对照，用多位操作数说明查表的成本。两组课共享概念，不应把后者的状态号当成一位机的 ROM 内容。</p>
+<p><a href="https://github.com/Turing6502/OnebitApple2/blob/4288b72c71fa5eb81225b69c629d6ff05f20c948/One%20bit%20Apple2.pdf">对照文件 · One bit Apple2.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>一位数据通路和寻址 · 较强 · 可行性中</strong>　状态、数据、控制和地址合占 32 位，与四片八位输出一致。逐位装入 16 位地址的过程能按图追踪。</p>
+<p><strong>一位 Apple II 整机 · 有限 · 可行性低</strong>　一张 PDF 没有给出四组完整规则映像、生成程序与启动测试。局部状态跳转正确，距离执行完整软件还差指令集和时序证据。</p>
+<p><a href="085.html">上一讲 085</a> · <a href="../目录.html">专题目录</a> · <a href="004.html">下一讲 004</a></p></article></main></body></html>

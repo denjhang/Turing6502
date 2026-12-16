@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>091　把查表动作落实到面包板</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="091.md">Markdown</a></nav></header>
+<main><article><h1>091　把查表动作落实到面包板</h1>
+<p>专题 04 · 用四种符号执行程序　｜　12:31</p>
+<p>PureTuring Part 3.  Breadboard Turing Machine</p>
+<p><a href="https://www.youtube.com/watch?v=nm3X8pbxsic">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=nm3X8pbxsic&amp;t=176s">02:56</a></strong>　格子编号对应存储地址，格内物品对应所存数据。地址端决定查哪一条，数据端给出结果。</p>
+<p><a href="../插图/091-1.jpg"><img src="../插图/091-1.jpg" alt="091 · 02:56 把查表动作落实到面包板" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=nm3X8pbxsic&amp;t=590s">09:50</a></strong>　顺着一次读出观察触发器怎样在边沿接住结果。结果反馈为下一地址后，存储器就参与了连续运算。</p>
+<p><a href="../插图/091-2.jpg"><img src="../插图/091-2.jpg" alt="091 · 09:50 把查表动作落实到面包板" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>纸带模型只允许读写当前位置，再向左或向右走。用它表达 6502 指令时，寻址距离本身就成了代价。这个系列把数据布局、传输次数和总时钟数放在一起讲，解释了为什么仅改变访问方式就能大幅改变运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>PureTuringPart1.cpp 和 Part 5 的电脑端、Arduino Nano 端代码分属不同实验。图纸能看见存储器，视频才说明哪些阶段由电脑模拟、哪些动作交给面包板。第 86 集给出编码方法，仍不能替代初始纸带文件。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/Pure%20Turing%20Part%205%20Code.cpp">对照文件 · Pure Turing Part 5 Code.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>纸带模型与访问开销 · 较强 · 可行性中</strong>　顺序移动会把地址距离变为时间成本。作者对特定程序报告的每指令平均拍数只适用于相同数据布局和负载，未独立复测。</p>
+<p><strong>Windows 与 Nano 联调 · 有限 · 可行性低</strong>　可见串口代码及 Nano 草图，缺 Turing6502Rom.bin、PacmanTuringTape6502.bin 等，无法据此还原演示初态。</p>
+<p><a href="092.html">上一讲 092</a> · <a href="../目录.html">专题目录</a> · <a href="090.html">下一讲 090</a></p></article></main></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>031　算术结果和状态更新为什么分板</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="031.md">Markdown</a></nav></header>
+<main><article><h1>031　算术结果和状态更新为什么分板</h1>
+<p>专题 08 · 同一套指令，另一版控制器　｜　14:09</p>
+<p>TTL Apple 2 computer.  ALU and Status</p>
+<p><a href="https://www.youtube.com/watch?v=hxEEfSayRNo">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=hxEEfSayRNo&amp;t=574s">09:34</a></strong>　触发器既有时钟输入，又有独立置位或清零路径。BIT、移位和普通算术对标志数据源的要求各不相同。</p>
+<p><a href="../插图/031-1.jpg"><img src="../插图/031-1.jpg" alt="031 · 09:34 算术结果和状态更新为什么分板" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=hxEEfSayRNo&amp;t=792s">13:12</a></strong>　实物总览指认控制、PC、存储、ALU 和状态板。作者说明尚未装十进制运算板，也没有做全速验证。</p>
+<p><a href="../插图/031-2.jpg"><img src="../插图/031-2.jpg" alt="031 · 13:12 算术结果和状态更新为什么分板" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>新版把部分译码逻辑换成更宽的直接控制信号，并把下一微步骤编号放回存储器输出。这样可以改变控制流程，也改变了每一位的用途。看见熟悉的指令名，仍要先辨认控制器的代际。</p>
+<h2>与仓库的关系</h2>
+<p>五张 PDF 可按两块相同的 EPROM 板、两块相同的八位 PC 板、内存寄存器板、ALU 板和状态板来读。第 57 集解释板卡重复使用，单页图纸没有表达整机数量。未见这版配套的完整控制表。</p>
+<p><a href="https://github.com/Turing6502/SAP6502/blob/8218652712a9a3c184aa74f7911fa78a0370c8f1/EPROM%20Board.pdf">对照文件 · EPROM Board.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>新版 64 位板卡结构 · 较强 · 可行性中</strong>　四片十六位输出中五位作反馈。五张图纸要考虑 EPROM 板和 PC 板各重复一次。图纸可解释板卡分工，缺完整跨板核对记录。</p>
+<p><strong>TTL Apple II 独立运行 · 有限 · 可行性低</strong>　第 031 讲 13:42 起作者说明低速演示、未装十进制板、未测全速。13:53 称图纸够用，快照却未附对应的四片控制 ROM，旧五片数据无法直接使用。</p>
+<p><a href="056.html">上一讲 056</a> · <a href="../目录.html">专题目录</a> · <a href="121.html">下一讲 121</a></p></article></main></body></html>

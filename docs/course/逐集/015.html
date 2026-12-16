@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>015　一只暂存寄存器能节省多少规则</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="015.md">Markdown</a></nav></header>
+<main><article><h1>015　一只暂存寄存器能节省多少规则</h1>
+<p>专题 05 · 一位数据通路与专用运算器　｜　12:15</p>
+<p>CPU Design Principles - First steps towards a conventional CPU design.</p>
+<p><a href="https://www.youtube.com/watch?v=A44A4ZxLfr0">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=A44A4ZxLfr0&amp;t=459s">07:39</a></strong>　如果中间数据只能由状态号携带，连加减法都要拆成四位处理以减小表的容量。</p>
+<p><a href="../插图/015-1.jpg"><img src="../插图/015-1.jpg" alt="015 · 07:39 一只暂存寄存器能节省多少规则" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=A44A4ZxLfr0&amp;t=669s">11:09</a></strong>　作者报告加入传送寄存器后，规则从 7,600 多个状态降至 3,000 多个。数据保存在寄存器中，传送步骤得以共享。</p>
+<p><a href="../插图/015-2.jpg"><img src="../插图/015-2.jpg" alt="015 · 11:09 一只暂存寄存器能节省多少规则" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>这两组课分别改变数据通路宽度和工作分配。一位机器仍能并行输出许多控制信号。增加寄存器可以少记状态，加入运算器可以把同一种运算从大表中移出来。比较时应分清状态数、每条指令经历的拍数和实际运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>One bit Apple2.pdf 对应第 5、4 集。第 15、9、8 集是另一组架构对照，用多位操作数说明查表的成本。两组课共享概念，不应把后者的状态号当成一位机的 ROM 内容。</p>
+<p><a href="https://github.com/Turing6502/OnebitApple2/blob/4288b72c71fa5eb81225b69c629d6ff05f20c948/One%20bit%20Apple2.pdf">对照文件 · One bit Apple2.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>专用 ALU 节省状态 · 较强 · 可行性中</strong>　AND 从 257 个状态降到 3 个有明确的逻辑解释。这里省的是表中分支数量，无法由此推出整机快了约 86 倍。</p>
+<p><a href="004.html">上一讲 004</a> · <a href="../目录.html">专题目录</a> · <a href="009.html">下一讲 009</a></p></article></main></body></html>

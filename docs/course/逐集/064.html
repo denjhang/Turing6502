@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>064　色相、饱和度、亮度各藏在哪里</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="064.md">Markdown</a></nav></header>
+<main><article><h1>064　色相、饱和度、亮度各藏在哪里</h1>
+<p>专题 11 · 一张查找表能生成哪些视频信号　｜　23:40</p>
+<p>NTSC from an EPROM?  Is it also possible?</p>
+<p><a href="https://www.youtube.com/watch?v=0EzTAo47Fxg">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=0EzTAo47Fxg&amp;t=298s">04:58</a></strong>　用点时钟除以行频得到一行的总采样数，再讨论复合视频中参考信号和像素节拍的关系。</p>
+<p><a href="../插图/064-1.jpg"><img src="../插图/064-1.jpg" alt="064 · 04:58 色相、饱和度、亮度各藏在哪里" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=0EzTAo47Fxg&amp;t=778s">12:58</a></strong>　将副载波相位、振幅、直流偏置分别关联到色相、饱和度和亮度。20:41 通过相位对照观察颜色变化。</p>
+<p><a href="../插图/064-2.jpg"><img src="../插图/064-2.jpg" alt="064 · 12:58 色相、饱和度、亮度各藏在哪里" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>把扫描位置当成状态，表中存下一位置，就能把逐行显示实现为一条循环路径。VGA 重点在行场节拍与像素输出，复合视频还要在一个波形中表达亮度和色彩。</p>
+<h2>与仓库的关系</h2>
+<p>这两集是理解不同机器的桥梁。可交叉参照 CompositeFSA.cpp 与 VideoFSA.cpp 的地址生成函数。不同系统的点时钟和每次查表输出的像素数量不同，不能把一个系统的计数常数套到另一个系统。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/CompositeFSA.cpp">对照文件 · CompositeFSA.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>VGA 计数与 NTSC 颜色 · 较强 · 可行性中</strong>　行列时限、亮度和相位都可按例推算。机器之间的采样率和每次查表输出点数不同，缺针对具体显示器的信号测量。</p>
+<p><a href="065.html">上一讲 065</a> · <a href="../目录.html">专题目录</a> · <a href="055.html">下一讲 055</a></p></article></main></body></html>

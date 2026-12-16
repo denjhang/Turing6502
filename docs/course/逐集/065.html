@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>065　如何让状态机走完 VGA 的整个扫描区</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="065.md">Markdown</a></nav></header>
+<main><article><h1>065　如何让状态机走完 VGA 的整个扫描区</h1>
+<p>专题 11 · 一张查找表能生成哪些视频信号　｜　15:04</p>
+<p>VGA from an EPROM, is it possible.</p>
+<p><a href="https://www.youtube.com/watch?v=seyHAFpsoP8">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=seyHAFpsoP8&amp;t=272s">04:32</a></strong>　区分有效、非显示以及根本没有使用的地址。只有需要走过的扫描位置才构成一帧。</p>
+<p><a href="../插图/065-1.jpg"><img src="../插图/065-1.jpg" alt="065 · 04:32 如何让状态机走完 VGA 的整个扫描区" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=seyHAFpsoP8&amp;t=349s">05:49</a></strong>　在列 799、行 524 后回到起点。13:36 再从约 25 MHz 点时钟推出每点约 40 ns，说明查表速度也有限制。</p>
+<p><a href="../插图/065-2.jpg"><img src="../插图/065-2.jpg" alt="065 · 05:49 如何让状态机走完 VGA 的整个扫描区" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>把扫描位置当成状态，表中存下一位置，就能把逐行显示实现为一条循环路径。VGA 重点在行场节拍与像素输出，复合视频还要在一个波形中表达亮度和色彩。</p>
+<h2>与仓库的关系</h2>
+<p>这两集是理解不同机器的桥梁。可交叉参照 CompositeFSA.cpp 与 VideoFSA.cpp 的地址生成函数。不同系统的点时钟和每次查表输出的像素数量不同，不能把一个系统的计数常数套到另一个系统。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/CompositeFSA.cpp">对照文件 · CompositeFSA.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>VGA 计数与 NTSC 颜色 · 较强 · 可行性中</strong>　行列时限、亮度和相位都可按例推算。机器之间的采样率和每次查表输出点数不同，缺针对具体显示器的信号测量。</p>
+<p><a href="093.html">上一讲 093</a> · <a href="../目录.html">专题目录</a> · <a href="064.html">下一讲 064</a></p></article></main></body></html>

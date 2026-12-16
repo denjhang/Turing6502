@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>017　用规则表表达 6510 的工作</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="017.md">Markdown</a></nav></header>
+<main><article><h1>017　用规则表表达 6510 的工作</h1>
+<p>专题 16 · Commodore 64 的文字与精灵　｜　19:38</p>
+<p>Commodore 64 from Scratch: CPU Design and Build.</p>
+<p><a href="https://www.youtube.com/watch?v=MG3j_6DBCIE">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=MG3j_6DBCIE&amp;t=196s">03:16</a></strong>　从早期计算机为何需要随机访问存储谈起。能表达一种计算，与能在一帧内完成它是两个问题。</p>
+<p><a href="../插图/017-1.jpg"><img src="../插图/017-1.jpg" alt="017 · 03:16 用规则表表达 6510 的工作" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=MG3j_6DBCIE&amp;t=430s">07:10</a></strong>　把 C64 的处理器功能放入状态反馈与存储系统。片尾把运行 BASIC 作为后续目标，先检查 CPU 子系统。</p>
+<p><a href="../插图/017-2.jpg"><img src="../插图/017-2.jpg" alt="017 · 07:10 用规则表表达 6510 的工作" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>背景字符由扫描位置索引，精灵则有自己的坐标、位图与启用条件。像素输出前必须把这些结果对准同一个时刻。控制器负责提前搬运信息，各精灵引擎负责在指定位置输出。</p>
+<h2>与仓库的关系</h2>
+<p>没有对应的 C64 仓库。VIC20 能帮助理解字符扫描和访问时隙，C64 系列进一步说明精灵控制器和系统 ROM 对寄存器行为的依赖。不要把 VIC-20 的 VIC 与 C64 的 VIC-II 当成同一块电路。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>C64 字符与 BASIC 启动 · 有条件 · 可行性低</strong>　第 014 讲 24:52 起明确改系统 ROM 跳过 $D012 等待。BASIC 提示符有条件成立，不能说明原版系统能启动，键盘和中断当时仍缺。</p>
+<p><a href="021.html">上一讲 021</a> · <a href="../目录.html">专题目录</a> · <a href="016.html">下一讲 016</a></p></article></main></body></html>

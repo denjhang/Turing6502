@@ -1,0 +1,6 @@
+Archives and extracted files verified: 7 6155265 bytes
+HTML catalog and all file paths verified.
+Video 057, cross-line phrase at 06:32 verified.
+Audio and video sampling, size, duration, subtitle timestamps, video IDs, channel IDs and SHA-256 all passed: 121
+Resolutions Counter({'1280x720': 78, '1920x1080': 43}) file types Counter({'.mp4': 120, '.mkv': 1})
+Video bytes 9786683171 source duration 121038 transcript lines 48149

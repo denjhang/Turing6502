@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>084　用表计算加减和标志</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="084.md">Markdown</a></nav></header>
+<main><article><h1>084　用表计算加减和标志</h1>
+<p>专题 03 · 把 6502 指令翻译成状态转移　｜　18:52</p>
+<p>Turing 6502. Part 13 Arithmetic Operations.</p>
+<p><a href="https://www.youtube.com/watch?v=Ekpd2ZGgdcE">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=Ekpd2ZGgdcE&amp;t=285s">04:45</a></strong>　从半加器引出进位输入，区分数学上的和、八位结果及超出八位的部分。</p>
+<p><a href="../插图/084-1.jpg"><img src="../插图/084-1.jpg" alt="084 · 04:45 用表计算加减和标志" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=Ekpd2ZGgdcE&amp;t=793s">13:13</a></strong>　把预先算好的和写回 A，分别更新负、零、进位和溢出。15:59 转入如何借助取反和加法处理减法。</p>
+<p><a href="../插图/084-2.jpg"><img src="../插图/084-2.jpg" alt="084 · 13:13 用表计算加减和标志" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>每一步只处理一小件事。当前规则号和读到的符号确定下一条规则、写回值和下一次访问的位置。一条指令可拆成取指、计算有效地址、执行和回写。共享寻址流程，让多个操作使用同一套地址计算规则。</p>
+<h2>与仓库的关系</h2>
+<p>Turing6502 Part 1 - The Rulebook.pdf 给出查表电路，Zero Page Addressing.pdf 记录部分转移。视频把分散的图连成执行路径，补充规则复用和容量取舍。仓库没有这套机器完整的规则二进制文件。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/Turing6502%20Part%201%20-%20The%20Rulebook.pdf">对照文件 · Turing6502 Part 1 - The Rulebook.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>用规则执行完整 Apple II 软件 · 有限 · 可行性低</strong>　程序所需的指令子集、起始存储内容及系统接口共同决定是否能运行。现有规则示例不能确定所有操作码和外设行为。</p>
+<p><a href="087.html">上一讲 087</a> · <a href="../目录.html">专题目录</a> · <a href="083.html">下一讲 083</a></p></article></main></body></html>

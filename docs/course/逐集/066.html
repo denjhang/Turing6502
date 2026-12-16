@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>066　把读地址和写地址拆开</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="066.md">Markdown</a></nav></header>
+<main><article><h1>066　把读地址和写地址拆开</h1>
+<p>专题 14 · 连 Z80 也换成规则表会怎样　｜　12:07</p>
+<p>TTL CPU Z80 Build</p>
+<p><a href="https://www.youtube.com/watch?v=kfMMjk288co">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=kfMMjk288co&amp;t=387s">06:27</a></strong>　把 A 传送给另一寄存器时，如果只有一个地址口，控制器可能需要用状态编号记住整个字节。</p>
+<p><a href="../插图/066-1.jpg"><img src="../插图/066-1.jpg" alt="066 · 06:27 把读地址和写地址拆开" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=kfMMjk288co&amp;t=536s">08:56</a></strong>　独立指定读、写位置，在前半拍读出并锁存，后半拍写往另一处。数据不必再占用下一状态的编码空间。</p>
+<p><a href="../插图/066-2.jpg"><img src="../插图/066-2.jpg" alt="066 · 08:56 把读地址和写地址拆开" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>这里的目标比替代 ULA 多了一层。连处理器内部的寄存器传送和指令执行也由状态机安排。通过增加读写地址寄存器、流水寄存器，作者把原本要占用大量状态的工作交给硬件。</p>
+<h2>与仓库的关系</h2>
+<p>第 12 集结尾指明扫描器沿用了 No ULA 的思路。旧仓库能解释画面如何扫描，却不能提供这台机器完整的 CPU 规则表。第 10 集的程序演示也不能代表所有 Z80 指令和时序都已验证。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>Turing Z80 流水线 · 较强 · 可行性中</strong>　作者讲解了读写分离、寄存器和锁存边沿出错的影响，足以追踪个例。公开快照未覆盖所有状态和延迟条件。</p>
+<p><a href="082.html">上一讲 082</a> · <a href="../目录.html">专题目录</a> · <a href="023.html">下一讲 023</a></p></article></main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>008　把 257 个 AND 状态压到 3 个</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="008.md">Markdown</a></nav></header>
+<main><article><h1>008　把 257 个 AND 状态压到 3 个</h1>
+<p>专题 05 · 一位数据通路与专用运算器　｜　15:11</p>
+<p>CPU Design Principles: Adding an ALU to a Random Access Turing Machine</p>
+<p><a href="https://www.youtube.com/watch?v=cnXPZ5mYfPw">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=cnXPZ5mYfPw&amp;t=183s">03:03</a></strong>　查表版先依据操作数选择 256 个状态之一，再由累加器当前值选出结果，数据组合占用了大量表项。</p>
+<p><a href="../插图/008-1.jpg"><img src="../插图/008-1.jpg" alt="008 · 03:03 把 257 个 AND 状态压到 3 个" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=cnXPZ5mYfPw&amp;t=829s">13:49</a></strong>　引入专用 ALU 后，作者把这一段从 257 个状态缩到 3 个。仍要安排输入锁存、结果回写和标志更新。</p>
+<p><a href="../插图/008-2.jpg"><img src="../插图/008-2.jpg" alt="008 · 13:49 把 257 个 AND 状态压到 3 个" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>这两组课分别改变数据通路宽度和工作分配。一位机器仍能并行输出许多控制信号。增加寄存器可以少记状态，加入运算器可以把同一种运算从大表中移出来。比较时应分清状态数、每条指令经历的拍数和实际运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>One bit Apple2.pdf 对应第 5、4 集。第 15、9、8 集是另一组架构对照，用多位操作数说明查表的成本。两组课共享概念，不应把后者的状态号当成一位机的 ROM 内容。</p>
+<p><a href="https://github.com/Turing6502/OnebitApple2/blob/4288b72c71fa5eb81225b69c629d6ff05f20c948/One%20bit%20Apple2.pdf">对照文件 · One bit Apple2.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>专用 ALU 节省状态 · 较强 · 可行性中</strong>　AND 从 257 个状态降到 3 个有明确的逻辑解释。这里省的是表中分支数量，无法由此推出整机快了约 86 倍。</p>
+<p><a href="009.html">上一讲 009</a> · <a href="../目录.html">专题目录</a> · <a href="078.html">下一讲 078</a></p></article></main></body></html>

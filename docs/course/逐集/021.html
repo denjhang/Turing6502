@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>021　字符重定义怎样形成图像，移位寄存器怎样产生噪声</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="021.md">Markdown</a></nav></header>
+<main><article><h1>021　字符重定义怎样形成图像，移位寄存器怎样产生噪声</h1>
+<p>专题 15 · VIC-20 怎样同时产生文字、颜色与声音　｜　15:19</p>
+<p>VIC-20 Bitmapped Graphics and Noise</p>
+<p><a href="https://www.youtube.com/watch?v=ENB3yXGg0oI">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=ENB3yXGg0oI&amp;t=179s">02:59</a></strong>　屏幕字符格数超过可定义字形数。要形成更自由的图案，就得考虑复用字形、改变列行配置和显存布局。</p>
+<p><a href="../插图/021-1.jpg"><img src="../插图/021-1.jpg" alt="021 · 02:59 字符重定义怎样形成图像，移位寄存器怎样产生噪声" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=ENB3yXGg0oI&amp;t=632s">10:32</a></strong>　从线性反馈移位寄存器抽取一位作为伪随机序列。12:36 讨论重复周期。作者在结尾保留了对原芯片细节的疑问。</p>
+<p><a href="../插图/021-2.jpg"><img src="../插图/021-2.jpg" alt="021 · 10:32 字符重定义怎样形成图像，移位寄存器怎样产生噪声" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>屏幕上一格字符可能需要三类信息。屏幕矩阵告诉显示器取哪个字，字形表告诉它当前行哪些点亮，颜色存储区再决定点的颜色。加上 CPU 的读写，这些取数动作需要明确排班。</p>
+<h2>与仓库的关系</h2>
+<p>VIC20 Part1 至 Part 4 的图给出各阶段连接。VICRasterGen1 中的 VideoFSA.cpp 与第 27 集对应。第 24、21 集还讲了声部、周期和噪声，明显超出扫描 ROM 生成程序的范围。</p>
+<p><a href="https://github.com/Turing6502/VIC20/blob/0bcdf881168a727aeec13cb17f92290c3c8a96c8/VIC%2020%20Part%204.pdf">对照文件 · VIC 20 Part 4.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>VIC-20 声音与整机兼容 · 有限 · 可行性低</strong>　视频解释声音和噪声产生，附件集中在阶段图和扫描生成器。未见完整音频、图形寄存器及应用兼容结果。</p>
+<p><a href="024.html">上一讲 024</a> · <a href="../目录.html">专题目录</a> · <a href="017.html">下一讲 017</a></p></article></main></body></html>

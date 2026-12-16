@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>047　16K 扩展包为什么另有刷新计数器</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="047.md">Markdown</a></nav></header>
+<main><article><h1>047　16K 扩展包为什么另有刷新计数器</h1>
+<p>专题 12 · Z80 为什么能一边取指一边显示　｜　12:56</p>
+<p>ZX 16K RAM expansion explained</p>
+<p><a href="https://www.youtube.com/watch?v=_vXIL8bNfiU">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=_vXIL8bNfiU&amp;t=393s">06:33</a></strong>　追踪一次 DRAM 行选通。选择一行会同时涉及许多存储单元，随后才按列取出需要的数据。</p>
+<p><a href="../插图/047-1.jpg"><img src="../插图/047-1.jpg" alt="047 · 06:33 16K 扩展包为什么另有刷新计数器" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=_vXIL8bNfiU&amp;t=741s">12:21</a></strong>　在刷新周期改由外部计数器提供行地址。这样可将有规律的 DRAM 刷新与显示系统借用的刷新地址分离。</p>
+<p><a href="../插图/047-2.jpg"><img src="../插图/047-2.jpg" alt="047 · 12:21 16K 扩展包为什么另有刷新计数器" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>先让处理器执行大量空操作以产生规则的访问，再让显示电路在这些访问里取得数据。HALT 并未终止全部总线活动。刷新与中断继续发生，为扫描提供了时间基准。</p>
+<h2>与仓库的关系</h2>
+<p>七个仓库中没有独立的 ZX81 工程。这个系列解释了后来 Spectrum 要解决的问题。当显示任务占用了处理器的取指时隙，主频不等于应用可用的运算能力。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>ZX80 / ZX81 完整兼容 · 有限 · 可行性低</strong>　要按原机节拍运行，须把取指、显示、刷新、系统 ROM 及输入组合验证。Spectrum 工程不能作为该系列整机附件。</p>
+<p><a href="048.html">上一讲 048</a> · <a href="../目录.html">专题目录</a> · <a href="046.html">下一讲 046</a></p></article></main></body></html>

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>042　数字、符号与二进制位权</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="042.md">Markdown</a></nav></header>
+<main><article><h1>042　数字、符号与二进制位权</h1>
+<p>专题 01 · 开关如何记住一位数　｜　10:35</p>
+<p>Switches to CPUs - Part 1 Binary</p>
+<p><a href="https://www.youtube.com/watch?v=BYN8Zmk6HJY">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=BYN8Zmk6HJY&amp;t=181s">03:01</a></strong>　同一个数可以用不同符号体系表示。用十进制和早期记数方式引出位值。</p>
+<p><a href="../插图/042-1.jpg"><img src="../插图/042-1.jpg" alt="042 · 03:01 数字、符号与二进制位权" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=BYN8Zmk6HJY&amp;t=367s">06:07</a></strong>　四位从右往左的权值是 1、2、4、8。前面补零不改变数值，却固定了开关与位的对应。</p>
+<p><a href="../插图/042-2.jpg"><img src="../插图/042-2.jpg" alt="042 · 06:07 数字、符号与二进制位权" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>从开关通断推导真值表，再让输出反馈到输入，电路就能保留过去的状态。计数器把过去发生的脉冲次数存成位，译码器把当前各位翻译成可读数字。沿这条因果链读图，就能区分时钟的记忆和显示。</p>
+<h2>与仓库的关系</h2>
+<p>仓库只有 BCD Schematic.png。它画的是从 A～D 到七段灯的一位译码网络。视频补上了输入如何由计数器形成、真值表怎样化简、某些输入为什么没有规定显示图案。整台钟的级联关系要回看计数器几集。</p>
+<p><a href="https://github.com/Turing6502/DIgital-Clock/blob/3c55db626aa93eef029a0c6293a5b59bdaf92bdc/BCD%20Schematic.png">对照文件 · BCD Schematic.png</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>继电器的逻辑与存储 · 较强 · 可行性中</strong>　触点组合和反馈可逐步推演，视频有分步电路。仓库只收录译码图，缺这条教学链的完整线路与实测条件。</p>
+<p><a href="../目录.html">专题目录</a> · <a href="041.html">下一讲 041</a></p></article></main></body></html>

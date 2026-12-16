@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>111　一次总线采样何时有效</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="111.md">Markdown</a></nav></header>
+<main><article><h1>111　一次总线采样何时有效</h1>
+<p>专题 03 · 把 6502 指令翻译成状态转移　｜　12:51</p>
+<p>Turing Machines Explained.  Bring Up</p>
+<p><a href="https://www.youtube.com/watch?v=-QxJdovRaWE">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=-QxJdovRaWE&amp;t=162s">02:42</a></strong>　用 Nano 观察方向和数据，先把内部动作转换成能在电脑上检查的记录。</p>
+<p><a href="../插图/111-1.jpg"><img src="../插图/111-1.jpg" alt="111 · 02:42 一次总线采样何时有效" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=-QxJdovRaWE&amp;t=551s">09:11</a></strong>　同一地址出现相邻两条记录，只有一次属于有效写入。按 MWrite 筛选后，再依据屏幕内容检查结果。</p>
+<p><a href="../插图/111-2.jpg"><img src="../插图/111-2.jpg" alt="111 · 09:11 一次总线采样何时有效" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>每一步只处理一小件事。当前规则号和读到的符号确定下一条规则、写回值和下一次访问的位置。一条指令可拆成取指、计算有效地址、执行和回写。共享寻址流程，让多个操作使用同一套地址计算规则。</p>
+<h2>与仓库的关系</h2>
+<p>Turing6502 Part 1 - The Rulebook.pdf 给出查表电路，Zero Page Addressing.pdf 记录部分转移。视频把分散的图连成执行路径，补充规则复用和容量取舍。仓库没有这套机器完整的规则二进制文件。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/Turing6502%20Part%201%20-%20The%20Rulebook.pdf">对照文件 · Turing6502 Part 1 - The Rulebook.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>6502 规则与零页寻址 · 较强 · 可行性中</strong>　规则书和零页图能解释怎样选择下一状态、读写记事本。足以手工跟踪个别指令，缺少整套指令规则的交叉验证。</p>
+<p><strong>用规则执行完整 Apple II 软件 · 有限 · 可行性低</strong>　程序所需的指令子集、起始存储内容及系统接口共同决定是否能运行。现有规则示例不能确定所有操作码和外设行为。</p>
+<p><a href="112.html">上一讲 112</a> · <a href="../目录.html">专题目录</a> · <a href="110.html">下一讲 110</a></p></article></main></body></html>

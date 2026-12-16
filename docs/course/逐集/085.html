@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>085　同一段程序在两种存储系统上有多快</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="085.md">Markdown</a></nav></header>
+<main><article><h1>085　同一段程序在两种存储系统上有多快</h1>
+<p>专题 04 · 用四种符号执行程序　｜　16:57</p>
+<p>PureTuring Part 7.  World&#x27;s slowest PACMAN.</p>
+<p><a href="https://www.youtube.com/watch?v=F0bf2_Jpai8">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=F0bf2_Jpai8&amp;t=942s">15:42</a></strong>　绝对地址自增涉及取指、取两字节地址、读数和写回。每次访问都可能要让读头走很远。</p>
+<p><a href="../插图/085-1.jpg"><img src="../插图/085-1.jpg" alt="085 · 15:42 同一段程序在两种存储系统上有多快" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=F0bf2_Jpai8&amp;t=979s">16:19</a></strong>　作者报告同一段 2 万条指令在引入随机访问后使用约 5,000 万拍，平均每条约 2,500 拍。顺序版约为 320 万拍。</p>
+<p><a href="../插图/085-2.jpg"><img src="../插图/085-2.jpg" alt="085 · 16:19 同一段程序在两种存储系统上有多快" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>纸带模型只允许读写当前位置，再向左或向右走。用它表达 6502 指令时，寻址距离本身就成了代价。这个系列把数据布局、传输次数和总时钟数放在一起讲，解释了为什么仅改变访问方式就能大幅改变运行时间。</p>
+<h2>与仓库的关系</h2>
+<p>PureTuringPart1.cpp 和 Part 5 的电脑端、Arduino Nano 端代码分属不同实验。图纸能看见存储器，视频才说明哪些阶段由电脑模拟、哪些动作交给面包板。第 86 集给出编码方法，仍不能替代初始纸带文件。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/Pure%20Turing%20Part%205%20Code.cpp">对照文件 · Pure Turing Part 5 Code.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>纸带模型与访问开销 · 较强 · 可行性中</strong>　顺序移动会把地址距离变为时间成本。作者对特定程序报告的每指令平均拍数只适用于相同数据布局和负载，未独立复测。</p>
+<p><a href="086.html">上一讲 086</a> · <a href="../目录.html">专题目录</a> · <a href="005.html">下一讲 005</a></p></article></main></body></html>

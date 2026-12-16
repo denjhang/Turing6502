@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100　读懂 CompositeFSA 的地址拼接</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="100.md">Markdown</a></nav></header>
+<main><article><h1>100　读懂 CompositeFSA 的地址拼接</h1>
+<p>专题 10 · 扫描一帧图像要做哪些事　｜　20:42</p>
+<p>Apple 2 wire-by-wire build, Part 13.  Raster Generator Programming</p>
+<p><a href="https://www.youtube.com/watch?v=32Y-Pw8jyjY">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=32Y-Pw8jyjY&amp;t=172s">02:52</a></strong>　把 64K 地址空间分给可见区和消隐区。先顺序填入后继值，再改写每段末尾，连接到下一段入口。</p>
+<p><a href="../插图/100-1.jpg"><img src="../插图/100-1.jpg" alt="100 · 02:52 读懂 CompositeFSA 的地址拼接" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=32Y-Pw8jyjY&amp;t=944s">15:44</a></strong>　图中一行 65 个字共 455 点，可见区每行 40 个字。高地址位承担同步标志，262 行共 17,030 次状态推进。</p>
+<p><a href="../插图/100-2.jpg"><img src="../插图/100-2.jpg" alt="100 · 15:44 读懂 CompositeFSA 的地址拼接" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>视频输出必须按节拍持续取数。屏幕可见区域只占一个周期的一部分，行消隐、场消隐和同步同样占时间。先用计数器理解每段持续多久，再看怎样让表里每个地址直接指出后继地址。</p>
+<h2>与仓库的关系</h2>
+<p>Apple 2 WBW Part 13、A2WBW Part 15～17 的图与 CompositeFSA.cpp 可以串起来读。第 100 集画面给出每行 65 个字、每字 7 个点的布局。第 104 集属于前一版电路，两版同步脉宽应分别记录。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/CompositeFSA.cpp">对照文件 · CompositeFSA.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>复合视频扫描表 · 有条件 · 可行性中</strong>　用 65,536 补定缺失头文件中的表容量后，程序走过 65 × 262 = 17,030 个状态回零。缺原始映像，无法逐字节确认。</p>
+<p><a href="101.html">上一讲 101</a> · <a href="../目录.html">专题目录</a> · <a href="099.html">下一讲 099</a></p></article></main></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>048　ZX81 如何让显示与程序交替运行</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="048.md">Markdown</a></nav></header>
+<main><article><h1>048　ZX81 如何让显示与程序交替运行</h1>
+<p>专题 12 · Z80 为什么能一边取指一边显示　｜　16:31</p>
+<p>ZX81 Video Circuit Part 7: Finale.</p>
+<p><a href="https://www.youtube.com/watch?v=xIfiWr-CRmk">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=xIfiWr-CRmk&amp;t=326s">05:26</a></strong>　从中断应答到行同步之间有固定计数关系，需要让两套节拍保持对齐。</p>
+<p><a href="../插图/048-1.jpg"><img src="../插图/048-1.jpg" alt="048 · 05:26 ZX81 如何让显示与程序交替运行" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=xIfiWr-CRmk&amp;t=599s">09:59</a></strong>　观察慢速模式中加入非屏蔽中断后的显示。12:44 再看重新同步的一行怎样退出 HALT，恢复扫描节奏。</p>
+<p><a href="../插图/048-2.jpg"><img src="../插图/048-2.jpg" alt="048 · 09:59 ZX81 如何让显示与程序交替运行" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>先让处理器执行大量空操作以产生规则的访问，再让显示电路在这些访问里取得数据。HALT 并未终止全部总线活动。刷新与中断继续发生，为扫描提供了时间基准。</p>
+<h2>与仓库的关系</h2>
+<p>七个仓库中没有独立的 ZX81 工程。这个系列解释了后来 Spectrum 要解决的问题。当显示任务占用了处理器的取指时隙，主频不等于应用可用的运算能力。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>ZX80 / ZX81 取指显示 · 较强 · 可行性中</strong>　32 个字节逐位输出可形成 256 个点，基本原理有演示。七仓库缺同版完整工程，实物还受刷新和中断相位影响。</p>
+<p><a href="050.html">上一讲 050</a> · <a href="../目录.html">专题目录</a> · <a href="047.html">下一讲 047</a></p></article></main></body></html>

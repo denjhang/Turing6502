@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>035　VGA 改造怎样保留 Spectrum 的颜色信息</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="035.md">Markdown</a></nav></header>
+<main><article><h1>035　VGA 改造怎样保留 Spectrum 的颜色信息</h1>
+<p>专题 13 · 保留 Z80，重新实现显示逻辑　｜　12:47</p>
+<p>VGA ZX Spectrum - No ULA, No FPGAs</p>
+<p><a href="https://www.youtube.com/watch?v=If8GkpuakHM">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=If8GkpuakHM&amp;t=431s">07:11</a></strong>　画面并列三种制式。作者的 VGA 方案每行 456 点、每帧 525 行，点时钟约 14.318 MHz。</p>
+<p><a href="../插图/035-1.jpg"><img src="../插图/035-1.jpg" alt="035 · 07:11 VGA 改造怎样保留 Spectrum 的颜色信息" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=If8GkpuakHM&amp;t=543s">09:03</a></strong>　像素位决定取前景 INK 或背景 PAPER，再引入亮度。12:12 用固定截图隔离视频输出和 CPU 运行两类问题。</p>
+<p><a href="../插图/035-2.jpg"><img src="../插图/035-2.jpg" alt="035 · 09:03 VGA 改造怎样保留 Spectrum 的颜色信息" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>定制逻辑阵列 ULA 负责的工作可以拆成时钟、总线仲裁、像素、属性、边框和中断。拆开后，数据正确只是条件之一，数据到达的时间还必须赶上移位与采样。</p>
+<h2>与仓库的关系</h2>
+<p>将 ZX Spectrum No ULA.pdf 与 VideoFSA.cpp 放在一起。第 29 集解释各地址段表示什么，第 30 集给出访问预算，第 33 集保留未解决的画面问题。第 43 集讲原机动态内存的约束，与这里采用静态存储器的路径有区别。</p>
+<p><a href="https://github.com/Turing6502/ZX-Spectrum-No-ULA/blob/65a223d98f2965f4cf1bca0f5462b6b643709e9c/ZX%20Spectrum%20No%20ULA.pdf">对照文件 · ZX Spectrum No ULA.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>保留 Z80 的 Spectrum 主机 · 较强 · 可行性中</strong>　原理图和实测显示问题互相印证。还需区分显存争用、色彩延迟、系统 ROM 与同步锁定，尚无全机兼容测试。</p>
+<p><a href="043.html">上一讲 043</a> · <a href="../目录.html">专题目录</a> · <a href="033.html">下一讲 033</a></p></article></main></body></html>

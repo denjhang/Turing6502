@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>068　以 TXS 贯穿微码生成和执行</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="068.md">Markdown</a></nav></header>
+<main><article><h1>068　以 TXS 贯穿微码生成和执行</h1>
+<p>专题 07 · 用软件理解微码　｜　21:18</p>
+<p>SAP6502 Microcode Part 3: First Instruction</p>
+<p><a href="https://www.youtube.com/watch?v=zcbmPk91q_M">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=zcbmPk91q_M&amp;t=344s">05:44</a></strong>　两个 SetMicroInstruction 重载分别处理条件无关和有条件的步骤。两种标志输入可以取到相同或不同的控制字。</p>
+<p><a href="../插图/068-1.jpg"><img src="../插图/068-1.jpg" alt="068 · 05:44 以 TXS 贯穿微码生成和执行" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=zcbmPk91q_M&amp;t=793s">13:13</a></strong>　TXS 把 X 的内容送到栈指针。先选总线来源，再选 SP，最后结束本指令。14:22 指出数据具体在哪个阶段被锁存。</p>
+<p><a href="../插图/068-2.jpg"><img src="../插图/068-2.jpg" alt="068 · 13:13 以 TXS 贯穿微码生成和执行" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>读微码可以分三层。ProgramControlROM 决定表里有哪些控制字，ExecuteSAP6502 解释每一拍的寄存器动作，UseTuring 决定这一条指令是否交给 SAP 核心。理解这三层，就能判断一次成功运行究竟说明了什么。</p>
+<h2>与仓库的关系</h2>
+<p>第 69 集说明给出 AppleWin v1.30.11.0。第 49 集演示了仓库 CPU_V3.cpp 中仍被注释的 BRK、RTI。讲解可用于理解设计意图，源码才说明快照已实现的行为。两者要保留各自的版本语境。</p>
+<p><a href="https://github.com/Turing6502/SAP6502/blob/8218652712a9a3c184aa74f7911fa78a0370c8f1/CPU_V3.cpp">对照文件 · CPU_V3.cpp</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>AppleWin 集成及基本指令 · 已核 · 可行性高</strong>　指定宿主可编译链接。独立内存测试执行加载、清进位、加法和存储，得到 42 + 8 = 50，PC 到 $0207。未验证图形界面启动。</p>
+<p><a href="069.html">上一讲 069</a> · <a href="../目录.html">专题目录</a> · <a href="067.html">下一讲 067</a></p></article></main></body></html>

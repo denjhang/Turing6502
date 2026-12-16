@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>013　精灵引擎如何决定从哪一点开始输出</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="013.md">Markdown</a></nav></header>
+<main><article><h1>013　精灵引擎如何决定从哪一点开始输出</h1>
+<p>专题 16 · Commodore 64 的文字与精灵　｜　18:13</p>
+<p>Commodore 64 from Scratch: Sprite Engine</p>
+<p><a href="https://www.youtube.com/watch?v=VvHDKfl2Tjo">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=VvHDKfl2Tjo&amp;t=165s">02:45</a></strong>　单色精灵是 24 × 21 位的独立位图，每行三个字节。位置和图案分开存，移动时无需重写背景。</p>
+<p><a href="../插图/013-1.jpg"><img src="../插图/013-1.jpg" alt="013 · 02:45 精灵引擎如何决定从哪一点开始输出" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=VvHDKfl2Tjo&amp;t=821s">13:41</a></strong>　以水平延迟 200 点为例，在 12 位计数器中预装负 200 的补码 $F38。计数越过零时触发像素输出。</p>
+<p><a href="../插图/013-2.jpg"><img src="../插图/013-2.jpg" alt="013 · 13:41 精灵引擎如何决定从哪一点开始输出" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>背景字符由扫描位置索引，精灵则有自己的坐标、位图与启用条件。像素输出前必须把这些结果对准同一个时刻。控制器负责提前搬运信息，各精灵引擎负责在指定位置输出。</p>
+<h2>与仓库的关系</h2>
+<p>没有对应的 C64 仓库。VIC20 能帮助理解字符扫描和访问时隙，C64 系列进一步说明精灵控制器和系统 ROM 对寄存器行为的依赖。不要把 VIC-20 的 VIC 与 C64 的 VIC-II 当成同一块电路。</p>
+<h2>相关成果的可信度</h2>
+<p><strong>C64 精灵引擎 · 有限 · 可行性低</strong>　单个精灵的位图、起点和计数过程清楚。第 007 讲结尾是两路仿真，尚未证明八路实物同时交叠、碰撞与总线时序。</p>
+<p><a href="014.html">上一讲 014</a> · <a href="../目录.html">专题目录</a> · <a href="007.html">下一讲 007</a></p></article></main></body></html>

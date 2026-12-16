@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>061　BCD 加法为什么要补六</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="061.md">Markdown</a></nav></header>
+<main><article><h1>061　BCD 加法为什么要补六</h1>
+<p>专题 06 · 一颗 CPU 里数据怎样流动　｜　16:00</p>
+<p>How to build a 6502 TTL-CPU:Part 9 Finale - Decimal Mode</p>
+<p><a href="https://www.youtube.com/watch?v=5oU4zVFELUc">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=5oU4zVFELUc&amp;t=318s">05:18</a></strong>　把一个字节拆成两个十进制位。低四位只允许 0～9，二进制四位却能表示 0～15。</p>
+<p><a href="../插图/061-1.jpg"><img src="../插图/061-1.jpg" alt="061 · 05:18 BCD 加法为什么要补六" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=5oU4zVFELUc&amp;t=542s">09:02</a></strong>　低位出现十进制进位时加 6，把多出的六种编码跳过，再把进位送往高位。高半字节也要独立检查。</p>
+<p><a href="../插图/061-2.jpg"><img src="../插图/061-2.jpg" alt="061 · 09:02 BCD 加法为什么要补六" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>一条指令分成多拍。每一拍要选出数据来源、写入目标、存储地址和需要更新的标志。公共总线让多个寄存器共享连线，同时要求控制器在每一拍明确谁有权驱动总线。</p>
+<h2>与仓库的关系</h2>
+<p>这是 40 位方案的硬件系列。与 CPU_V3.cpp 的控制位定义和 WriteEPROM 相互印证。仓库内的单块 EPROM Board.pdf 属于后面的模块化设计。相同的 ALU、PC、状态等名称并不保证接线相同。</p>
+<p><a href="https://github.com/Turing6502/SAP6502/blob/8218652712a9a3c184aa74f7911fa78a0370c8f1/Status%20Board.pdf">对照文件 · Status Board.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>早期 40 位控制字 · 已核 · 可行性高</strong>　软件可导出五个 128 KiB 分片，符合五片八位并联的组织。两套条件区以地址位 A16 区分。只核到文件生成。</p>
+<p><strong>计数器与标志板 · 较强 · 可行性中</strong>　作者展示输出使能悬空和 PC 连续有效三拍只出现一次边沿。软件检查找出 111 个待核对的连续置位情形，不能据此判定 111 条指令失效。</p>
+<p><a href="070.html">上一讲 070</a> · <a href="../目录.html">专题目录</a> · <a href="072.html">下一讲 072</a></p></article></main></body></html>

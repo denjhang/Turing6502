@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>115　为什么 ROM 输出 $F8，电脑却看到 $F4</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="115.md">Markdown</a></nav></header>
+<main><article><h1>115　为什么 ROM 输出 $F8，电脑却看到 $F4</h1>
+<p>专题 09 · Apple II 的第一条总线事务　｜　14:14</p>
+<p>Apple 2 wire-by-wire build, Part 7. Bring up</p>
+<p><a href="https://www.youtube.com/watch?v=bQvKrfP_yPA">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=bQvKrfP_yPA&amp;t=251s">04:11</a></strong>　先查端口读写寄存器，再对照真实接线。数据位接入 Arduino 的顺序与软件假设不符，观察结果会失真。</p>
+<p><a href="../插图/115-1.jpg"><img src="../插图/115-1.jpg" alt="115 · 04:11 为什么 ROM 输出 $F8，电脑却看到 $F4" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=bQvKrfP_yPA&amp;t=339s">05:39</a></strong>　单步在 $7AF5 写入已知值，再检查读回和串口记录。把存储本身出错与测量链出错分开。</p>
+<p><a href="../插图/115-2.jpg"><img src="../插图/115-2.jpg" alt="115 · 05:39 为什么 ROM 输出 $F8，电脑却看到 $F4" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>先问数据在哪里，再问谁有权送出它，最后问它在哪个时刻有效。前三个问题分别对应地址、驱动与控制。按这三个问题追一个字节，比按芯片逐个看完整张图容易。</p>
+<h2>与仓库的关系</h2>
+<p>这是使用现成处理器理解 Apple II 总线的系列。仓库重点保存后期的视频原理图。前七集补上主机框架、Arduino 观测接口和初始调试方法，不应和另一组自行实现 6502 的电路混为一谈。</p>
+<p><a href="https://github.com/Turing6502/Turing6502/blob/b84bc24da7e6c6488c138e0623a6fc4a243c0465/TuringAppleSmall.pdf">对照文件 · TuringAppleSmall.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>Apple II 地址、总线与片选 · 较强 · 可行性中</strong>　分步观察能解释地址选择和数据方向，后续阶段图可交叉比对。这一段只支持基本读写与启动分析。</p>
+<p><a href="116.html">上一讲 116</a> · <a href="../目录.html">专题目录</a> · <a href="105.html">下一讲 105</a></p></article></main></body></html>

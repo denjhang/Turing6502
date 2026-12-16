@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>043　读懂 DRAM 的行列选通</title><link rel="stylesheet" href="../../style.css">
+<body><header><nav><a href="../../course/目录.html">TTL / CPU</a>
+<a href="../../course/逐项评估.html">逐项评估</a><a href="../../course/计算器.html">ZX 48K</a>
+<a href="https://github.com/denjhang/Turing6502/tree/Chiptune">Chiptune</a><a href="043.md">Markdown</a></nav></header>
+<main><article><h1>043　读懂 DRAM 的行列选通</h1>
+<p>专题 13 · 保留 Z80，重新实现显示逻辑　｜　13:31</p>
+<p>ZX Spectrum DRAM timing explained.</p>
+<p><a href="https://www.youtube.com/watch?v=VMosP_X2C8U">YouTube 原片</a></p>
+<p><a href="../逐项评估.html">查看逐项评估</a></p>
+<h2>本集讲解</h2>
+<p><strong><a href="https://www.youtube.com/watch?v=VMosP_X2C8U&amp;t=214s">03:34</a></strong>　同一行连续访问可以保留行选通，在一次 RAS 区间内多次触发 CAS，依次取不同列。</p>
+<p><a href="../插图/043-1.jpg"><img src="../插图/043-1.jpg" alt="043 · 03:34 读懂 DRAM 的行列选通" loading="lazy"></a></p>
+<p><strong><a href="https://www.youtube.com/watch?v=VMosP_X2C8U&amp;t=414s">06:54</a></strong>　对照 Harlequin 的时序图与测得波形。09:56 再讨论 WAIT 之后半个 T 周期内能否取得有效数据。</p>
+<p><a href="../插图/043-2.jpg"><img src="../插图/043-2.jpg" alt="043 · 06:54 读懂 DRAM 的行列选通" loading="lazy"></a></p>
+<h2>在系列中的位置</h2>
+<p>定制逻辑阵列 ULA 负责的工作可以拆成时钟、总线仲裁、像素、属性、边框和中断。拆开后，数据正确只是条件之一，数据到达的时间还必须赶上移位与采样。</p>
+<h2>与仓库的关系</h2>
+<p>将 ZX Spectrum No ULA.pdf 与 VideoFSA.cpp 放在一起。第 29 集解释各地址段表示什么，第 30 集给出访问预算，第 33 集保留未解决的画面问题。第 43 集讲原机动态内存的约束，与这里采用静态存储器的路径有区别。</p>
+<p><a href="https://github.com/Turing6502/ZX-Spectrum-No-ULA/blob/65a223d98f2965f4cf1bca0f5462b6b643709e9c/ZX%20Spectrum%20No%20ULA.pdf">对照文件 · ZX Spectrum No ULA.pdf</a></p>
+<h2>相关成果的可信度</h2>
+<p><strong>No ULA 扫描 ROM · 已核 · 可行性高</strong>　三处生成代码输出相同的 128 KiB 数据。按数据线顺序还原后，57 × 525 = 29,925 个状态无提前重复并回零。</p>
+<p><strong>保留 Z80 的 Spectrum 主机 · 较强 · 可行性中</strong>　原理图和实测显示问题互相印证。还需区分显存争用、色彩延迟、系统 ROM 与同步锁定，尚无全机兼容测试。</p>
+<p><a href="044.html">上一讲 044</a> · <a href="../目录.html">专题目录</a> · <a href="035.html">下一讲 035</a></p></article></main></body></html>
