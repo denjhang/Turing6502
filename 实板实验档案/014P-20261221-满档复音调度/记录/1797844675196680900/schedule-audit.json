@@ -1,0 +1,19 @@
+{
+ "mode": "time",
+ "start": 91,
+ "duration": 4,
+ "slots": 672000,
+ "gain": [
+  255,
+  255
+ ],
+ "allocation": [
+  152263,
+  233974,
+  133848,
+  131365,
+  20550
+ ],
+ "maxVoices": 4,
+ "phaseMatch": true
+}

@@ -1,0 +1,19 @@
+{
+ "mode": "bach",
+ "start": 85,
+ "duration": 16,
+ "slots": 2688000,
+ "gain": [
+  255,
+  255
+ ],
+ "allocation": [
+  634232,
+  567785,
+  623224,
+  494488,
+  368271
+ ],
+ "maxVoices": 4,
+ "phaseMatch": true
+}

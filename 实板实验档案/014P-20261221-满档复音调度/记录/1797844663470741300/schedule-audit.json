@@ -1,0 +1,19 @@
+{
+ "mode": "duet",
+ "start": 91,
+ "duration": 4,
+ "slots": 672000,
+ "gain": [
+  255,
+  255
+ ],
+ "allocation": [
+  114430,
+  167340,
+  104699,
+  101641,
+  183890
+ ],
+ "maxVoices": 4,
+ "phaseMatch": true
+}

@@ -1,0 +1,7 @@
+*.bin binary
+*.wav binary
+*.csv -text whitespace=cr-at-eol
+*.mid binary
+014O-*/程序/*.py -text whitespace=-blank-at-eof,cr-at-eol
+014P-*/程序/*.py -text whitespace=-blank-at-eof,cr-at-eol
+015-4066两种接法/程序/*.py -text whitespace=-blank-at-eof,cr-at-eol
