@@ -50,3 +50,18 @@ __pycache__/
 *.log
 .DS_Store
 Thumbs.db
+# Keep only the verified Phase5 SRAM bench record and its instrument logs.
+!/Phase5/
+/Phase5/*
+!/Phase5/SRAM/
+/Phase5/SRAM/*
+!/Phase5/SRAM/runs/
+/Phase5/SRAM/runs/*
+!/Phase5/SRAM/runs/20261218-124239/
+!/Phase5/SRAM/runs/20261218-124239/*.log
+# Standalone experiment records, scoped to this completed test.
+!/实板实验档案/
+/实板实验档案/*
+!/实板实验档案/README.md
+!/实板实验档案/001-20261218-单片SRAM/
+!/实板实验档案/001-20261218-单片SRAM/04-原始数据/*.log
