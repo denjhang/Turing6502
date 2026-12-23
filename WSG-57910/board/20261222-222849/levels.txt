@@ -1,0 +1,77 @@
+﻿board-1797949739539983000.wav drift max(s) 0.008 clip 0
+w0 175 dBFS -68.6 peak 1545
+w1 184 dBFS -63.4 peak 872
+w2 195 dBFS -60.4 peak 810
+w4 2454 dBFS -12.1 peak 7341
+w8 2453 dBFS -16.3 peak 4487
+w15 2448 dBFS -50.9 peak 796
+w4 2451 dBFS -12.2 peak 7140
+w8 2451 dBFS -16.5 peak 4896
+w15 2451 dBFS -51.0 peak 606
+board-1797949750022600000.wav drift max(s) 0.016 clip 0
+quiet 3691 dBFS [-69.1, -59.8, -65.8, -55.0] peak 1685
+ch1 1843 dBFS [-39.1, -22.4, -32.0, -32.3] peak 9354
+ch2 3691 dBFS [-66.8, -40.9, -51.6, -24.3] peak 8494
+ch3 5532 dBFS [-51.5, -49.3, -37.1, -37.9] peak 7953
+ch0 7382 dBFS [-64.0, -64.4, -58.6, -41.1] peak 8085
+chord 1846 dBFS [-36.3, -18.8, -28.0, -19.6] peak 13737
+reverse 7392 dBFS [-51.3, -27.1, -31.9, -26.6] peak 12315
+board-1797949753306091400.wav drift max(s) 0.049 clip 0
+w0_0_15 2453 dBFS -49.2 peak 1084
+w1_0_15 2451 dBFS -50.9 peak 771
+w2_0_15 2452 dBFS -50.9 peak 684
+w3_0_15 2451 dBFS -49.0 peak 769
+w4_0_15 2452 dBFS -50.6 peak 772
+w1_0_4 2450 dBFS -12.3 peak 7083
+w2_0_4 2455 dBFS -12.1 peak 7205
+w3_0_4 2452 dBFS -12.2 peak 7117
+w2_4_8 2448 dBFS -20.6 peak 3449
+board-1797949793500871000.wav drift max(s) 0.054 clip 0
+w0 171 dBFS -67.9 peak 2021
+g0 2454 dBFS -15.6 peak 4902
+w1 1000 dBFS -63.3 peak 461
+g1 2454 dBFS -15.5 peak 4945
+w2 162 dBFS -60.6 peak 559
+g2 2456 dBFS -15.5 peak 4890
+w3 2454 dBFS -12.5 peak 6978
+g3 2448 dBFS -22.7 peak 8447
+w4 2451 dBFS -12.1 peak 7033
+g4 2454 dBFS -21.6 peak 2561
+w5 2455 dBFS -12.1 peak 7166
+g5 2454 dBFS -22.1 peak 2738
+w6 2455 dBFS -12.8 peak 6440
+g6 2452 dBFS -24.3 peak 1974
+w7 2452 dBFS -14.0 peak 5948
+g7 2451 dBFS -29.1 peak 1336
+w8 2454 dBFS -16.3 peak 4628
+g8 2451 dBFS -40.0 peak 880
+w9 2451 dBFS -18.0 peak 4466
+g9 2450 dBFS -28.5 peak 1448
+w10 2452 dBFS -20.2 peak 2994
+g10 2452 dBFS -23.7 peak 2211
+w11 2450 dBFS -23.0 peak 2199
+g11 2452 dBFS -20.6 peak 2860
+w12 2452 dBFS -27.3 peak 1588
+g12 2454 dBFS -18.3 peak 3657
+w13 2453 dBFS -36.0 peak 702
+g13 2450 dBFS -16.5 peak 4397
+w14 2451 dBFS -52.4 peak 789
+g14 2451 dBFS -15.6 peak 4955
+w15 2459 dBFS -50.6 peak 749
+g15 2447 dBFS -15.7 peak 4941
+board-1797949839562514700.wav drift max(s) 0.031 clip 0
+w15 183 dBFS -63.5 peak 1381
+w14 196 dBFS -73.3 peak 696
+w13 496 dBFS -36.1 peak 1035
+w12 496 dBFS -27.2 peak 1783
+w10 514 dBFS -23.3 peak 3493
+w8 496 dBFS -16.1 peak 5198
+w7 496 dBFS -13.9 peak 6606
+w6 496 dBFS -12.8 peak 7997
+w5 496 dBFS -12.0 peak 8196
+w4 495 dBFS -12.0 peak 8329
+w3 497 dBFS -12.5 peak 9532
+w2 168 dBFS -67.1 peak 631
+w1 1000 dBFS -65.9 peak 486
+w0 1001 dBFS -64.4 peak 697
+w15 179 dBFS -62.8 peak 410
