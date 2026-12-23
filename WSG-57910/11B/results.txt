@@ -1,0 +1,11 @@
+native netlist matches 329
+ALU all byte/data/carry/RD/hit combinations OK
+65536 startup control pairs reach idle tick within 13 edges at REQ=0
+8256 request cases: all 172 offsets x 24 addresses x RD/WR; max ACK ticks 176
+continuous mixed requests 1024 ticks 256918 slot interval 43; no duplicated submissions
+illegal early change detected
+read pass 1
+read pass 2
+read pass 3
+Ode commands 1269 groups 516 attacks 352 writes 3381
+terminal K readback [26482, 16683, 9920, 3310] ticks with init/read 1170795 samples 27227 end muted
