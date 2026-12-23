@@ -1,0 +1,14 @@
+292 pins 273 connected 65 nets, same analog sheet
+all 256 power states park with CS# high, M=00 and A=0, all host addresses
+WB 0 44 clocks/frame; 256 four-channel seeds, every exit position OK
+WB 1 48 clocks/frame; 256 four-channel seeds, every exit position OK
+8-byte readback 1c3d5e7f00000000
+WB 0 1c3d5e7f00000000 frames mod 32 0
+WB 1 182c5c6c00000000 frames mod 32 15
+WB 1 1c3d5e7f00000000 frames mod 32 17
+WB 1 14234a7100000000 frames mod 32 6
+WB 1 0026507a00000000 frames mod 32 3
+WB 1 002e407200000000 frames mod 32 8
+8-byte readback 002e407200010100
+8-byte readback 002e407200000000
+offline MPSSE replay OK, dry/live/stop/mute. No USB, no analog or delay qualification.

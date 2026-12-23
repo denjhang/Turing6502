@@ -1,0 +1,79 @@
+{
+  "lines": [
+    {
+      "name": "100n",
+      "footprint": "C0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 5,
+      "designators": [
+        "C2",
+        "C5",
+        "C6",
+        "C7",
+        "C8"
+      ]
+    },
+    {
+      "name": "CD74HCT374E",
+      "footprint": "PDIP-20_L25.4-W6.4-P2.54-LS7.6-BL",
+      "supplierPart": "C1523204",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "CD74HCT374E",
+      "quantity": 3,
+      "designators": [
+        "U3",
+        "U5",
+        "U9"
+      ]
+    },
+    {
+      "name": "SST39SF040-70-4C-PHE_C220176",
+      "footprint": "PDIP-32_L42.0-W13.7-P2.54-LS15.2-BL",
+      "supplierPart": "C220176",
+      "manufacturer": "MICROCHIP(美国微芯)",
+      "manufacturerPart": "SST39SF040-70-4C-PHE",
+      "quantity": 3,
+      "designators": [
+        "U4",
+        "U6",
+        "U10"
+      ]
+    },
+    {
+      "name": "4 MHz",
+      "footprint": "DIP14-有源晶振",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 1,
+      "designators": [
+        "X1"
+      ]
+    },
+    {
+      "name": "CJMCU-FT232H-IIC-TYPE-C",
+      "footprint": "CJMCU-FT232H-IIC-TYPE-C",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 1,
+      "designators": [
+        "U1"
+      ]
+    },
+    {
+      "name": "CY62256NLL-70PXCKP",
+      "footprint": "DIP-28_L36.8-W13.9-P2.54-LS15.2-BL",
+      "supplierPart": "C2956424",
+      "manufacturer": "Infineon/CYPRESS(赛普拉斯)",
+      "manufacturerPart": "CY62256NLL-70PXCKP",
+      "quantity": 1,
+      "designators": [
+        "U2"
+      ]
+    }
+  ],
+  "excluded": []
+}
