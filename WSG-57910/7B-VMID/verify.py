@@ -2,11 +2,8 @@
 import json
 from pathlib import Path
 import re
-import sys
 
 here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parent))
-from core import pins
 
 
 def read(name):
@@ -22,7 +19,7 @@ parts = {ref: line["name"] for line in read("01/bom.json")["lines"]
 assert parts["R6"] == parts["R12"] == "10k"
 assert parts["C1"] == "1u" and parts["C5"] == "100n"
 assert parts["U9.1"] == parts["U9.2"] == parts["U8.1"] == "MCP6002-E/SN"
-expected = pins(7)
+expected = read("../7/pins.json")
 expected.update({
     "R6-2": "+5V", "R6-1": "VHALF", "R12-2": "GND", "R12-1": "VHALF",
     "C1-1": "GND", "C1-2": "VHALF", "C5-1": "GND", "C5-2": "+5V",
