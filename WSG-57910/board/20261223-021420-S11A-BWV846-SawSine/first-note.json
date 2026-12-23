@@ -1,0 +1,23 @@
+{
+  "saw": {
+    "start_s": 0.787165,
+    "peak_Hz": 262,
+    "ac_rms_dbfs": -14.99,
+    "H2_dBc": -6.81,
+    "H3_dBc": -20.63
+  },
+  "sine": {
+    "start_s": 0.9216340000000001,
+    "peak_Hz": 262,
+    "ac_rms_dbfs": -15.99,
+    "H2_dBc": 7.77,
+    "H3_dBc": 6.48
+  },
+  "sine_late": {
+    "start_s": 1.2555459999999998,
+    "peak_Hz": 261,
+    "ac_rms_dbfs": -15.8,
+    "H2_dBc": 7.55,
+    "H3_dBc": 6.15
+  }
+}

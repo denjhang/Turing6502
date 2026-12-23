@@ -1,0 +1,23 @@
+{
+  "saw": {
+    "start_s": 0.7871900000000001,
+    "peak_Hz": 262,
+    "ac_rms_dbfs": -14.96,
+    "H2_dBc": -6.75,
+    "H3_dBc": -20.65
+  },
+  "square": {
+    "start_s": 0.921618,
+    "peak_Hz": 257,
+    "ac_rms_dbfs": -22.85,
+    "H2_dBc": -19.73,
+    "H3_dBc": -15.24
+  },
+  "square_late": {
+    "start_s": 1.255561,
+    "peak_Hz": 262,
+    "ac_rms_dbfs": -22.83,
+    "H2_dBc": -18.25,
+    "H3_dBc": -13.1
+  }
+}

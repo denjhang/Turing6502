@@ -1,0 +1,13 @@
+{
+  "notes": [
+    128,
+    92,
+    64,
+    68
+  ],
+  "maxpoly": 4,
+  "groups": 1627,
+  "blocks": 99,
+  "max_scheduling_roundoff_ms": 0.03343466651273275,
+  "match_previous": true
+}

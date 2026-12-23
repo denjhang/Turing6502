@@ -1,0 +1,72 @@
+{
+  "groups": 1536,
+  "active_pairs": [
+    [
+      2,
+      15
+    ],
+    [
+      4,
+      7
+    ]
+  ],
+  "square_entries": 740,
+  "last_command": 118.072054,
+  "seconds_by_score": 117.5,
+  "max_polyphony": 4,
+  "late_ms_median_p95_max": [
+    0.0,
+    0.007,
+    34.286
+  ],
+  "late_ms_over_16ms": 7,
+  "update_ms_median_p95_max": [
+    0.739,
+    2.587,
+    50.885
+  ],
+  "update_ms_over_16ms": 42,
+  "attacks": [
+    185,
+    181,
+    201,
+    173
+  ],
+  "final_levels": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "all_full_attack_monotonic": true,
+  "capture_max_lag": 12.7048,
+  "capture_flat_intervals": 116,
+  "capture_length": 106.18,
+  "clipped_samples": [
+    0,
+    0
+  ],
+  "clip_pct": [
+    0.0,
+    0.0
+  ],
+  "sha256": "8e5afaa6c1283827d08ac660c57feeb547ab5e7fa81a7e51bf33accb9dde6507",
+  "first_note_rms_dBFS": [
+    [
+      -15.0,
+      -14.8
+    ],
+    [
+      -22.8,
+      -21.7
+    ],
+    [
+      -22.8,
+      -21.7
+    ],
+    [
+      -22.8,
+      -21.8
+    ]
+  ]
+}

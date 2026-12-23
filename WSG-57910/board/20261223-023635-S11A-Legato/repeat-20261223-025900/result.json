@@ -1,0 +1,21 @@
+{
+  "plan_s": 94.7,
+  "wall_s": 94.68312560001505,
+  "delta_ms": -16.874399984956767,
+  "first_read": "a87d921b08a5dfa058f353ce6d3025050e07030200000000dc8f9c90dcd8aca8",
+  "second_read": "a87d921b08a5dfa058f353ce6d3025050e07030200000000dc8f9c90dcd8aca8",
+  "same": true,
+  "zero_volume_and_guard": false,
+  "steps": [
+    25866,
+    16295,
+    9689,
+    3233
+  ],
+  "observed": [
+    25866,
+    16295,
+    9689,
+    3233
+  ]
+}

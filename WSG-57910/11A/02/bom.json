@@ -1,0 +1,116 @@
+{
+  "lines": [
+    {
+      "name": "10k",
+      "footprint": "R0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 4,
+      "designators": [
+        "R5",
+        "R6",
+        "R7",
+        "R12"
+      ]
+    },
+    {
+      "name": "MCP6002-E/SN",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "supplierPart": "C636235",
+      "manufacturer": "MICROCHIP(美国微芯)",
+      "manufacturerPart": "MCP6002-E/SN",
+      "quantity": 4,
+      "designators": [
+        "U8.1",
+        "U8.2",
+        "U11.1",
+        "U11.2"
+      ]
+    },
+    {
+      "name": "100n",
+      "footprint": "C0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 3,
+      "designators": [
+        "C3",
+        "C4",
+        "C9"
+      ]
+    },
+    {
+      "name": "80k",
+      "footprint": "R0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 3,
+      "designators": [
+        "R2",
+        "R10",
+        "R11"
+      ]
+    },
+    {
+      "name": "20k",
+      "footprint": "R0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 2,
+      "designators": [
+        "R4",
+        "R8"
+      ]
+    },
+    {
+      "name": "40k",
+      "footprint": "R0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 2,
+      "designators": [
+        "R3",
+        "R9"
+      ]
+    },
+    {
+      "name": "160k",
+      "footprint": "R0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 1,
+      "designators": [
+        "R1"
+      ]
+    },
+    {
+      "name": "1u",
+      "footprint": "C0603",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 1,
+      "designators": [
+        "C1"
+      ]
+    },
+    {
+      "name": "CD4066DN",
+      "footprint": "PDIP-14_L19.3-W6.5-P2.54-LS7.6-BL",
+      "supplierPart": "C42406219",
+      "manufacturer": "HGSEMI(华冠)",
+      "manufacturerPart": "CD4066DN",
+      "quantity": 1,
+      "designators": [
+        "U7"
+      ]
+    }
+  ],
+  "excluded": []
+}

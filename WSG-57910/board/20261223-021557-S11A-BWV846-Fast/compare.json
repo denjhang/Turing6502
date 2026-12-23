@@ -1,0 +1,44 @@
+{
+  "groups": 1536,
+  "equal_score_and_register_commands": true,
+  "prior_ack_with_capture": {
+    "late_ms": {
+      "median": 0.0,
+      "p95": 0.008,
+      "max": 39.51,
+      "over_16_67ms": 10
+    },
+    "host_call_ms": {
+      "median": 0.731,
+      "p95": 2.558,
+      "max": 50.115,
+      "over_16_67ms": 45
+    },
+    "end_late_ms": {
+      "median": 0.7344999999999999,
+      "p95": 4.818,
+      "max": 50.115,
+      "over_16_67ms": 56
+    }
+  },
+  "new_write_only_no_capture": {
+    "late_ms": {
+      "median": 0.0,
+      "p95": 0.005,
+      "max": 45.58,
+      "over_16_67ms": 14
+    },
+    "host_call_ms": {
+      "median": 0.121,
+      "p95": 0.287,
+      "max": 51.784,
+      "over_16_67ms": 38
+    },
+    "end_late_ms": {
+      "median": 0.122,
+      "p95": 7.892,
+      "max": 74.896,
+      "over_16_67ms": 52
+    }
+  }
+}
