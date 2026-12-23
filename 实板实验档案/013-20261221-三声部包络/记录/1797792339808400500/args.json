@@ -1,0 +1,9 @@
+{
+  "step_26": true,
+  "mode": "levels",
+  "shape": "sine",
+  "method": "density",
+  "gains": null,
+  "master": 1.0,
+  "rate": 208125
+}
