@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WSG · S11A 四声部播放器</title>
+<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+<svg class="brand" viewBox="0 0 38 32" aria-hidden="true"><path d="M2 16h5v-6h5v13h5V4h5v24h5V12h5v4h4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+<b>WSG</b><h1>四声部播放器</h1><span class="version">S11A · 4 MHz</span>
+<div class="spacer"></div><span id="device">FT232H 检测中</span><button id="reg">寄存器</button>
+</header>
+<main>
+<aside>
+<div class="line"><h2>MIDI 曲库</h2><span class="spacer"></span><button id="root">根目录</button><button id="up">上一级</button></div>
+<div id="crumb"></div>
+<input id="search" type="search" placeholder="筛选当前文件夹" autocomplete="off" aria-label="筛选当前文件夹">
+<div id="files"></div><footer id="count"></footer>
+</aside>
+<section>
+<div id="player">
+<div class="line"><span class="eyebrow" id="status">准备就绪</span><span class="spacer"></span><span class="mono" id="elapsed">00:00 / 00:00</span></div>
+<h2 id="title">选择左侧 MIDI 播放</h2>
+<div class="line controls">
+<button id="prev" title="上一曲" aria-label="上一曲">⏮</button>
+<button id="play" aria-label="播放" title="播放">▶</button>
+<button id="stop" title="停止并静音" aria-label="停止">■</button>
+<button id="next" title="下一曲" aria-label="下一曲">⏭</button>
+<input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="播放进度" disabled>
+</div>
+<div class="line patch"><label>音色 <select id="preset" aria-label="音色预设"></select></label><button id="edit">调音色</button><span class="spacer"></span><span id="hint"></span></div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="line monitor"><h2>声部监视</h2><span class="spacer"></span><span id="source">下发值 · 88 键</span></div>
+<div id="voices"></div>
+</section>
+</main>
+<dialog id="settings">
+<form id="patchForm">
+<div class="line"><h2>音色配置</h2><span class="spacer"></span><button type="button" class="close">关闭</button></div>
+<label>起音波形<select id="wave"></select></label>
+<label>尾音波形<select id="tail"></select></label>
+<label>起音音量<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
+<label>衰减时长<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label>
+<label>播放速度<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
+<label><input type="checkbox" id="drums">将 MIDI 第 10 通道也按音高演奏</label>
+<p>全局配置应用到四个声部。起音后自然衰减，约 33–117 ms 后切换尾音。播放中修改会从当前进度重新下发。</p>
+<button class="accent">应用并保存</button>
+</form>
+</dialog>
+<dialog id="inspector">
+<div class="line"><h2>实板寄存器</h2><span class="spacer"></span><button class="close">关闭</button></div>
+<p>读取会停扫。播放时只显示上次快照，暂停、停止或曲终自动双读，再清零静音。</p>
+<div class="line"><button class="accent" id="read">读取 32 字节</button><span class="spacer"></span><span id="stamp"></span></div>
+<div id="registers"></div><p id="readError"></p>
+</dialog>
+</body></html>
