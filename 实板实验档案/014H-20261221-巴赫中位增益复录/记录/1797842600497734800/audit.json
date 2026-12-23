@@ -1,0 +1,26 @@
+{
+  "batch": "1797842600497734800",
+  "level": 96,
+  "slots": 2072000,
+  "readbytes": 4144000,
+  "elapsed": 10.2892,
+  "clockgap": 0.1004,
+  "suspectHostSeconds": [],
+  "seconds": 11.81,
+  "peak": [
+    -9.365,
+    -9.392
+  ],
+  "estimatedPeak4x": [
+    -9.291,
+    -9.321
+  ],
+  "clips": [
+    0,
+    0
+  ],
+  "firstIdle": [
+    -29.054,
+    -29.101
+  ]
+}

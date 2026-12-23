@@ -1,0 +1,53 @@
+{
+  "edits": [
+    {
+      "batch": "1797842998474526900",
+      "start": {
+        "score_at": 29.16809,
+        "main_frame": 1459352,
+        "insert_frame": 142563,
+        "correlation": 0.9806
+      },
+      "end": {
+        "score_at": 36.88511,
+        "main_frame": 1736674,
+        "insert_frame": 522516,
+        "correlation": 0.9482
+      },
+      "added_s": 2.138145833333333
+    },
+    {
+      "batch": "1797843012614051500",
+      "start": {
+        "score_at": 75.72128,
+        "main_frame": 3636874,
+        "insert_frame": 123668,
+        "correlation": 0.9317
+      },
+      "end": {
+        "score_at": 84.14043,
+        "main_frame": 3952195,
+        "insert_frame": 534484,
+        "correlation": 0.9667
+      },
+      "added_s": 1.9894791666666667
+    }
+  ],
+  "seconds": 122.487625,
+  "peak": [
+    -5.084,
+    -5.139
+  ],
+  "estimatedPeak4x": [
+    -5.039,
+    -5.094
+  ],
+  "clips": [
+    0,
+    0
+  ],
+  "firstIdle": [
+    -28.254,
+    -28.31
+  ]
+}

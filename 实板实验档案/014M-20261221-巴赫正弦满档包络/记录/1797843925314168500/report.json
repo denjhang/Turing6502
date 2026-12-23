@@ -1,0 +1,26 @@
+{
+  "peak255": 740,
+  "ending0": 740,
+  "rising": 0,
+  "low": 0,
+  "high": 31,
+  "slotCount": 19824000,
+  "medianGain": 165.0,
+  "readBytes": 39648000,
+  "restore": "90 -> 90",
+  "transmit": 119.214,
+  "audio": 109.73,
+  "clockDiff": 10.504,
+  "clips": [
+    70,
+    67
+  ],
+  "peak": [
+    0.0,
+    0.0
+  ],
+  "first8": [
+    -27.21,
+    -27.08
+  ]
+}
