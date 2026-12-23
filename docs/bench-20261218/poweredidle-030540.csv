@@ -1,0 +1,5 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+poweredidle-030540-idle.bin,idle,00,0,0,0,0
+poweredidle-030540-idle.bin,idle,01,0,0,16947,4531
+poweredidle-030540-idle.bin,idle,10,0,0,17469,3837
+poweredidle-030540-idle.bin,idle,11,0,0,9056,13696

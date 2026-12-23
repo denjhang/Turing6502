@@ -1,0 +1,5 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+romoutidle-032918-idle.bin,idle,00,0,0,0,0
+romoutidle-032918-idle.bin,idle,01,21454,10,0,1
+romoutidle-032918-idle.bin,idle,10,21319,0,0,0
+romoutidle-032918-idle.bin,idle,11,22123,624,2,3

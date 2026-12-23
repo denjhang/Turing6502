@@ -1,0 +1,7 @@
+capture,phase,OE_WE,DQlow_S0low,DQlow_S0high,DQhigh_S0low,DQhigh_S0high
+s0wave-015119-live0.bin,0,01,0,0,335,339
+s0wave-015119-live0.bin,0,10,0,0,166,166
+s0wave-015119-live0.bin,0,11,0,0,519,523
+s0wave-015119-live0.bin,2,01,0,0,335,334
+s0wave-015119-live0.bin,2,10,0,0,165,164
+s0wave-015119-live0.bin,2,11,0,0,517,533

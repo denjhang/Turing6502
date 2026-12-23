@@ -1,0 +1,4 @@
+capture,phase,OE_WE,DQlow_S0low,DQlow_S0high,DQhigh_S0low,DQhigh_S0high
+s0idle-015122-idle.bin,idle,01,0,0,10642,10684
+s0idle-015122-idle.bin,idle,10,0,0,5257,5284
+s0idle-015122-idle.bin,idle,11,0,0,16624,17045

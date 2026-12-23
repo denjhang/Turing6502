@@ -1,0 +1,20 @@
+{'type': 8, 'id': 67330068, 'description': b'Single RS232-HS', 'serial': b''}
+before C4 high 512 /8192, transitions 0 60=3942 20=2503 40=1235 7F=263 3F=166 5F=81
+reset C4 high 0 /8192, transitions 0 67=8192
+latea00v0n00 C4 high 8192 /8192, transitions 0 7F=4188 3F=2673 5F=1318 7D=7 3D=4 3C=1
+latea00v2n01 C4 high 8192 /8192, transitions 0 7F=4196 3F=2673 5F=1316 7D=6 3D=1
+latea00v0n02 C4 high 8192 /8192, transitions 0 7F=4203 3F=2660 5F=1314 7D=7 3D=6 5D=2
+latea00v2n03 C4 high 8192 /8192, transitions 0 7F=4211 3F=2661 5F=1318 7D=1 3D=1
+latea02v0n04 C4 high 8192 /8192, transitions 0 7F=4194 3F=2661 5F=1319 7D=10 3D=8
+latea02v2n05 C4 high 8192 /8192, transitions 0 7F=4197 3F=2662 5F=1318 7D=11 3D=3 5D=1
+latea02v0n06 C4 high 8192 /8192, transitions 0 7F=4196 3F=2672 5F=1317 7D=4 3D=3
+latea02v2n07 C4 high 8192 /8192, transitions 0 7F=4200 3F=2670 5F=1314 7D=6 3D=2
+latea05v0n08 C4 high 8192 /8192, transitions 0 7F=4203 3F=2667 5F=1319 7D=2 3D=1
+latea05v2n09 C4 high 8192 /8192, transitions 0 7F=4201 3F=2660 5F=1318 3D=7 7D=6
+latea05v0n10 C4 high 8192 /8192, transitions 0 7F=4198 3F=2677 5F=1313 7D=3 3D=1
+latea05v2n11 C4 high 8192 /8192, transitions 0 7F=4203 3F=2664 5F=1319 7D=5 3D=1
+latea15v0n12 C4 high 8192 /8192, transitions 0 7F=4195 3F=2670 5F=1320 7D=6 3D=1
+latea15v2n13 C4 high 8192 /8192, transitions 0 7F=4208 3F=2659 5F=1321 7D=4
+latea15v0n14 C4 high 8192 /8192, transitions 0 7F=4196 3F=2673 5F=1319 7D=4
+latea15v2n15 C4 high 8192 /8192, transitions 0 7F=4205 3F=2662 5F=1320 7D=4 3D=1
+final C4 high 8192 /8192, transitions 0 7F=4195 3F=2663 5F=1318 7D=10 3D=5 5D=1

@@ -1,0 +1,9 @@
+capture,step,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+u5step-023342-live0.bin,0,00,2,1,0,0
+u5step-023342-live0.bin,0,01,0,0,1931,729
+u5step-023342-live0.bin,0,10,0,0,1271,33
+u5step-023342-live0.bin,0,11,0,0,2530,1695
+u5step-023342-live0.bin,2,00,5,1,0,0
+u5step-023342-live0.bin,2,01,0,1,2017,640
+u5step-023342-live0.bin,2,10,0,0,1284,21
+u5step-023342-live0.bin,2,11,0,0,2560,1663

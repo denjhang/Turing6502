@@ -1,0 +1,9 @@
+capture,step,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+lssettle-023950-live0.bin,0,00,0,0,0,0
+lssettle-023950-live0.bin,0,01,0,0,2623,62
+lssettle-023950-live0.bin,0,10,0,0,2619,38
+lssettle-023950-live0.bin,0,11,0,0,1209,1641
+lssettle-023950-live0.bin,2,00,0,0,0,0
+lssettle-023950-live0.bin,2,01,0,0,2621,59
+lssettle-023950-live0.bin,2,10,0,0,2619,46
+lssettle-023950-live0.bin,2,11,0,0,1198,1649

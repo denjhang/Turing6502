@@ -1,0 +1,14 @@
+{'type': 8, 'id': 67330068, 'description': b'Single RS232-HS', 'serial': b''}
+before C4 high 5505 /8192, transitions 4550 FF=2842 BF=2663 EF=1371 CF=1316
+reset C4 high 8192 /8192, transitions 0 FF=5765 7F=2427
+0zero C4 high 5502 /8192, transitions 4553 FF=2835 BF=2667 EF=1373 CF=1317
+0two C4 high 5509 /8192, transitions 4549 FF=2838 BF=2671 EF=1370 CF=1313
+0even C4 high 5506 /8192, transitions 4552 FF=2838 BF=2668 EF=1367 CF=1319
+0odd C4 high 5511 /8192, transitions 4549 FF=2840 BF=2671 EF=1367 CF=1314
+0clear C4 high 5505 /8192, transitions 4554 FF=2842 BF=2663 EF=1372 CF=1315
+1zero C4 high 5503 /8192, transitions 4552 FF=2840 BF=2663 EF=1370 CF=1319
+1two C4 high 5505 /8192, transitions 4549 FF=2838 BF=2667 EF=1368 CF=1319
+1even C4 high 5508 /8192, transitions 4552 FF=2842 BF=2666 EF=1370 CF=1314
+1odd C4 high 5507 /8192, transitions 4549 FF=2838 BF=2669 EF=1372 CF=1313
+1clear C4 high 5504 /8192, transitions 4552 FF=2834 BF=2670 EF=1373 CF=1315
+final C4 high 5500 /8192, transitions 4554 FF=2838 BF=2662 EF=1372 CF=1320

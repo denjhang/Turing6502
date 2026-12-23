@@ -1,0 +1,7 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+swapall-014113-live0.bin,0,01,0,0,324,5
+swapall-014113-live0.bin,0,10,0,0,146,23
+swapall-014113-live0.bin,0,11,0,0,216,310
+swapall-014113-live0.bin,2,01,0,0,330,5
+swapall-014113-live0.bin,2,10,0,0,126,40
+swapall-014113-live0.bin,2,11,0,0,196,327

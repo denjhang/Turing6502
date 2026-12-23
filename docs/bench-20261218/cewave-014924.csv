@@ -1,0 +1,7 @@
+capture,phase,OE_WE,DQlow_CElow,DQlow_CEhigh,DQhigh_CElow,DQhigh_CEhigh
+cewave-014924-live0.bin,0,01,0,0,669,0
+cewave-014924-live0.bin,0,10,0,0,329,0
+cewave-014924-live0.bin,0,11,0,0,1049,1
+cewave-014924-live0.bin,2,01,0,0,667,0
+cewave-014924-live0.bin,2,10,0,0,325,0
+cewave-014924-live0.bin,2,11,0,0,1056,0

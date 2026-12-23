@@ -1,0 +1,9 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+dqfixstep-030446-live0.bin,0,00,7168,0,0,0
+dqfixstep-030446-live0.bin,0,01,0,0,0,0
+dqfixstep-030446-live0.bin,0,10,0,0,0,0
+dqfixstep-030446-live0.bin,0,11,1024,0,0,0
+dqfixstep-030446-live0.bin,2,00,6656,0,0,0
+dqfixstep-030446-live0.bin,2,01,0,0,0,0
+dqfixstep-030446-live0.bin,2,10,0,0,0,0
+dqfixstep-030446-live0.bin,2,11,1536,0,0,0

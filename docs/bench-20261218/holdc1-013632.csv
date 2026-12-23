@@ -1,0 +1,5 @@
+capture,value,C1_pre_high,D1_first_high,D1_high,WE_low,CMD5_high,badrows
+holdc1-013632-live0.bin,0,0,0,0,653,0,0
+holdc1-013632-live0.bin,2,256,32,4096,660,0,0
+holdc1-013632-live2.bin,0,0,0,0,660,0,0
+holdc1-013632-live2.bin,2,256,32,4096,667,0,0

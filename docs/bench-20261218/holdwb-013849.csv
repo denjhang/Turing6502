@@ -1,0 +1,14 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+holdwb-013849-live0.bin,0,01,0,0,792,536
+holdwb-013849-live0.bin,0,10,0,0,641,20
+holdwb-013849-live0.bin,0,11,0,0,1175,932
+holdwb-013849-live0.bin,2,01,0,0,711,621
+holdwb-013849-live0.bin,2,10,0,0,628,29
+holdwb-013849-live0.bin,2,11,0,0,1112,995
+holdwb-013849-live2.bin,0,00,2,0,0,0
+holdwb-013849-live2.bin,0,01,0,0,773,566
+holdwb-013849-live2.bin,0,10,0,0,634,22
+holdwb-013849-live2.bin,0,11,0,0,1193,906
+holdwb-013849-live2.bin,2,01,0,0,730,600
+holdwb-013849-live2.bin,2,10,0,0,635,25
+holdwb-013849-live2.bin,2,11,0,0,1126,980

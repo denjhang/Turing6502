@@ -1,0 +1,5 @@
+capture,value,C1_pre_high,D1_first_high,D1_high,WE_low,CMD5_high
+alternate-013433-live0.bin,0,0,8,2616,657,5
+alternate-013433-live0.bin,2,256,21,2626,660,8
+alternate-013433-live2.bin,0,0,13,3998,654,14
+alternate-013433-live2.bin,2,256,14,3946,650,28

@@ -1,0 +1,5 @@
+capture,value,OE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+edgeidle-023610-idle.bin,idle,00,0,0,10314,69
+edgeidle-023610-idle.bin,idle,01,0,0,7795,3171
+edgeidle-023610-idle.bin,idle,10,0,0,9294,1626
+edgeidle-023610-idle.bin,idle,11,0,0,13932,19335

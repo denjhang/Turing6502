@@ -1,0 +1,6 @@
+capture,phase,OE_WE,DQlow_S0low,DQlow_S0high,DQhigh_S0low,DQhigh_S0high
+s0rst-015118-release.bin,reset,11,0,0,0,2048
+s0rst-015118-release.bin,release,00,1,0,0,0
+s0rst-015118-release.bin,release,01,0,0,1006,991
+s0rst-015118-release.bin,release,10,0,0,496,492
+s0rst-015118-release.bin,release,11,0,0,1565,1593

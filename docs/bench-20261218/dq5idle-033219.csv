@@ -1,0 +1,5 @@
+capture,value,DRIVE_MARK,both0,DQ5low_WB1high,DQ5high_WB1low,both1
+dq5idle-033219-idle.bin,idle,00,0,0,0,0
+dq5idle-033219-idle.bin,idle,01,0,0,21470,0
+dq5idle-033219-idle.bin,idle,10,0,0,21301,0
+dq5idle-033219-idle.bin,idle,11,0,0,22765,0

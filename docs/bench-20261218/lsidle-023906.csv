@@ -1,0 +1,5 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+lsidle-023906-idle.bin,idle,00,0,0,0,0
+lsidle-023906-idle.bin,idle,01,0,0,20197,1233
+lsidle-023906-idle.bin,idle,10,0,0,20363,938
+lsidle-023906-idle.bin,idle,11,0,0,9460,13345

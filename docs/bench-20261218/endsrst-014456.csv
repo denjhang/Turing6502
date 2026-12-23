@@ -1,0 +1,5 @@
+capture,phase,OE_WE,both0,U7low_U12high,U7high_U12low,both1
+endsrst-014456-release.bin,reset,11,0,0,0,2048
+endsrst-014456-release.bin,release,01,0,0,0,2001
+endsrst-014456-release.bin,release,10,0,0,0,988
+endsrst-014456-release.bin,release,11,0,0,0,3155

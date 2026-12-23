@@ -1,0 +1,7 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+allwb-013910-live0.bin,0,01,0,0,172,163
+allwb-013910-live0.bin,0,10,0,0,158,7
+allwb-013910-live0.bin,0,11,0,0,258,266
+allwb-013910-live0.bin,2,01,0,0,153,184
+allwb-013910-live0.bin,2,10,0,0,161,6
+allwb-013910-live0.bin,2,11,0,0,254,266

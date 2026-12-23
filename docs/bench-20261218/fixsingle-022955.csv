@@ -1,0 +1,17 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+fixsingle-022955-live0.bin,0,00,2,8,316,7
+fixsingle-022955-live0.bin,0,01,0,1,994,698
+fixsingle-022955-live0.bin,0,10,0,0,320,15
+fixsingle-022955-live0.bin,0,11,0,2,896,837
+fixsingle-022955-live0.bin,2,00,2,7,323,12
+fixsingle-022955-live0.bin,2,01,1,2,990,733
+fixsingle-022955-live0.bin,2,10,0,0,313,14
+fixsingle-022955-live0.bin,2,11,0,0,808,891
+fixsingle-022955-live2.bin,0,00,0,1,331,5
+fixsingle-022955-live2.bin,0,01,0,0,936,779
+fixsingle-022955-live2.bin,0,10,0,0,314,15
+fixsingle-022955-live2.bin,0,11,0,0,838,877
+fixsingle-022955-live2.bin,2,00,3,0,321,7
+fixsingle-022955-live2.bin,2,01,0,1,922,771
+fixsingle-022955-live2.bin,2,10,0,0,315,18
+fixsingle-022955-live2.bin,2,11,0,0,820,918

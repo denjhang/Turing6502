@@ -1,0 +1,5 @@
+capture,phase,OE_WE,DQlow_CElow,DQlow_CEhigh,DQhigh_CElow,DQhigh_CEhigh
+cerst-014923-release.bin,reset,11,0,0,2048,0
+cerst-014923-release.bin,release,01,0,0,2005,0
+cerst-014923-release.bin,release,10,0,0,984,0
+cerst-014923-release.bin,release,11,0,0,3155,0

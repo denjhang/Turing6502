@@ -1,0 +1,9 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+lsstep-023909-live0.bin,0,00,30,5,0,0
+lsstep-023909-live0.bin,0,01,0,2,2515,136
+lsstep-023909-live0.bin,0,10,0,1,2578,58
+lsstep-023909-live0.bin,0,11,0,0,1257,1610
+lsstep-023909-live0.bin,2,00,29,7,1,0
+lsstep-023909-live0.bin,2,01,1,2,2501,151
+lsstep-023909-live0.bin,2,10,1,1,2591,48
+lsstep-023909-live0.bin,2,11,0,0,1245,1614

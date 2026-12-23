@@ -1,0 +1,5 @@
+capture,OE_WE,DQlow_CElow,DQlow_CEhigh,DQhigh_CElow,DQhigh_CEhigh
+ceidle-014957-idle.bin,00,0,0,0,0
+ceidle-014957-idle.bin,01,0,0,21335,0
+ceidle-014957-idle.bin,10,0,0,10583,0
+ceidle-014957-idle.bin,11,0,0,33618,0

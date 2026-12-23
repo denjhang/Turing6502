@@ -1,0 +1,4 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+u5idle-023304-idle.bin,idle,01,0,0,16607,4668
+u5idle-023304-idle.bin,idle,10,0,0,10198,168
+u5idle-023304-idle.bin,idle,11,0,0,22015,11880

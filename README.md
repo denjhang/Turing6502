@@ -1,6 +1,18 @@
 # Turing6502 · Chiptune 分支
 
+## [WSG 实板版本与下载](docs/WSG实板发布/README.md)
+
+已实测到 [017 S11A](docs/WSG实板发布/s11a/README.md)。四声部 20 位，补接 A2 后 284 次中 282 次吻合，改参仍会暂停扫描。按实物查找 [5 片标准波表](docs/WSG实板发布/012b/README.md)、[7 片 R-2R](docs/WSG实板发布/015d/README.md)、[7 片硬件写回](docs/WSG实板发布/s7/README.md) 和 [016 S9C](docs/WSG实板发布/s9c/README.md)。
+
+## Phase5 第 02 页 · 单片 SRAM 实板通过
+
+2026-12-18，用户报告接线约 10 分钟。FT232H 直连一片 SRAM，PC 计算后写回，两个地址轮换做累加和对照，5632 次读改写零错误。验证范围限本次接线的两个位置和 8 位读写。
+
+[实板实验档案](实板实验档案/README.md) · [测试过程](实板实验档案/001-20261218-单片SRAM/测试过程.md) · [测试结果](实板实验档案/001-20261218-单片SRAM/测试结果.md) · [原理图](实板实验档案/001-20261218-单片SRAM/01-原理图/SRAM.pdf) · [单页网表](实板实验档案/001-20261218-单片SRAM/02-网表/SRAM.net)
+
 ## WSG10 Carry · 4 MHz · test.2
+
+[设计问答：从 161、WSG10 到 YM2413](docs/WSG10到YM2413设计问答.md)　从写入 C4 开始，逐步解释相位、读回、微时序和上电风险。
 
 [预发布包](https://github.com/denjhang/Turing6502/releases/tag/wsg10-carry-4mhz-test.2) · [烧录和分段检查](WSG/eda/Carry/README.md) · [新版原理图](WSG/eda/Carry/WSG10.json) · [接线表](WSG/eda/Carry/pins.csv)
 

@@ -1,0 +1,9 @@
+capture,value,OE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+edgestep-023613-live0.bin,0,00,0,8,1293,4
+edgestep-023613-live0.bin,0,01,0,1,1067,296
+edgestep-023613-live0.bin,0,10,0,0,1274,77
+edgestep-023613-live0.bin,0,11,0,0,1869,2303
+edgestep-023613-live0.bin,2,00,2,3,1292,4
+edgestep-023613-live0.bin,2,01,0,0,1106,260
+edgestep-023613-live0.bin,2,10,0,0,1280,75
+edgestep-023613-live0.bin,2,11,0,0,1794,2376

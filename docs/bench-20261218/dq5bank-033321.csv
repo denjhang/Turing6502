@@ -1,0 +1,9 @@
+capture,step,DRIVE_MARK,both0,DQ5low_WB1high,DQ5high_WB1low,both1
+dq5bank-033321-live0.bin,0,00,0,0,0,0
+dq5bank-033321-live0.bin,0,01,0,0,1007,0
+dq5bank-033321-live0.bin,0,10,0,0,997,0
+dq5bank-033321-live0.bin,0,11,0,0,1068,0
+dq5bank-033321-live0.bin,2,00,0,0,0,0
+dq5bank-033321-live0.bin,2,01,0,0,1004,0
+dq5bank-033321-live0.bin,2,10,0,0,999,0
+dq5bank-033321-live0.bin,2,11,0,0,1069,0

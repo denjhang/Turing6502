@@ -1,0 +1,9 @@
+capture,value,DRIVE_MARK,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+lswave-023906-live0.bin,0,00,18,1,0,0
+lswave-023906-live0.bin,0,01,0,0,620,36
+lswave-023906-live0.bin,0,10,0,0,633,16
+lswave-023906-live0.bin,0,11,0,1,324,399
+lswave-023906-live0.bin,2,00,19,4,1,0
+lswave-023906-live0.bin,2,01,0,0,617,40
+lswave-023906-live0.bin,2,10,0,0,638,21
+lswave-023906-live0.bin,2,11,0,1,349,358

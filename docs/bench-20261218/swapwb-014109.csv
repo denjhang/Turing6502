@@ -1,0 +1,16 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+swapwb-014109-live0.bin,0,00,0,1,0,0
+swapwb-014109-live0.bin,0,01,0,0,1322,9
+swapwb-014109-live0.bin,0,10,0,0,554,106
+swapwb-014109-live0.bin,0,11,0,0,819,1285
+swapwb-014109-live0.bin,2,01,0,0,1326,6
+swapwb-014109-live0.bin,2,10,0,0,489,169
+swapwb-014109-live0.bin,2,11,0,0,838,1268
+swapwb-014109-live2.bin,0,00,0,1,0,0
+swapwb-014109-live2.bin,0,01,0,0,1312,11
+swapwb-014109-live2.bin,0,10,0,0,548,101
+swapwb-014109-live2.bin,0,11,0,0,848,1275
+swapwb-014109-live2.bin,2,00,1,0,0,0
+swapwb-014109-live2.bin,2,01,0,0,1335,6
+swapwb-014109-live2.bin,2,10,0,1,519,139
+swapwb-014109-live2.bin,2,11,0,0,807,1288

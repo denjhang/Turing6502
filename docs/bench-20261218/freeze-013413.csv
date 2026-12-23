@@ -1,0 +1,7 @@
+capture,C1_pre_high,D1_first_high,D1_high,WE_low,CMD5_high
+freeze-013413-idleReset0.bin,0,0,2,1,1
+freeze-013413-idleReset2.bin,192,24,3072,0,0
+freeze-013413-live0.bin,0,0,0,493,0
+freeze-013413-live2.bin,192,15,2561,499,6
+freeze-013413-reset0.bin,0,5,169,24,106
+freeze-013413-reset2.bin,192,23,3019,39,4

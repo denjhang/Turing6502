@@ -1,0 +1,9 @@
+capture,value,OE_WE,both0,DQlow_WBhigh,DQhigh_WBlow,both1
+fixwave-022946-live0.bin,0,00,4,2,161,1
+fixwave-022946-live0.bin,0,01,1,0,484,372
+fixwave-022946-live0.bin,0,10,0,0,158,6
+fixwave-022946-live0.bin,0,11,0,0,394,465
+fixwave-022946-live0.bin,2,00,0,1,166,3
+fixwave-022946-live0.bin,2,01,0,0,473,375
+fixwave-022946-live0.bin,2,10,0,1,149,7
+fixwave-022946-live0.bin,2,11,0,0,363,510
