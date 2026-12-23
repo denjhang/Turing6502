@@ -1,0 +1,40 @@
+{
+  "notes": 1539,
+  "attacks": {
+    "0": 388,
+    "1": 399,
+    "2": 380,
+    "3": 372
+  },
+  "commands": 10893,
+  "groups": 5363,
+  "shifted": 0,
+  "end_steps": [
+    3052,
+    4074,
+    16295,
+    8147
+  ],
+  "end_steps_ok": true,
+  "same": true,
+  "volume_bytes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "nonzero_guard": {},
+  "seconds": 206.6736508999602,
+  "record_seconds": 207.42,
+  "clip_samples": [
+    241325,
+    233849
+  ],
+  "peak_dbfs": [
+    0.0,
+    0.0
+  ],
+  "capture_clock_max_gap_s": 0.1599999999999966,
+  "capture_clock_max_offset_s": 0.03920000000000101,
+  "capture_clock_last_offset_s": 0.011699999999990496
+}

@@ -1,6 +1,6 @@
 # WSG 面包板实测版本与下载
 
-最新实板为 **017 S11A**。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
+最新实板为 [017 S11A R2](s11a-r2/README.md)。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
 
 - **2、3、4、5 片** 分别从 003 或 007、008、009、011 开始。要复现标准波表的 5 片板，选择 012B。001 为单 SRAM 起点，002 为未确认有效测试音的对照。
 - **7 片** 先有 015D 系列 R-2R 波形与 4066 音量，后来改为 S7 加权电阻与硬件写回。二者的 U2 接线和驱动不同。S7B 的图中另计一个缓冲器。
@@ -10,7 +10,7 @@
 - 只烧硬件包根目录 ROM 下按位号命名的文件。各版文件均为 512 KiB 的 SST39SF040 镜像，不适用于直接截断烧入 010。原始数据里的 BIN、旧参考表和 ROM-TEST 只用于复核。用编程器按实物选型并回读校验。
 - [按位号下载 ROM](ROM.md) · [ROM 指纹](rom.csv) · [全部附件及校验值](assets.csv) · [离线检查下载包](verify.py) · [FT232H 开关与 GPIO 记录](../ram-pc/microstore-05/00/WSG-GPIO/README.md)
 
-本轮 24 个版本的硬件包和录音共 37 个附件。用 Python 3 执行 `python verify.py 下载目录` 可逐项离线检查，追加 `--all` 要求所有 37 个附件齐全。
+目前 25 个发布标签共 40 个附件。用 Python 3 执行 `python verify.py 下载目录` 可逐项离线检查，追加 `--all` 要求所有 40 个附件齐全。
 
 本页文件与校验均来自归档，不新增实测。每轮结论只适用于当时的接线与程序，不能当作整板验收。重演时请在短路径解压，先关后级，核实接线与设备号。历史脚本可能在启动后直接访问硬件、覆写 SRAM 或发声。
 
@@ -40,6 +40,7 @@
 |[S7B](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s7b)|7 片路线 · S7B 固定中点复测|[20261222-222849](s7b/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s7b/wsg-board-s7b-hardware.zip) · [SHA256](s7b/SHA256SUMS)|按图含中点缓冲共 8 片，数字复测正常，降速反扫仍见波形异常。没有独立测量 VMID 或确认新增缓冲器型号。|
 |[S9C](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s9c)|9 片路线 · 016 S9C 四路自主循环|[20261222-233903-S9C 20261222-234348-S9C](s9c/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s9c/wsg-board-s9c-hardware.zip) · [SHA256](s9c/SHA256SUMS)|实际共 10 片，FT232H 与时钟单列。沿用 S7B 的 U4 和 U6，新增 U10。60 秒终值与 256 轮随机启停通过。锯齿频率吻合，正弦二次谐波突出，表 4～7 偏弱。|
 |[S11A](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11a)|11 片路线 · 017 S11A 四声部 20 位|[20261223](s11a/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11a/wsg-board-s11a-hardware.zip) · [SHA256](s11a/SHA256SUMS)|9 片数字加 3 片模拟，共 12 片。含 CLK、A2 排障和音乐实录。补接 A2 后 284 次中 282 次吻合。改参短暂停扫描，换波、音量台阶和启停扰动有记录。尚未达到制板验收。|
+|[S11A R2](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11a-r2)|017 复测 · LMV358|[20261223](s11a-r2/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11a-r2/wsg-board-s11a-r2-hardware.zip) · [SHA256](s11a-r2/SHA256SUMS)|修正 DQ4 和加权电阻，正弦恢复，BWV 883 赋格完整实录。沿用原 ROM，停扫和偶发回读问题保留。|
 
 ## 容易混淆的实验
 
