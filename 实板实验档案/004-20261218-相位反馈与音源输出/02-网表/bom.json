@@ -1,0 +1,50 @@
+{
+  "lines": [
+    {
+      "name": "0.1u",
+      "footprint": "CAP-TH_L8.5-W5.0-P5.00-D1.2",
+      "supplierPart": "C94717",
+      "manufacturer": "FH",
+      "manufacturerPart": "CT4-0805Y104M500F3",
+      "quantity": 2,
+      "designators": [
+        "C6",
+        "C7"
+      ]
+    },
+    {
+      "name": "CJMCU-FT232H-IIC-TYPE-C",
+      "footprint": "CJMCU-FT232H-IIC-TYPE-C",
+      "supplierPart": "",
+      "manufacturer": "",
+      "manufacturerPart": "",
+      "quantity": 1,
+      "designators": [
+        "J5"
+      ]
+    },
+    {
+      "name": "CY62256NLL-70PXCKP",
+      "footprint": "DIP-28_L36.8-W13.9-P2.54-LS15.2-BL",
+      "supplierPart": "C2956424",
+      "manufacturer": "Infineon/CYPRESS(赛普拉斯)",
+      "manufacturerPart": "CY62256NLL-70PXCKP",
+      "quantity": 1,
+      "designators": [
+        "U7"
+      ]
+    },
+    {
+      "name": "TLC7524CNE4",
+      "footprint": "PDIP-16_L19.3-W6.5-P2.54-LS7.6-BL",
+      "supplierPart": "C6554094",
+      "manufacturer": "TI(德州仪器)",
+      "manufacturerPart": "TLC7524CNE4",
+      "quantity": 1,
+      "designators": [
+        "U8"
+      ]
+    }
+  ],
+  "excluded": []
+}
