@@ -1,0 +1,29 @@
+{
+  "scope": "active-sheet",
+  "uuid": "9fc159961bae4999b39ed383cb48bf4f",
+  "editorVersion": "6.5.61",
+  "shapes": 216,
+  "components": 9,
+  "bomLines": 6,
+  "nets": 44,
+  "diagnostics": {
+    "totalPins": 174,
+    "attachedPins": 174,
+    "orphanPins": 0,
+    "nameConflicts": []
+  },
+  "native": [
+    "sheet.json",
+    "sheet.svg"
+  ],
+  "derived": [
+    "bom.json",
+    "nets.json"
+  ],
+  "sha256": {
+    "sheet.json": "fa2bb2936ec6bcdb1c7310148ba8d500477a769bb88e9c92ac7b79138723028d",
+    "sheet.svg": "38b26dadc234284391fad31fbf31ff82b552b0a85827926e67152c6d92e0c362",
+    "bom.json": "4863c291f4f772b026d42d44437a06b77ba9e7ab2048222d9b7dbe3ca07539f4",
+    "nets.json": "9fa009c6ab9cdeaa0c02f6bab2486fd09a6b89eaa2aeed619b1443f8b29700bd"
+  }
+}
