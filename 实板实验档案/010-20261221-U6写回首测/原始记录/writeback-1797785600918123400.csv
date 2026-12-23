@@ -1,0 +1,3 @@
+monotonic_ns,step,stage,expected,read1,read2
+21632544981200,0,ram_latch,,A0,A0
+21632545243200,0,rom_no_write,A1,20,A0
