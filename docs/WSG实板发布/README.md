@@ -1,6 +1,6 @@
 # WSG 面包板实测版本与下载
 
-最新实板为 [017 S11D R2 Inst16 v2](s11d-r2-inst16-v2/README.md)。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
+最新实板为 [017 S11D R2 Inst16 v3 Piano](s11d-r2-inst16-v3/README.md)。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
 
 - **2、3、4、5 片** 分别从 003 或 007、008、009、011 开始。要复现标准波表的 5 片板，选择 012B。001 为单 SRAM 起点，002 为未确认有效测试音的对照。
 - **7 片** 先有 015D 系列 R-2R 波形与 4066 音量，后来改为 S7 加权电阻与硬件写回。二者的 U2 接线和驱动不同。S7B 的图中另计一个缓冲器。
@@ -43,6 +43,7 @@
 |[S11A R2](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11a-r2)|017 复测 · LMV358|[20261223](s11a-r2/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11a-r2/wsg-board-s11a-r2-hardware.zip) · [SHA256](s11a-r2/SHA256SUMS)|修正 DQ4 和加权电阻，正弦恢复，BWV 883 赋格完整实录。沿用原 ROM，停扫和偶发回读问题保留。|
 |[S11D R2](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r2)|017 异步写入 · 4 MHz|[20261224](s11d-r2/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2/wsg-board-s11d-r2-hardware.zip) · [SHA256](s11d-r2/SHA256SUMS)|BWV 883 实板完成 238.3 秒，曲终双读一致。静音测试中动态步长读回 3/1536 次不符。|
 |[S11D R2 Inst16 v2](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r2-inst16-v2)|017 仅换 U4 · 4 MHz|[20261224](s11d-r2-inst16-v2/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v2/wsg-board-s11d-r2-inst16-v2-hardware.zip) · [SHA256](s11d-r2-inst16-v2/SHA256SUMS)|16 槽逐一回读及采集。两轮切换乐器共 2,776 次 ACK，复音录音有削顶。|
+|[S11D R2 Inst16 v3 Piano](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r2-inst16-v3)|017 仅换 U4 · 4 MHz|[20261225](s11d-r2-inst16-v3/README.md)|[Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-hardware.zip) · [SHA256](s11d-r2-inst16-v3/SHA256SUMS)|纯 C 播放器、原声钢琴槽 8、起音提升 0～3 档。数字传输与包络分开验证。|
 
 ## 容易混淆的实验
 

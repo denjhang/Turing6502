@@ -2,7 +2,9 @@
 
 ## [WSG 实板版本与下载](docs/WSG实板发布/README.md)
 
-最新实板为 [017 S11D R2 Inst16 v2](docs/WSG实板发布/s11d-r2-inst16-v2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v2/wsg-board-s11d-r2-inst16-v2-hardware.zip)。沿用 S11D R2 接线，仅更换 U4。16 种波形已逐槽回读及采集，支持播放中切换乐器、分段选波和手绘包络。复音采集仍有削顶。
+最新实板为 [017 S11D R2 Inst16 v3 Piano](docs/WSG实板发布/s11d-r2-inst16-v3/README.md) · [Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-hardware.zip)。纯 C 播放器支持 0～+3 起音调整，保留原钢琴包络。已装 v3 无需重烧。
+
+上一版 [017 S11D R2 Inst16 v2](docs/WSG实板发布/s11d-r2-inst16-v2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v2/wsg-board-s11d-r2-inst16-v2-hardware.zip)。沿用 S11D R2 接线，仅更换 U4。16 种波形已逐槽回读及采集，支持播放中切换乐器、分段选波和手绘包络。复音采集仍有削顶。
 
 标准八波形版 [017 S11D R2](docs/WSG实板发布/s11d-r2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2/wsg-board-s11d-r2-hardware.zip)。4 MHz 四声部，按固定节拍扫描，主机异步改参。实板完成 BWV 883 赋格，曲终双读一致。保留动态读回偶发异常的记录。
 
