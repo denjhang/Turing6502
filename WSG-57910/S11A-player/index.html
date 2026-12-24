@@ -1,58 +1,63 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WSG · S11A 四声部播放器</title>
+<title>WSG · S11D R2 Four-Voice MIDI Player</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
 </head>
 <body>
 <header>
 <svg class="brand" viewBox="0 0 38 32" aria-hidden="true"><path d="M2 16h5v-6h5v13h5V4h5v24h5V12h5v4h4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-<b>WSG</b><h1>四声部播放器</h1><span class="version">S11A · 4 MHz</span>
-<div class="spacer"></div><span id="device">FT232H 检测中</span><button id="reg">寄存器</button>
+<b>WSG</b><h1>Four-Voice MIDI Player</h1><span class="version">S11D R2</span>
+<label class="clock">Clock <select id="clockHz" aria-label="Board clock" title="Match the installed oscillator. Pause playback to change." disabled></select></label>
+<span id="sampleRate" class="mono"></span>
+<div class="spacer"></div><span id="device">Checking FT232H…</span><button id="reg">Registers</button>
 </header>
 <main>
 <aside>
-<div class="line"><h2>MIDI 曲库</h2><span class="spacer"></span><button id="root">根目录</button><button id="up">上一级</button></div>
+<div class="line"><h2>MIDI Library</h2><span class="spacer"></span><button id="root">Root</button><button id="up">Up</button></div>
 <div id="crumb"></div>
-<input id="search" type="search" placeholder="筛选当前文件夹" autocomplete="off" aria-label="筛选当前文件夹">
+<input id="search" type="search" placeholder="Filter this folder" autocomplete="off" aria-label="Filter this folder">
 <div id="files"></div><footer id="count"></footer>
 </aside>
 <section>
 <div id="player">
-<div class="line"><span class="eyebrow" id="status">准备就绪</span><span class="spacer"></span><span class="mono" id="elapsed">00:00 / 00:00</span></div>
-<h2 id="title">选择左侧 MIDI 播放</h2>
+<div class="line"><span class="eyebrow" id="status">Ready</span><span class="spacer"></span><span class="mono" id="elapsed">00:00 / 00:00</span></div>
+<h2 id="title">Select a MIDI file to play</h2>
 <div class="line controls">
-<button id="prev" title="上一曲" aria-label="上一曲">⏮</button>
-<button id="play" aria-label="播放" title="播放">▶</button>
-<button id="stop" title="停止并静音" aria-label="停止">■</button>
-<button id="next" title="下一曲" aria-label="下一曲">⏭</button>
-<input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="播放进度" disabled>
+<button id="prev" title="Previous track" aria-label="Previous track">⏮</button>
+<button id="play" aria-label="Play" title="Play">▶</button>
+<button id="stop" title="Stop and mute" aria-label="Stop">■</button>
+<button id="next" title="Next track" aria-label="Next track">⏭</button>
+<input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="Playback position" disabled>
 </div>
-<div class="line patch"><label>音色 <select id="preset" aria-label="音色预设"></select></label><button id="edit">调音色</button><span class="spacer"></span><span id="hint"></span></div>
+<div class="line patch"><label>Tone <select id="preset" aria-label="Tone preset"></select></label><button id="edit">Edit tone</button><span class="spacer"></span><span id="hint"></span></div>
 </div>
 <div id="error" role="alert" hidden></div>
-<div class="line monitor"><h2>声部监视</h2><span class="spacer"></span><span id="source">下发值 · 88 键</span></div>
+<div class="line monitor"><h2>Voice Monitor</h2><span class="spacer"></span><span id="source">Sent values · 88 keys</span></div>
 <div id="voices"></div>
 </section>
 </main>
 <dialog id="settings">
 <form id="patchForm">
-<div class="line"><h2>音色配置</h2><span class="spacer"></span><button type="button" class="close">关闭</button></div>
-<label>起音波形<select id="wave"></select></label>
-<label>尾音波形<select id="tail"></select></label>
-<label>起音音量<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
-<label>衰减时长<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label>
-<label>播放速度<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
-<label><input type="checkbox" id="drums">将 MIDI 第 10 通道也按音高演奏</label>
-<p>全局配置应用到四个声部。起音后自然衰减，约 33–117 ms 后切换尾音。播放中修改会从当前进度重新下发。</p>
-<button class="accent">应用并保存</button>
+<div class="line"><h2>Tone Settings</h2><span class="spacer"></span><button type="button" class="close">Close</button></div>
+<label>Attack waveform<select id="wave"></select></label>
+<label>Tail waveform<select id="tail"></select></label>
+<label>Peak attack volume<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
+<label><input type="checkbox" id="calibrated">Use measured S11A volume curves</label>
+<p>Velocity sets the target attack level. Calibration adjusts the attack and decay for each waveform. The monitor shows the actual codes sent to the board.</p>
+<label>Decay time<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label>
+<label>Playback speed<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
+<label><input type="checkbox" id="drums">Play MIDI channel 10 as pitched notes</label>
+<p>Settings apply to all four voices. Each note decays after the attack and switches to the tail waveform after 33–117 ms. Applying changes during playback restarts the current passage.</p>
+<button class="accent">Apply and save</button>
 </form>
 </dialog>
 <dialog id="inspector">
-<div class="line"><h2>实板寄存器</h2><span class="spacer"></span><button class="close">关闭</button></div>
-<p>读取会停扫。播放时只显示上次快照，暂停、停止或曲终自动双读，再清零静音。</p>
-<div class="line"><button class="accent" id="read">读取 32 字节</button><span class="spacer"></span><span id="stamp"></span></div>
+<div class="line"><h2>Hardware Registers</h2><span class="spacer"></span><button class="close">Close</button></div>
+<p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 24 registers twice. Moving phases are shown as a dash.</p>
+<div class="line"><button class="accent" id="read">Read 24 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
 <div id="registers"></div><p id="readError"></p>
+<p>Hz is calculated from the selected clock and register step. <a href="/S11D-R2-frequency.csv" download>Download frequency tables (CSV)</a></p>
 </dialog>
 </body></html>

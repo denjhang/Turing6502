@@ -1,0 +1,1992 @@
+{
+  "nets": [
+    {
+      "id": "GND",
+      "name": "GND",
+      "pins": [
+        {
+          "designator": "C2",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C5",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C6",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C7",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C8",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C10",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "C11",
+          "pinNumber": "1",
+          "pinName": "1"
+        },
+        {
+          "designator": "U1",
+          "pinNumber": "3",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U1",
+          "pinNumber": "22",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "1",
+          "pinName": "A5"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "2",
+          "pinName": "A6"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "3",
+          "pinName": "A7"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "4",
+          "pinName": "A8"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "5",
+          "pinName": "A9"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "14",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "21",
+          "pinName": "A0"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "23",
+          "pinName": "A1"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "24",
+          "pinName": "A2"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "25",
+          "pinName": "A3"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "26",
+          "pinName": "A4"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "1",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "10",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "1",
+          "pinName": "A18"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "2",
+          "pinName": "A16"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "3",
+          "pinName": "A15"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "16",
+          "pinName": "VSS"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "22",
+          "pinName": "CE#"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "24",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "30",
+          "pinName": "A17"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "1",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "10",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "16",
+          "pinName": "VSS"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "1",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "10",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "16",
+          "pinName": "VSS"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "22",
+          "pinName": "CE#"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "24",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "1",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "10",
+          "pinName": "GND"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "18",
+          "pinName": "D7"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "16",
+          "pinName": "VSS"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "22",
+          "pinName": "CE#"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "24",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "X1",
+          "pinNumber": "7",
+          "pinName": "GND"
+        }
+      ]
+    },
+    {
+      "id": "+5V",
+      "name": "+5V",
+      "pins": [
+        {
+          "designator": "C2",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C5",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C6",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C7",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C8",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C10",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "C11",
+          "pinNumber": "2",
+          "pinName": "2"
+        },
+        {
+          "designator": "U1",
+          "pinNumber": "2",
+          "pinName": "5V"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "28",
+          "pinName": "VCC"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "20",
+          "pinName": "VCC"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "31",
+          "pinName": "WE#"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "32",
+          "pinName": "VDD"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "20",
+          "pinName": "VCC"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "31",
+          "pinName": "WE#"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "32",
+          "pinName": "VDD"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "20",
+          "pinName": "VCC"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "31",
+          "pinName": "WE#"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "32",
+          "pinName": "VDD"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "20",
+          "pinName": "VCC"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "31",
+          "pinName": "WE#"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "32",
+          "pinName": "VDD"
+        },
+        {
+          "designator": "X1",
+          "pinNumber": "14",
+          "pinName": "VCC"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "A2",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "8",
+          "pinName": "A12"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "19",
+          "pinName": "Q7"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "5",
+          "pinName": "A7"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "23",
+          "pinName": "A10"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "A3",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "7",
+          "pinName": "A11"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "29",
+          "pinName": "A14"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "2",
+          "pinName": "Q0"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "25",
+          "pinName": "A11"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "A4",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "6",
+          "pinName": "A10"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "3",
+          "pinName": "A15"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "5",
+          "pinName": "Q1"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "4",
+          "pinName": "A12"
+        }
+      ]
+    },
+    {
+      "id": "ACK",
+      "name": "ACK",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "18",
+          "pinName": "C6"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "30",
+          "pinName": "A17"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "15",
+          "pinName": "Q5"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "29",
+          "pinName": "A14"
+        }
+      ]
+    },
+    {
+      "id": "CLK",
+      "name": "CLK",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "11",
+          "pinName": "CP"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "12",
+          "pinName": "Q4"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "8",
+          "pinName": "A4"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "2",
+          "pinName": "A16"
+        }
+      ]
+    },
+    {
+      "id": "DQ0",
+      "name": "DQ0",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "11",
+          "pinName": "I/O0"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "3",
+          "pinName": "D0"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "3",
+          "pinName": "D0"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "13",
+          "pinName": "DQ0"
+        }
+      ]
+    },
+    {
+      "id": "DQ1",
+      "name": "DQ1",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "12",
+          "pinName": "I/O1"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "4",
+          "pinName": "D1"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "4",
+          "pinName": "D1"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "14",
+          "pinName": "DQ1"
+        }
+      ]
+    },
+    {
+      "id": "DQ2",
+      "name": "DQ2",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "13",
+          "pinName": "I/O2"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "7",
+          "pinName": "D2"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "7",
+          "pinName": "D2"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "15",
+          "pinName": "DQ2"
+        }
+      ]
+    },
+    {
+      "id": "DQ3",
+      "name": "DQ3",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "15",
+          "pinName": "I/O3"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "8",
+          "pinName": "D3"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "8",
+          "pinName": "D3"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "17",
+          "pinName": "DQ3"
+        }
+      ]
+    },
+    {
+      "id": "DQ4",
+      "name": "DQ4",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "16",
+          "pinName": "I/O4"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "13",
+          "pinName": "D4"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "27",
+          "pinName": "A8"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "18",
+          "pinName": "DQ4"
+        }
+      ]
+    },
+    {
+      "id": "DQ5",
+      "name": "DQ5",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "17",
+          "pinName": "I/O5"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "14",
+          "pinName": "D5"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "26",
+          "pinName": "A9"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "19",
+          "pinName": "DQ5"
+        }
+      ]
+    },
+    {
+      "id": "DQ6",
+      "name": "DQ6",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "18",
+          "pinName": "I/O6"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "17",
+          "pinName": "D6"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "23",
+          "pinName": "A10"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "20",
+          "pinName": "DQ6"
+        }
+      ]
+    },
+    {
+      "id": "RDATA",
+      "name": "RDATA",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "19",
+          "pinName": "C7"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "1",
+          "pinName": "A18"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "16",
+          "pinName": "Q6"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "3",
+          "pinName": "A15"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A0",
+      "name": "ROM_A0",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "2",
+          "pinName": "Q0"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "12",
+          "pinName": "A0"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "12",
+          "pinName": "A0"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "12",
+          "pinName": "A0"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A1",
+      "name": "ROM_A1",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "5",
+          "pinName": "Q1"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "11",
+          "pinName": "A1"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "11",
+          "pinName": "A1"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "11",
+          "pinName": "A1"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A2",
+      "name": "ROM_A2",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "6",
+          "pinName": "Q2"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "10",
+          "pinName": "A2"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "10",
+          "pinName": "A2"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "10",
+          "pinName": "A2"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A3",
+      "name": "ROM_A3",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "9",
+          "pinName": "Q3"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "9",
+          "pinName": "A3"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "9",
+          "pinName": "A3"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "9",
+          "pinName": "A3"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A4",
+      "name": "ROM_A4",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "12",
+          "pinName": "Q4"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "8",
+          "pinName": "A4"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "8",
+          "pinName": "A4"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "8",
+          "pinName": "A4"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A5",
+      "name": "ROM_A5",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "15",
+          "pinName": "Q5"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "7",
+          "pinName": "A5"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "7",
+          "pinName": "A5"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "7",
+          "pinName": "A5"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A6",
+      "name": "ROM_A6",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "16",
+          "pinName": "Q6"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "6",
+          "pinName": "A6"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "6",
+          "pinName": "A6"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "6",
+          "pinName": "A6"
+        }
+      ]
+    },
+    {
+      "id": "ROM_A7",
+      "name": "ROM_A7",
+      "pins": [
+        {
+          "designator": "U3",
+          "pinNumber": "19",
+          "pinName": "Q7"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "5",
+          "pinName": "A7"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "5",
+          "pinName": "A7"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "5",
+          "pinName": "A7"
+        }
+      ]
+    },
+    {
+      "id": "STEP2",
+      "name": "STEP2",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "11",
+          "pinName": "CP"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "23",
+          "pinName": "A10"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "6",
+          "pinName": "Q2"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "10",
+          "pinName": "A2"
+        }
+      ]
+    },
+    {
+      "id": "WE#",
+      "name": "WE#",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "27",
+          "pinName": "WE#"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "15",
+          "pinName": "Q5"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "7",
+          "pinName": "A5"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "13",
+          "pinName": "D4"
+        }
+      ]
+    },
+    {
+      "id": "3V3_CS#",
+      "name": "3V3_CS#",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "11",
+          "pinName": "D7"
+        },
+        {
+          "designator": "U2",
+          "pinNumber": "20",
+          "pinName": "CE#"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "24",
+          "pinName": "OE#"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D0",
+      "name": "3V3_D0",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "12",
+          "pinName": "C0"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "4",
+          "pinName": "A12"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "4",
+          "pinName": "A12"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D1",
+      "name": "3V3_D1",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "13",
+          "pinName": "C1"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "28",
+          "pinName": "A13"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "28",
+          "pinName": "A13"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D2",
+      "name": "3V3_D2",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "14",
+          "pinName": "C2"
+        },
+        {
+          "designator": "U4",
+          "pinNumber": "29",
+          "pinName": "A14"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "29",
+          "pinName": "A14"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D6",
+      "name": "3V3_D6",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "9",
+          "pinName": "D5"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "1",
+          "pinName": "A18"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "28",
+          "pinName": "A13"
+        }
+      ]
+    },
+    {
+      "id": "ADD#",
+      "name": "ADD#",
+      "pins": [
+        {
+          "designator": "U6",
+          "pinNumber": "22",
+          "pinName": "CE#"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "9",
+          "pinName": "Q3"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "9",
+          "pinName": "A3"
+        }
+      ]
+    },
+    {
+      "id": "CY",
+      "name": "CY",
+      "pins": [
+        {
+          "designator": "U6",
+          "pinNumber": "25",
+          "pinName": "A11"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "6",
+          "pinName": "Q2"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "27",
+          "pinName": "A8"
+        }
+      ]
+    },
+    {
+      "id": "DQ7",
+      "name": "DQ7",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "19",
+          "pinName": "I/O7"
+        },
+        {
+          "designator": "U3",
+          "pinNumber": "18",
+          "pinName": "D7"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "21",
+          "pinName": "DQ7"
+        }
+      ]
+    },
+    {
+      "id": "END#",
+      "name": "END#",
+      "pins": [
+        {
+          "designator": "U10",
+          "pinNumber": "2",
+          "pinName": "A16"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "12",
+          "pinName": "Q4"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "28",
+          "pinName": "A13"
+        }
+      ]
+    },
+    {
+      "id": "MCLK",
+      "name": "MCLK",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "11",
+          "pinName": "CP"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "11",
+          "pinName": "CP"
+        },
+        {
+          "designator": "X1",
+          "pinNumber": "8",
+          "pinName": "OUT"
+        }
+      ]
+    },
+    {
+      "id": "OE#",
+      "name": "OE#",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "22",
+          "pinName": "OE#"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "16",
+          "pinName": "Q6"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "6",
+          "pinName": "A6"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "name": "P15",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "25",
+          "pinName": "A11"
+        },
+        {
+          "designator": "U12",
+          "pinNumber": "9",
+          "pinName": "Q3"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "26",
+          "pinName": "A9"
+        }
+      ]
+    },
+    {
+      "id": "STEP0",
+      "name": "STEP0",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "10",
+          "pinName": "A14"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "2",
+          "pinName": "Q0"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "12",
+          "pinName": "A0"
+        }
+      ]
+    },
+    {
+      "id": "STEP1",
+      "name": "STEP1",
+      "pins": [
+        {
+          "designator": "U2",
+          "pinNumber": "9",
+          "pinName": "A13"
+        },
+        {
+          "designator": "U9",
+          "pinNumber": "5",
+          "pinName": "Q1"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "11",
+          "pinName": "A1"
+        }
+      ]
+    },
+    {
+      "id": "3V3_A0",
+      "name": "3V3_A0",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "4",
+          "pinName": "D0"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "27",
+          "pinName": "A8"
+        }
+      ]
+    },
+    {
+      "id": "3V3_A1",
+      "name": "3V3_A1",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "5",
+          "pinName": "D1"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "26",
+          "pinName": "A9"
+        }
+      ]
+    },
+    {
+      "id": "3V3_A2",
+      "name": "3V3_A2",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "6",
+          "pinName": "D2"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "23",
+          "pinName": "A10"
+        }
+      ]
+    },
+    {
+      "id": "3V3_A3",
+      "name": "3V3_A3",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "7",
+          "pinName": "D3"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "25",
+          "pinName": "A11"
+        }
+      ]
+    },
+    {
+      "id": "3V3_A4",
+      "name": "3V3_A4",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "8",
+          "pinName": "D4"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "4",
+          "pinName": "A12"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D3",
+      "name": "3V3_D3",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "15",
+          "pinName": "C3"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "3",
+          "pinName": "A15"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D4",
+      "name": "3V3_D4",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "16",
+          "pinName": "C4"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "2",
+          "pinName": "A16"
+        }
+      ]
+    },
+    {
+      "id": "3V3_D5",
+      "name": "3V3_D5",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "17",
+          "pinName": "C5"
+        },
+        {
+          "designator": "U6",
+          "pinNumber": "30",
+          "pinName": "A17"
+        }
+      ]
+    },
+    {
+      "id": "3V3_REQ",
+      "name": "3V3_REQ",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "10",
+          "pinName": "D6"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "1",
+          "pinName": "A18"
+        }
+      ]
+    },
+    {
+      "id": "N0",
+      "name": "N0",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "3",
+          "pinName": "D0"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "13",
+          "pinName": "DQ0"
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "name": "N1",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "4",
+          "pinName": "D1"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "14",
+          "pinName": "DQ1"
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "N2",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "7",
+          "pinName": "D2"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "15",
+          "pinName": "DQ2"
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "name": "N3",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "8",
+          "pinName": "D3"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "17",
+          "pinName": "DQ3"
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "name": "N4",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "13",
+          "pinName": "D4"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "18",
+          "pinName": "DQ4"
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "name": "N5",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "14",
+          "pinName": "D5"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "19",
+          "pinName": "DQ5"
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "name": "N6",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "17",
+          "pinName": "D6"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "20",
+          "pinName": "DQ6"
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "name": "N7",
+      "pins": [
+        {
+          "designator": "U9",
+          "pinNumber": "18",
+          "pinName": "D7"
+        },
+        {
+          "designator": "U10",
+          "pinNumber": "21",
+          "pinName": "DQ7"
+        }
+      ]
+    },
+    {
+      "id": "NX0",
+      "name": "NX0",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "3",
+          "pinName": "D0"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "13",
+          "pinName": "DQ0"
+        }
+      ]
+    },
+    {
+      "id": "NX1",
+      "name": "NX1",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "4",
+          "pinName": "D1"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "14",
+          "pinName": "DQ1"
+        }
+      ]
+    },
+    {
+      "id": "NX2",
+      "name": "NX2",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "7",
+          "pinName": "D2"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "15",
+          "pinName": "DQ2"
+        }
+      ]
+    },
+    {
+      "id": "NX3",
+      "name": "NX3",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "8",
+          "pinName": "D3"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "17",
+          "pinName": "DQ3"
+        }
+      ]
+    },
+    {
+      "id": "NX5",
+      "name": "NX5",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "14",
+          "pinName": "D5"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "19",
+          "pinName": "DQ5"
+        }
+      ]
+    },
+    {
+      "id": "NX6",
+      "name": "NX6",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "17",
+          "pinName": "D6"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "20",
+          "pinName": "DQ6"
+        }
+      ]
+    },
+    {
+      "id": "OP0",
+      "name": "OP0",
+      "pins": [
+        {
+          "designator": "U6",
+          "pinNumber": "27",
+          "pinName": "A8"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "18",
+          "pinName": "DQ4"
+        }
+      ]
+    },
+    {
+      "id": "OP1",
+      "name": "OP1",
+      "pins": [
+        {
+          "designator": "U6",
+          "pinNumber": "26",
+          "pinName": "A9"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "21",
+          "pinName": "DQ7"
+        }
+      ]
+    },
+    {
+      "id": "RBIT",
+      "name": "RBIT",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "18",
+          "pinName": "DQ4"
+        },
+        {
+          "designator": "U13",
+          "pinNumber": "30",
+          "pinName": "A17"
+        }
+      ]
+    },
+    {
+      "id": "WAVE0",
+      "name": "WAVE0",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "13",
+          "pinName": "DQ0"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "13",
+          "pinName": "D4"
+        }
+      ]
+    },
+    {
+      "id": "WAVE1",
+      "name": "WAVE1",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "14",
+          "pinName": "DQ1"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "14",
+          "pinName": "D5"
+        }
+      ]
+    },
+    {
+      "id": "WAVE2",
+      "name": "WAVE2",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "15",
+          "pinName": "DQ2"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "17",
+          "pinName": "D6"
+        }
+      ]
+    },
+    {
+      "id": "WAVE3",
+      "name": "WAVE3",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "17",
+          "pinName": "DQ3"
+        },
+        {
+          "designator": "U5",
+          "pinNumber": "18",
+          "pinName": "D7"
+        }
+      ]
+    },
+    {
+      "id": "N$1",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "1",
+          "pinName": "3V"
+        }
+      ]
+    },
+    {
+      "id": "N$10",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "11",
+          "pinName": "OUT"
+        }
+      ]
+    },
+    {
+      "id": "N$11",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "10",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$12",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "9",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$13",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "6",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$14",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "5",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$15",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "4",
+          "pinName": "GND"
+        }
+      ]
+    },
+    {
+      "id": "N$16",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "3",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$17",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "2",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$18",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "1",
+          "pinName": "NC"
+        }
+      ]
+    },
+    {
+      "id": "N$2",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "20",
+          "pinName": "C8"
+        }
+      ]
+    },
+    {
+      "id": "N$3",
+      "pins": [
+        {
+          "designator": "U1",
+          "pinNumber": "21",
+          "pinName": "C9"
+        }
+      ]
+    },
+    {
+      "id": "N$4",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "19",
+          "pinName": "DQ5"
+        }
+      ]
+    },
+    {
+      "id": "N$5",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "20",
+          "pinName": "DQ6"
+        }
+      ]
+    },
+    {
+      "id": "N$6",
+      "pins": [
+        {
+          "designator": "U4",
+          "pinNumber": "21",
+          "pinName": "DQ7"
+        }
+      ]
+    },
+    {
+      "id": "N$7",
+      "pins": [
+        {
+          "designator": "U12",
+          "pinNumber": "19",
+          "pinName": "Q7"
+        }
+      ]
+    },
+    {
+      "id": "N$8",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "13",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "N$9",
+      "pins": [
+        {
+          "designator": "X1",
+          "pinNumber": "12",
+          "pinName": "X"
+        }
+      ]
+    },
+    {
+      "id": "V0",
+      "name": "V0",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "2",
+          "pinName": "Q0"
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "name": "V1",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "5",
+          "pinName": "Q1"
+        }
+      ]
+    },
+    {
+      "id": "V2",
+      "name": "V2",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "6",
+          "pinName": "Q2"
+        }
+      ]
+    },
+    {
+      "id": "V3",
+      "name": "V3",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "9",
+          "pinName": "Q3"
+        }
+      ]
+    },
+    {
+      "id": "W0",
+      "name": "W0",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "12",
+          "pinName": "Q4"
+        }
+      ]
+    },
+    {
+      "id": "W1",
+      "name": "W1",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "15",
+          "pinName": "Q5"
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "name": "W2",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "16",
+          "pinName": "Q6"
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "name": "W3",
+      "pins": [
+        {
+          "designator": "U5",
+          "pinNumber": "19",
+          "pinName": "Q7"
+        }
+      ]
+    }
+  ],
+  "diagnostics": {
+    "totalPins": 286,
+    "attachedPins": 286,
+    "orphanPins": 0,
+    "nameConflicts": []
+  }
+}

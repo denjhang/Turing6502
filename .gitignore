@@ -1,6 +1,27 @@
 # The working directory also contains large offline research archives.
 /*
 !/.gitignore
+!/WSG-57910/
+/WSG-57910/*
+!/WSG-57910/S11A-player/
+/WSG-57910/S11A-player/*
+!/WSG-57910/S11A-player/r2.py
+!/WSG-57910/S11A-player/S11A-frequency.csv
+!/WSG-57910/S11A-player/volume.json
+!/WSG-57910/S11A-player/calibrate.py
+!/WSG-57910/S11A-player/measure.py
+!/WSG-57910/board/
+/WSG-57910/board/*
+!/WSG-57910/board/20261224-S11A-Volume/
+/WSG-57910/board/20261224-S11A-Volume/**/*.wav
+!/WSG-57910/board/20261224-S11A-160k/
+/WSG-57910/board/20261224-S11A-160k/**/*.wav
+!/WSG-57910/11B/
+/WSG-57910/11B/*
+!/WSG-57910/11B/*.py
+!/WSG-57910/11B/*.cjs
+!/WSG-57910/11B/*.md
+!/WSG-57910/11D/
 !/README.md
 !/manifest.csv
 !/研究报告.md
@@ -41,6 +62,8 @@ __pycache__/
 *.vvp
 *.bin
 *.zip
+!/WSG-57910/11D/R2/ROM/U*_S11D_R2_SST39SF040.bin
+!/WSG-57910/11D/R2/WSG_017_S11D_R2_TEST.zip
 *.mp4
 *.mkv
 *.env

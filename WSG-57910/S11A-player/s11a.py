@@ -1,5 +1,5 @@
 """Physical S11A only. Import the archived host protocol, never its song module."""
-import sys, time, math
+import sys, time, math, json
 from pathlib import Path
 from collections import defaultdict, deque
 from contextlib import contextmanager
@@ -13,6 +13,33 @@ import host as h
 import timed as t
 
 LOCATION = 26
+DEFAULT_CLOCK = 4_000_000
+FRAME_TICKS = 168
+CLOCKS = (DEFAULT_CLOCK, 5_000_000, 6_000_000)
+NOTE_HZ = tuple(440*2**((key-69)/12) for key in range(128))
+PITCH_STEPS = {
+    clock: tuple(round(h.M*hz/(clock/FRAME_TICKS)) for hz in NOTE_HZ)
+    for clock in CLOCKS
+}
+
+def clock_hz(cfg):
+    clock=cfg.get('clockHz',DEFAULT_CLOCK)
+    if type(clock) is not int or clock not in PITCH_STEPS:
+        raise ValueError('Select a 4, 5 or 6 MHz board clock.')
+    return clock
+
+CURVES = json.loads(Path(__file__).with_name('volume.json').read_text(encoding='utf8'))
+if len(CURVES)!=8 or not all(
+    row['wave']==w and len(row['codes'])==16 and row['codes'][:2]==[0,1]
+    and row['codes'][-1]==15 and row['codes']==sorted(row['codes'])
+    and all(type(x)==int for x in row['codes'])
+    for w,row in enumerate(CURVES)
+):
+    raise ValueError('Invalid S11A volume table')
+
+def volume_code(wave,level,calibrated):
+    return CURVES[wave]['codes'][level] if calibrated else level
+
 UNIT = .200928 / 3000  # archived calibration for D0 wait bytes
 WAVES = ['正弦', '三角', '上行锯齿', '下行锯齿', '方波', '脉冲 25%', '脉冲 12.5%', '脉冲 37.5%']
 
@@ -85,8 +112,20 @@ def parse(path, cancel, drums=False):
     if not notes:raise ValueError('没有可播放的音符，可尝试开启第 10 轨鼓声')
     return sorted(notes)
 
-def arrange(notes,cfg,cancel):
+def velocity_map(notes,peak):
+    """Map positive note-on velocities across the whole song. Level 0 is mute."""
+    velocities={v for _,_,_,v in notes if v>0}
+    if len(velocities)<=1:
+        return {v:peak for v in velocities}
+    lo,hi=min(velocities),max(velocities)
+    span=hi-lo
+    return {v:1+((v-lo)*(peak-1)+span//2)//span for v in velocities}
+
+def arrange(notes,cfg,cancel,attacks=None):
     """R2 voice allocator and envelope. A single scheduled voice per physical slot."""
+    if not notes or cancel.is_set():return []
+    if attacks is None:attacks=velocity_map(notes,cfg['volume'])
+    steps=PITCH_STEPS[clock_hz(cfg)]
     lanes=[[] for _ in range(4)]
     events=defaultdict(dict)
     scale=60/cfg['speed']
@@ -105,22 +144,24 @@ def arrange(notes,cfg,cancel):
     for i,lane in enumerate(lanes):
         for n,(j,b,k,v) in enumerate(lane):
             if cancel.is_set():return []
-            hz=440*2**((k-69)/12)
-            step=round(h.M*hz/h.FS)
+            hz=NOTE_HZ[k]
+            step=steps[k]
             stop=lane[n+1][0] if n+1<len(lane) else b+20
             tau=min(.97,max(.40,.70*(261.63/hz)**.34*(v/65)**.16))
             bright=max(2,min(7,round(3.6+.065*(v-56)+.09*(60-k))))
+            attack=attacks[v]
             last=None
             for tick in range(j,min(stop,b+13)):
                 switch=cfg['tail']!=-1 and tick-j>=bright
                 w=cfg['tail'] if switch else cfg['wave']
                 dt=(tick-j)/60/cfg['decay']
                 body=.39*math.exp(-dt/.089)+.61*math.exp(-dt/tau)
-                level=cfg['volume']
+                level=attack
                 if tick!=j:
                     if tick%3 and tick!=b+12 and tick-j!=bright:continue
                     level=0 if tick>=b+12 else round(level*body*math.exp(-max(0,tick-b)/2.85)*(.67 if switch and w==0 else 1))
-                packed=w*16+level if level else 0
+                code=volume_code(w,level,cfg.get('calibrated',True))
+                packed=w*16+code if code else 0
                 if packed!=last:
                     events[tick][i]=(k,step,packed,tick==j)
                     last=packed

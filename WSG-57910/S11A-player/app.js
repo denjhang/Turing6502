@@ -1,22 +1,57 @@
 'use strict';
 const $=id=>document.getElementById(id), el=tag=>document.createElement(tag);
-let waves=[], current='', path='', entries=[], list=[], state={}, cfg={wave:3,tail:0,decay:1,speed:1,volume:15,drums:false};
+let waves=[], current='', path='', entries=[], list=[], state={}, cfg={wave:3,tail:0,decay:1,speed:1,volume:15,drums:false,calibrated:true};
 let seeking=false, busy=false, reading=false, lastRead='', browseId=0, version=0;
-const presets=[['钢琴 · 锯齿 → 正弦',3,0],['纯正弦',0,-1],['纯三角',1,-1],['纯锯齿',2,-1],['纯方波',4,-1],['柔和 · 三角 → 正弦',1,0]];
+const presets=[['Piano · Saw → Sine',3,0],['Sine',0,-1],['Triangle',1,-1],['Sawtooth',2,-1],['Square',4,-1],['Soft · Triangle → Sine',1,0]];
 const time=x=>Math.floor(x/60).toString().padStart(2,'0')+':'+Math.floor(x%60).toString().padStart(2,'0');
 const hex=(v,n=2)=>v.toString(16).toUpperCase().padStart(n,'0');
 const names='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' ');
 const name=k=>names[k%12]+(Math.floor(k/12)-1);
-const hz=step=>(step*4000000/168/1048576).toFixed(2);
+let board;
+const hz=(step,clock)=>(step*clock/board.frameTicks/board.phaseMod).toFixed(2);
+function displayClock(clock){
+  $('clockHz').value=String(clock);
+  $('sampleRate').textContent=(clock/board.frameTicks/1000).toFixed(3)+' kHz / voice';
+}
+// Translate only server messages. Preserve filenames and paths exactly as stored.
+const labels = {
+  '在线':'Connected','检测中':'Checking…','未连接':'Disconnected','占用中':'Busy','检测失败':'Detection failed',
+  '停止时':'Stopped','曲终':'Track end','手动':'Manual',
+  '曲库路径错误':'Invalid library path','仅可浏览 MIDI 曲库':'Choose a folder in the MIDI library',
+  '参数超出范围':'Setting out of range','无效的波形或音量':'Invalid waveform or volume',
+  '演奏中禁止停扫读回':'Pause or stop playback before reading the registers.',
+  '未知操作':'Unknown command','请选择 MIDI 文件':'Select a MIDI file','时间超出范围':'Position out of range',
+  '等待 USB 收尾，请稍后再试':'Waiting for USB transfers to finish. Try again shortly.',
+  '实板校验未通过，请检查连接':'Hardware verification failed. Check the connection.',
+  '请求长度无效':'Invalid request length','设备访问失败':'Device access failed',
+  '请使用正常模式 Python，硬件校验不能关闭':'Run Python without optimization to enable hardware checks.',
+  '位置 26 的 FT232H 未连接或被占用':'FT232H at location 26 is disconnected or busy.',
+  'USB 写入不完整':'Incomplete USB write','USB 回读超时':'USB read timed out',
+  'MPSSE 同步失败':'MPSSE synchronization failed','MIDI 超过 16 MiB':'MIDI file exceeds 16 MiB',
+  '仅支持按拍计时的 MIDI 0 / 1':'Only beat-based MIDI files of type 0 or 1 are supported.',
+  '曲目超过 3 小时或 25 万个音符':'Track exceeds 3 hours or 250,000 notes.',
+  '没有可播放的音符，可尝试开启第 10 轨鼓声':'No playable notes. Try enabling MIDI channel 10.',
+  '无效的时间序列':'Invalid event timing','FT232H 运行状态异常':'Unexpected FT232H status'
+};
+function message(s){
+  if(Object.hasOwn(labels,s))return labels[s];
+  return /[\u3400-\u9fff]/.test(s)?'Operation failed. Check the MIDI file and device connection.':s;
+}
 async function api(route,data){
   const res=await fetch('/'+route,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const body=await res.json();
-  if(!res.ok)throw Error(body.error||'请求失败');
+  if(!res.ok)throw Error(message(body.error||'Request failed'));
+  if(route==='state'){
+    body.device=message(body.device);
+    if(body.read)body.read.kind=message(body.read.kind);
+    if(body.error)body.error=message(body.error);
+  }
   return body;
 }
 function error(text){$('error').textContent=text;$('error').hidden=!text}
 function showFile(){
-  $('title').textContent=current?current.split('/').pop().replace(/(?:\.mp3)?\.(mid|kar|midi)$/i,''):'选择左侧 MIDI 播放';
+  try{if(current)sessionStorage.setItem('s11dr2-current',current)}catch{}
+  $('title').textContent=current?current.split('/').pop().replace(/(?:\.mp3)?\.(mid|kar|midi)$/i,''):'Select a MIDI file to play';
   $('title').title=current;
   for(const item of $('files').children)item.classList.toggle('current',item.dataset.path===current);
 }
@@ -37,9 +72,10 @@ function files(){
     if(!dir)list.push(full);
     btn.onclick=()=>dir?browse(full):play(full);
   }
-  $('count').textContent=(visible.length-list.length)+' 个文件夹  ·  '+list.length+' 首 MIDI';
+  const folders=visible.length-list.length;
+  $('count').textContent=folders+' folder'+(folders===1?'':'s')+' · '+list.length+' MIDI file'+(list.length===1?'':'s');
   $('prev').disabled=$('next').disabled=!list.length;
-  if(!visible.length)$('files').textContent='当前目录没有匹配的曲目';
+  if(!visible.length)$('files').textContent='No matching files or folders';
   showFile();
   $('files').querySelector('.current')?.scrollIntoView({block:'nearest'});
 }
@@ -59,7 +95,7 @@ async function browse(target){
 }
 const channels=['#62ebc0','#80baff','#ffc176','#cd9efa'].map((color,index)=>{
   const a=el('article');a.style.setProperty('--ch',color);
-  a.innerHTML='<div class="line"><span class="ch">CH 0'+index+'</span><span class="note"></span><span class="hz"></span><span class="spacer"></span><svg viewBox="0 0 40 20" class="wave"><path/></svg><span class="wname"></span><span>音量</span><div class="level">'+'<i></i>'.repeat(15)+'</div><span class="vol"></span></div><div class="keys"></div>';
+  a.innerHTML='<div class="line"><span class="ch">CH 0'+index+'</span><span class="note"></span><span class="hz"></span><span class="spacer"></span><svg viewBox="0 0 40 20" class="wave"><path/></svg><span class="wname"></span><span>Volume</span><div class="level">'+'<i></i>'.repeat(15)+'</div><span class="vol"></span></div><div class="keys"></div>';
   const find=s=>a.querySelector(s);
   $('voices').append(a);
   let white=0,keys={},down=null,previous='';
@@ -75,12 +111,13 @@ const channels=['#62ebc0','#80baff','#ffc176','#cd9efa'].map((color,index)=>{
   }
   return row=>{
     const packed=row?.[2]||0,vol=packed&15,w=vol?packed>>4:cfg.wave;
-    const signature=[row?.[0],w,vol].join(',');
+    const clock=state.cfg?.clockHz??cfg.clockHz;
+    const signature=[row?.[0],row?.[1],w,vol,clock].join(',');
     if(signature===previous)return;
     previous=signature;
     down?.classList.remove('down');down=vol?keys[row[0]]:null;down?.classList.add('down');
     find('.note').textContent=vol?name(row[0]):'—';
-    find('.hz').textContent=vol?hz(row[1])+' Hz':'— Hz';
+    find('.hz').textContent=vol?hz(row[1],clock)+' Hz':'— Hz';
     find('.wname').textContent=waves[w]||'—';
     const pulse=[0,0,0,0,20,10,5,15][w];
     find('path').setAttribute('d',['M0 10Q10 -8 20 10T40 10','M0 18L20 2L40 18','M0 18L38 2V18','M0 2L38 18V2'][w]||'M0 18V2H'+pulse+'V18H40');
@@ -91,37 +128,42 @@ const channels=['#62ebc0','#80baff','#ffc176','#cd9efa'].map((color,index)=>{
 function readback(r){
   if(!r||JSON.stringify(r)===lastRead)return;
   lastRead=JSON.stringify(r);
-  $('stamp').textContent=r.kind+' '+r.time+' · '+(r.same?'双读一致':'两次不一致');
+  $('stamp').textContent=r.kind+' '+r.time+' · '+(r.clockHz/1e6)+' MHz · '+(r.same?'Reads match':'Reads differ');
   $('stamp').style.color=r.same?'var(--mint)':'#ffa57d';
   const t=el('table');
-  t.innerHTML='<tr><th>声部</th><th>步长</th><th>相位</th><th>波号</th><th>音量</th></tr>';
+  t.innerHTML='<tr><th>Voice</th><th>Step</th><th>Hz</th><th>Phase</th><th>Wave</th><th>Volume</th></tr>';
   r.voices.forEach(([k,p,w,v],i)=>{
-    const tr=t.insertRow();[i,hex(k,5),hex(p,5),w,v].forEach(x=>tr.insertCell().textContent=x);
+    const tr=t.insertRow();[i,hex(k,5),hz(k,r.clockHz),p===null?'—':hex(p,5),w,v].forEach(x=>tr.insertCell().textContent=x);
   });
   $('registers').replaceChildren(t);
   for(const data of r.same?[r.raw]:[r.raw,r.second]){
     const pre=el('pre');
-    pre.textContent=[0,8,16,24].map(i=>hex(i)+'   '+data.slice(i,i+8).map(n=>hex(n)).join('  ')).join('\n');
+    pre.textContent=[0,8,16].map(i=>hex(i)+'   '+data.slice(i,i+8).map(n=>hex(n)).join('  ')).join('\n');
     $('registers').append(pre);
   }
 }
 function render(s){
   state=s;
   const running=s.mode==='playing',loading=s.mode==='loading';
+  $('clockHz').disabled=running||loading;
+  const clock=running||loading?s.cfg.clockHz:cfg.clockHz;
+  if(+$('clockHz').value!==clock)displayClock(clock);
   $('device').textContent='FT232H · 26  '+s.device;
-  $('device').className=s.device==='在线'?'ok':'';
-  $('status').textContent=s.error?'播放出错':({idle:s.position&&s.position>=s.duration?'曲终':'待播放',paused:'已暂停',loading:'准备中',playing:'实板演奏中'})[s.mode];
+  $('device').className=s.device==='Connected'?'ok':'';
+  $('status').textContent=s.error?'Playback error':({idle:s.position&&s.position>=s.duration?'Finished':'Ready',paused:'Paused',loading:'Loading…',playing:'Playing on hardware'})[s.mode];
   $('play').textContent=running?'Ⅱ':'▶';
-  $('play').title=running?'暂停':s.mode==='paused'?'继续':'播放';
+  $('play').title=running?'Pause':s.mode==='paused'?'Resume':'Play';
   $('play').setAttribute('aria-label',$('play').title);
   $('play').disabled=loading||busy||!current;
-  $('read').disabled=running||loading||reading||s.device!=='在线';
+  $('read').disabled=running||loading||reading||s.device!=='Connected';
   $('seek').disabled=!s.duration||s.file!==current||loading;
   if(!seeking){
     $('elapsed').textContent=time(s.position)+' / '+time(s.duration);
     $('seek').max=s.duration||1;$('seek').value=s.position;
   }
-  $('source').textContent=running?'下发值 · 按演奏进度显示':'下发值 · 88 键';
+  const range=(a,b)=>a===b?String(a):a+'–'+b;
+  const v=s.velocity;
+  $('source').textContent=v?'Velocity '+range(v[0],v[1])+' → Attack '+range(v[2],v[3])+' · '+s.acks.toLocaleString()+' ACKs':'Auto velocity · 88 keys';
   channels.forEach((show,i)=>show(s.voices[i]));
   readback(s.read);
   if(s.error)error(s.error);
@@ -134,7 +176,7 @@ async function poll(){
       if(s.file&&s.file!==current){current=s.file;showFile()}
       render(s);
     }
-  }catch(e){$('device').textContent='服务离线';$('device').className='';error('本地服务已断开，请重新启动播放器')}
+  }catch(e){$('device').textContent='Server offline';$('device').className='';error('Connection lost. Restart the local player.')}
   setTimeout(poll,state.mode==='playing'||state.mode==='loading'?42:550);
 }
 async function action(op,data={}){
@@ -149,9 +191,10 @@ function play(file,start=0){
   current=file;showFile();action('play',{file,cfg,start});
 }
 function patch(){
+  displayClock(cfg.clockHz);
   $('preset').value=String(presets.findIndex(p=>p[1]===cfg.wave&&p[2]===cfg.tail));
-  $('hint').textContent='起音 '+cfg.volume+'/15  ·  衰减 '+cfg.decay+'×  ·  速度 '+cfg.speed+'×';
-  try{localStorage.setItem('s11a-tone',JSON.stringify(cfg))}catch{}
+  $('hint').textContent=(cfg.calibrated?'Calibrated':'Raw')+' · Peak '+cfg.volume+'/15  ·  Decay '+cfg.decay+'×  ·  Speed '+cfg.speed+'×';
+  try{localStorage.setItem('s11dr2-tone',JSON.stringify(cfg))}catch{}
   channels.forEach((show,i)=>show(state.voices?.[i]));
 }
 function apply(next){
@@ -159,6 +202,11 @@ function apply(next){
   cfg=next;patch();
   if(state.mode==='playing')play(current,pos);
 }
+$('clockHz').onchange=()=>{
+  if(busy||state.mode==='playing'||state.mode==='loading'){displayClock(state.cfg?.clockHz??cfg.clockHz);return}
+  cfg.clockHz=+$('clockHz').value;
+  patch();
+};
 $('play').onclick=()=>state.mode==='playing'?action('pause'):play(current,state.mode==='paused'?state.position:0);
 $('stop').onclick=()=>action('stop');
 $('seek').oninput=()=>{seeking=true;$('elapsed').textContent=time(+$('seek').value)+' / '+time(state.duration)};
@@ -170,13 +218,13 @@ $('search').oninput=files;$('up').onclick=()=>browse(path.split('/').slice(0,-1)
 $('reg').onclick=()=>$('inspector').showModal();
 $('read').onclick=async()=>{
   $('readError').textContent='';reading=true;$('read').disabled=true;
-  try{await api('read',{});render(await api('state'))}catch(e){$('readError').textContent=e.message}
+  try{await api('read',{clockHz:cfg.clockHz});render(await api('state'))}catch(e){$('readError').textContent=e.message}
   finally{reading=false;$('read').disabled=false}
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('edit').onclick=()=>{
-  for(const k of Object.keys(cfg)){
-    if(k==='drums')$(k).checked=cfg[k];else $(k).value=cfg[k];
+  for(const k of toneFields){
+    if($(k).type==='checkbox')$(k).checked=cfg[k];else $(k).value=cfg[k];
     if($(k).type==='range'){
       $(k).oninput=()=>$(k).nextElementSibling.value=$(k).value+(k==='volume'?'/15':'×');
       $(k).oninput();
@@ -185,25 +233,35 @@ $('edit').onclick=()=>{
   $('settings').showModal();
 };
 $('patchForm').onsubmit=e=>{
-  e.preventDefault();const next={};
-  for(const k of Object.keys(cfg))next[k]=k==='drums'?$(k).checked:+$(k).value;
+  e.preventDefault();const next={clockHz:cfg.clockHz};
+  for(const k of toneFields)next[k]=$(k).type==='checkbox'?$(k).checked:+$(k).value;
   $('settings').close();apply(next);
 };
 $('preset').onchange=()=>{
   const p=presets[+$('preset').value];
   if(p)apply({...cfg,wave:p[1],tail:p[2]});else $('edit').click();
 };
+const toneFields=Object.keys(cfg);
 let rootName='';
 async function init(){
-  const info=await api('init');waves=info.waves;rootName=info.root;
-  $('tail').add(new Option('保持起音波形',-1));
+  const info=await api('init');waves=['Sine','Triangle','Rising saw','Falling saw','Square','Pulse 25%','Pulse 12.5%','Pulse 37.5%'];rootName=info.root;
+  board=info;
+  for(const clock of board.clocks)$('clockHz').add(new Option(clock/1e6+' MHz',clock));
+  $('tail').add(new Option('Keep attack waveform',-1));
   waves.forEach((w,i)=>['wave','tail'].forEach(id=>$(id).add(new Option(i+' · '+w,i))));
   presets.forEach((p,i)=>$('preset').add(new Option(p[0],i)));
-  $('preset').add(new Option('自定义',-1));
-  try{const saved=JSON.parse(localStorage.getItem('s11a-tone'));if(saved)Object.assign(cfg,saved)}catch{}
+  $('preset').add(new Option('Custom',-1));
+  try{const saved=JSON.parse(localStorage.getItem('s11dr2-tone'));if(saved)Object.assign(cfg,saved)}catch{}
   state=await api('state');
-  if(state.cfg&&state.mode!=='idle')cfg=state.cfg;
-  current=state.file||info.initial;
+  if(state.cfg&&state.mode!=='idle'){
+    const savedClock=cfg.clockHz;
+    Object.assign(cfg,state.cfg);
+    if(state.mode==='paused'&&board.clocks.includes(savedClock))cfg.clockHz=savedClock;
+  }
+  if(!board.clocks.includes(cfg.clockHz))cfg.clockHz=board.defaultClock;
+  let previous='';
+  try{previous=sessionStorage.getItem('s11dr2-current')}catch{}
+  current=state.file||previous||info.initial;
   patch();render(state);
   await browse(current.split('/').slice(0,-1).join('/'));
   poll();

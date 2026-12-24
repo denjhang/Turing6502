@@ -1,10 +1,10 @@
-"""Loopback-only MIDI library and S11A transport."""
+"""Loopback-only MIDI library and S11D R2 transport."""
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 from threading import Lock, Event, Thread
 import time, json, os, re, traceback, sys, webbrowser
-import s11a as hw
+import r2 as hw
 
 HERE=Path(__file__).resolve().parent
 URL='http://127.0.0.1:18308'
@@ -39,13 +39,13 @@ def initial():
     except (ValueError,OSError):return ''
 
 def config(c):
-    cfg={}
+    cfg={'clockHz':hw.clock_hz(c)}
     for key,lo,hi in [('wave',0,7),('tail',-1,7),('volume',1,15),('decay',.25,3),('speed',.5,2)]:
         x=c[key]
         if type(x) not in (int,float) or not lo<=x<=hi:raise ValueError('参数超出范围')
         if key in ('wave','tail','volume') and type(x)!=int:raise ValueError('无效的波形或音量')
         cfg[key]=x
-    return dict(cfg,drums=c.get('drums') is True)
+    return dict(cfg,drums=c.get('drums') is True,calibrated=c.get('calibrated',True) is not False)
 
 class Transport:
     def __init__(self):
@@ -54,8 +54,9 @@ class Transport:
         self.lock=Lock()
         self.cancel=Event()
         self.worker=None
-        self.states=dict(mode='idle',file='',position=0,duration=0,error='',device='检测中',
-                         read=None,voices=[None]*4,cfg=None,notes=0)
+        self.states=dict(board='S11D R2',acks=0,mode='idle',file='',position=0,duration=0,error='',device='检测中',
+                         calibration=hw.CURVES[0].get('profile'),
+                         read=None,voices=[None]*4,cfg=None,notes=0,velocity=None)
         self.clock=None
         self.last_probe=0
     def update(self,**args):
@@ -73,17 +74,15 @@ class Transport:
             if self.clock is not None:
                 pos=max(0,time.perf_counter()-self.clock)
                 at=min(self.offset+int(pos*60),self.last_tick)
-                while self.index<len(self.events) and self.events[self.index][0]<=at:
-                    for i,row in self.events[self.index][1].items():self.live[i]=row
-                    self.index+=1
-                out.update(voices=self.live.copy(),position=at/60)
+                out.update(position=at/60)
             return out
     def command(self,op,data):
         with self.commands:
             if op=='read':
+                clock=hw.clock_hz(data)
                 if not self.io.acquire(False):raise ValueError('演奏中禁止停扫读回')
                 try:
-                    with hw.link() as tx:self.update(read=dict(hw.snapshot(tx),kind='手动'),error='')
+                    with hw.link() as tx:self.update(read=dict(hw.snapshot(tx),kind='手动',clockHz=clock),error='')
                 finally:self.io.release()
                 return
             if op not in ('stop','play','pause'):raise ValueError('未知操作')
@@ -103,34 +102,36 @@ class Transport:
             elif op=='stop':self.update(mode='idle',position=0)
             else:
                 self.cancel=Event()
-                self.update(mode='loading',file=data['file'],cfg=cfg,error='',position=start,duration=0,notes=0)
+                self.update(mode='loading',acks=0,file=data['file'],cfg=cfg,error='',position=start,duration=0,notes=0,velocity=None)
                 self.worker=Thread(target=self.run,args=(path,cfg,start))
                 self.worker.start()
     def run(self,path,cfg,start):
         with self.io:
             try:
                 notes=hw.parse(path,self.cancel,cfg['drums'])
-                events=hw.arrange(notes,cfg,self.cancel)
+                attacks=hw.velocity_map(notes,cfg['volume'])
+                events=hw.arrange(notes,cfg,self.cancel,attacks)
                 if self.cancel.is_set():return
                 last=events[-1][0]
                 offset=round(start*60)
                 if offset>=last:offset=0
-                blocks=list(hw.chunks(hw.resume(events,offset)))
+                blocks=list(hw.chunks(hw.resume(events,offset), self.cancel))
                 if self.cancel.is_set():return
-                self.update(duration=last/60,notes=len(notes))
+                sent=[packed&15 for _,group in events for _,_,packed,on in group.values() if on]
+                self.update(duration=last/60,notes=len(notes),
+                            velocity=[min(attacks),max(attacks),min(sent),max(sent)])
                 def begin(clock):
                     with self.lock:
-                        self.events=events
                         self.offset=offset
-                        self.index=0
-                        self.live=[None]*4
                         self.last_tick=last
                         self.clock=clock+1/60
                         self.states.update(mode='playing',device='在线')
                 def end(read):
-                    self.update(read=dict(read,kind='停止时' if self.cancel.is_set() else '曲终'))
-                with hw.link() as tx:
-                    hw.perform(tx,blocks,self.cancel,begin,end)
+                    self.update(read=dict(read,kind='停止时' if self.cancel.is_set() else '曲终',clockHz=cfg['clockHz']))
+                def sent(voices, count):
+                    self.update(voices=voices,acks=count)
+                with hw.link() as port:
+                    hw.perform(port,blocks,self.cancel,begin,end,sent)
                 if self.clock is not None and not self.cancel.is_set():
                     self.update(position=last/60)
             except Exception as exc:
@@ -163,7 +164,10 @@ class Handler(BaseHTTPRequestHandler):
             if u.path in ('/','/app.js','/style.css'):
                 file,mime={'/':('index.html','text/html'),'/app.js':('app.js','text/javascript'),'/style.css':('style.css','text/css')}[u.path]
                 return self.send((HERE/file).read_bytes(),mime=mime)
-            if u.path=='/init':return self.send(dict(root=ROOT.name,waves=hw.WAVES,initial=initial()))
+            if u.path=='/S11D-R2-frequency.csv':
+                return self.send((HERE/'S11A-frequency.csv').read_bytes(),mime='text/csv')
+            if u.path=='/init':return self.send(dict(root=ROOT.name,waves=hw.WAVES,initial=initial(),
+                clocks=hw.CLOCKS,defaultClock=hw.DEFAULT_CLOCK,frameTicks=hw.FRAME_TICKS,phaseMod=1<<20))
             if u.path=='/state':return self.send(player.status())
             if u.path=='/folder':return self.send(browse(parse_qs(u.query).get('path',[''])[0]))
             return self.send({},404)
@@ -179,6 +183,14 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:self.send(dict(error=str(exc) or '设备访问失败'),400)
 
 if __name__=='__main__':
+    # Keep a paused selection across a calibration restart, without touching USB.
+    paused=os.environ.pop('WSG_S11DR2_PAUSED',None)
+    if paused:
+        saved=json.loads(paused)
+        if saved['mode']=='paused' and 0<=saved['position']<=saved['duration']:
+            player.update(mode='paused',file=saved['file'],cfg=config(saved['cfg']),
+                          position=saved['position'],duration=saved['duration'],
+                          notes=saved['notes'],velocity=saved['velocity'])
     class Local(ThreadingHTTPServer):
         allow_reuse_address=False
     with Local(('127.0.0.1',18308),Handler) as server:

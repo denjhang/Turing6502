@@ -1,6 +1,7 @@
 """WSG 017 S11B silent test only. Changes all 24 live SRAM bytes. No device access by default."""
 from port import Port,tone
 import argparse,time
+from contextlib import contextmanager
 
 def check(port):
     port.silent_init()
@@ -30,9 +31,16 @@ def main():
     if args.s11b_location is None or not args.rewired_s11b:
         print('Offline only. S11B D7/C7 are inputs. Do not run S11A drivers.')
         return
+    with transport(args.s11b_location) as tx:
+        check(Port(tx))
+        print('static parameter readback passed, cleared. Keep monitor off until startup checked.')
+
+@contextmanager
+def transport(location, fast=False):
+    """Only called after explicit rewiring and location flags. No EEPROM changes."""
     import ftd2xx as ft
     devs=[ft.getDeviceInfoDetail(i,update=False) for i in range(ft.createDeviceInfoList())]
-    valid=[d for d in devs if d['type']==8 and d['id']==0x04036014 and d['location']==args.s11b_location and not d['flags']&1]
+    valid=[d for d in devs if d['type']==8 and d['id']==0x04036014 and d['location']==location and not d['flags']&1]
     if len(valid)!=1:raise RuntimeError('need one idle FT232H at the requested location')
     dev=ft.open(valid[0]['index'])
     def tx(b,n):
@@ -41,15 +49,22 @@ def main():
         data=dev.read(n) if n else b''
         if len(data)!=n:raise IOError('short read')
         return data
+    latency=None
     try:
-        dev.setTimeouts(500,500)
+        timeout_ms=100 if fast else 500
+        dev.setTimeouts(timeout_ms,timeout_ms)
         dev.setBitMode(0,0)
         dev.setBitMode(0,2)
         time.sleep(.05)
         dev.purge()
         if tx(b'\xaa',2)!=b'\xfa\xaa':raise IOError('MPSSE sync')
-        check(Port(tx))
-        print('static parameter readback passed, cleared. Keep monitor off until startup checked.')
+        if fast:
+            latency=dev.getLatencyTimer()
+            dev.setLatencyTimer(2)
+        yield tx
     finally:
-        dev.close()
+        try:
+            if latency is not None:dev.setLatencyTimer(latency)
+        finally:
+            dev.close()
 if __name__=='__main__':main()
