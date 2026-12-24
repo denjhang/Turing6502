@@ -4,10 +4,15 @@ from urllib.parse import urlsplit, parse_qs
 from pathlib import Path
 from threading import Lock, Event, Thread
 import time, json, os, re, traceback, sys, webbrowser
+from contextlib import contextmanager
 import r2 as hw
+import envelopes
+import live
+from collections import deque
 
 HERE=Path(__file__).resolve().parent
 URL='http://127.0.0.1:18308'
+INST16=json.loads((hw.BOARD/'11D/R2/YM2163/waves.json').read_text(encoding='ascii'))
 def library():
     if os.environ.get('WSG_MIDI_ROOT'):return Path(os.environ['WSG_MIDI_ROOT']).resolve()
     doc=hw.BOARD.parent/'docs'/'本地MIDI曲库.md'
@@ -40,7 +45,14 @@ def initial():
 
 def config(c):
     cfg={'clockHz':hw.clock_hz(c)}
-    for key,lo,hi in [('wave',0,7),('tail',-1,7),('volume',1,15),('decay',.25,3),('speed',.5,2)]:
+    if 'instrument' in c:
+        name=c['instrument']
+        if not isinstance(name,str) or not 1<=len(name.strip())<=48:raise ValueError('Invalid instrument name')
+        cfg['instrument']=name.strip()
+    if c.get('ymRom') is True:cfg['ymRom']=True
+    slots=16 if cfg.get('ymRom') else 8
+    if 'env' in c:cfg['env']=envelopes.validate(c['env'],slots)
+    for key,lo,hi in [('wave',0,slots-1),('tail',-1,slots-1),('volume',1,15),('decay',.25,3),('speed',.5,2)]:
         x=c[key]
         if type(x) not in (int,float) or not lo<=x<=hi:raise ValueError('参数超出范围')
         if key in ('wave','tail','volume') and type(x)!=int:raise ValueError('无效的波形或音量')
@@ -53,36 +65,76 @@ class Transport:
         self.io=Lock()
         self.lock=Lock()
         self.cancel=Event()
+        self.switching=Event()
+        self.connection=self.port=None
         self.worker=None
-        self.states=dict(board='S11D R2',acks=0,mode='idle',file='',position=0,duration=0,error='',device='检测中',
+        self.patches=deque(maxlen=1)
+        self.states=dict(board='S11D R2',acks=0,linked=False,mode='idle',file='',position=0,duration=0,error='',device='检测中',
                          calibration=hw.CURVES[0].get('profile'),
                          read=None,voices=[None]*4,cfg=None,notes=0,velocity=None)
         self.clock=None
         self.last_probe=0
     def update(self,**args):
-        with self.lock:self.states.update(args)
+        with self.lock:
+            if 'duration' in args:self.last_tick=args['duration']*60
+            self.states.update(args)
+    def release(self):
+        # Caller owns io. Never change the pin directions between songs.
+        connection=self.connection
+        self.connection=self.port=None
+        self.update(linked=False)
+        self.last_probe=0
+        if connection is not None:
+            connection.__exit__(None,None,None)
+    @contextmanager
+    def session(self):
+        if self.port is None:
+            connection=hw.link()
+            self.port=connection.__enter__()
+            self.connection=connection
+            self.update(linked=True)
+        try:
+            yield self.port
+        except BaseException:
+            self.release()
+            raise
     def status(self):
         if time.monotonic()-self.last_probe>3 and self.io.acquire(False):
             try:
                 self.last_probe=time.monotonic()
                 d=hw.device()
-                self.update(device='未连接' if not d else ('占用中' if d['flags']&1 else '在线'))
+                if self.port is not None and (not d or not d['flags']&1):
+                    self.release()
+                self.update(device='未连接' if not d else ('占用中' if d['flags']&1 and self.port is None else '在线'))
             except Exception:self.update(device='检测失败')
             finally:self.io.release()
         with self.lock:
             out=self.states.copy()
             if self.clock is not None:
                 pos=max(0,time.perf_counter()-self.clock)
-                at=min(self.offset+int(pos*60),self.last_tick)
+                at=min(self.offset+pos*60,self.last_tick)
                 out.update(position=at/60)
             return out
     def command(self,op,data):
         with self.commands:
-            if op=='read':
+            if op=='instrument':
+                cfg=config(data['cfg'])
+                cfg.setdefault('env',envelopes.validate({'mode':'piano'}))
+                with self.lock:
+                    old=self.states['cfg']
+                    if self.states['mode'] not in ('loading','playing'):return
+                    if any(old.get(k)!=cfg.get(k) for k in ('speed','drums','clockHz','ymRom')):
+                        raise ValueError('Stop before changing clock, ROM, speed or percussion.')
+                    self.patches.append(cfg)
+                return
+            if op in ('read','release'):
                 clock=hw.clock_hz(data)
                 if not self.io.acquire(False):raise ValueError('演奏中禁止停扫读回')
                 try:
-                    with hw.link() as tx:self.update(read=dict(hw.snapshot(tx),kind='手动',clockHz=clock),error='')
+                    if op=='release':
+                        self.release()
+                        return
+                    with self.session() as port:self.update(read=dict(hw.snapshot(port),kind='手动',clockHz=clock),error='')
                 finally:self.io.release()
                 return
             if op not in ('stop','play','pause'):raise ValueError('未知操作')
@@ -91,9 +143,11 @@ class Transport:
                 if path.suffix.lower() not in ('.mid','.midi','.kar') or not path.is_file():
                     raise ValueError('请选择 MIDI 文件')
                 cfg=config(data['cfg'])
+                cfg.setdefault('env',envelopes.validate({'mode':'piano'}))
                 start=float(data.get('start',0))
                 if not 0<=start<=10801:raise ValueError('时间超出范围')
             if self.worker and self.worker.is_alive():
+                if op=='play':self.switching.set()
                 self.cancel.set()
                 self.worker.join(5)
                 if self.worker.is_alive():raise RuntimeError('等待 USB 收尾，请稍后再试')
@@ -102,6 +156,8 @@ class Transport:
             elif op=='stop':self.update(mode='idle',position=0)
             else:
                 self.cancel=Event()
+                self.switching=Event()
+                self.patches.clear()
                 self.update(mode='loading',acks=0,file=data['file'],cfg=cfg,error='',position=start,duration=0,notes=0,velocity=None)
                 self.worker=Thread(target=self.run,args=(path,cfg,start))
                 self.worker.start()
@@ -109,31 +165,27 @@ class Transport:
         with self.io:
             try:
                 notes=hw.parse(path,self.cancel,cfg['drums'])
-                attacks=hw.velocity_map(notes,cfg['volume'])
-                events=hw.arrange(notes,cfg,self.cancel,attacks)
                 if self.cancel.is_set():return
-                last=events[-1][0]
-                offset=round(start*60)
+                score=live.Score(notes,cfg,self.cancel)
+                if self.cancel.is_set():return
+                last=score.finish
+                offset=start*60
                 if offset>=last:offset=0
-                blocks=list(hw.chunks(hw.resume(events,offset), self.cancel))
-                if self.cancel.is_set():return
-                sent=[packed&15 for _,group in events for _,_,packed,on in group.values() if on]
-                self.update(duration=last/60,notes=len(notes),
-                            velocity=[min(attacks),max(attacks),min(sent),max(sent)])
+                blocks=live.stream(score,offset,self.patches,self.cancel,self.update)
+                self.update(notes=len(notes),**score.instrument(cfg))
                 def begin(clock):
                     with self.lock:
                         self.offset=offset
-                        self.last_tick=last
                         self.clock=clock+1/60
                         self.states.update(mode='playing',device='在线')
                 def end(read):
                     self.update(read=dict(read,kind='停止时' if self.cancel.is_set() else '曲终',clockHz=cfg['clockHz']))
                 def sent(voices, count):
                     self.update(voices=voices,acks=count)
-                with hw.link() as port:
-                    hw.perform(port,blocks,self.cancel,begin,end,sent)
+                with self.session() as port:
+                    hw.perform(port,blocks,self.cancel,begin,end,sent,self.switching)
                 if self.clock is not None and not self.cancel.is_set():
-                    self.update(position=last/60)
+                    self.update(position=score.finish/60)
             except Exception as exc:
                 traceback.print_exc()
                 self.update(error=str(exc) or '实板校验未通过，请检查连接')
@@ -166,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send((HERE/file).read_bytes(),mime=mime)
             if u.path=='/S11D-R2-frequency.csv':
                 return self.send((HERE/'S11A-frequency.csv').read_bytes(),mime='text/csv')
-            if u.path=='/init':return self.send(dict(root=ROOT.name,waves=hw.WAVES,initial=initial(),
+            if u.path=='/init':return self.send(dict(root=ROOT.name,waves=hw.WAVES,inst16=INST16,initial=initial(),
                 clocks=hw.CLOCKS,defaultClock=hw.DEFAULT_CLOCK,frameTicks=hw.FRAME_TICKS,phaseMod=1<<20))
             if u.path=='/state':return self.send(player.status())
             if u.path=='/folder':return self.send(browse(parse_qs(u.query).get('path',[''])[0]))
@@ -178,7 +230,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             length=int(self.headers.get('Content-Length',0))
             if not 0<length<16384:raise ValueError('请求长度无效')
-            player.command(self.path[1:],json.loads(self.rfile.read(length)))
+            data=json.loads(self.rfile.read(length))
+            if self.path=='/preview':
+                env=envelopes.validate(data['env'],16)
+                decay=float(data['decay'])
+                if not .25<=decay<=3:raise ValueError('Invalid decay')
+                gate=max(600,env['attack']+env['decay']+150) if env['mode']=='adsr' else 600
+                return self.send(list(envelopes.points(env,gate,16000,decay=decay)))
+            player.command(self.path[1:],data)
             self.send(dict(ok=True))
         except Exception as exc:self.send(dict(error=str(exc) or '设备访问失败'),400)
 
@@ -198,4 +257,6 @@ if __name__=='__main__':
         if '--open' in sys.argv:webbrowser.open(URL)
         try:server.serve_forever()
         except KeyboardInterrupt:pass
-        finally:player.command('stop',{})
+        finally:
+            player.command('stop',{})
+            player.command('release',{})

@@ -31,7 +31,7 @@
 <button id="next" title="Next track" aria-label="Next track">⏭</button>
 <input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="Playback position" disabled>
 </div>
-<div class="line patch"><label>Tone <select id="preset" aria-label="Tone preset"></select></label><button id="edit">Edit tone</button><span class="spacer"></span><span id="hint"></span></div>
+<div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit">Edit instrument</button><span class="spacer"></span><span id="hint"></span></div>
 </div>
 <div id="error" role="alert" hidden></div>
 <div class="line monitor"><h2>Voice Monitor</h2><span class="spacer"></span><span id="source">Sent values · 88 keys</span></div>
@@ -40,17 +40,36 @@
 </main>
 <dialog id="settings">
 <form id="patchForm">
-<div class="line"><h2>Tone Settings</h2><span class="spacer"></span><button type="button" class="close">Close</button></div>
-<label>Attack waveform<select id="wave"></select></label>
-<label>Tail waveform<select id="tail"></select></label>
-<label>Peak attack volume<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
-<label><input type="checkbox" id="calibrated">Use measured S11A volume curves</label>
-<p>Velocity sets the target attack level. Calibration adjusts the attack and decay for each waveform. The monitor shows the actual codes sent to the board.</p>
-<label>Decay time<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label>
-<label>Playback speed<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
-<label><input type="checkbox" id="drums">Play MIDI channel 10 as pitched notes</label>
-<p>Settings apply to all four voices. Each note decays after the attack and switches to the tail waveform after 33–117 ms. Applying changes during playback restarts the current passage.</p>
-<button class="accent">Apply and save</button>
+<div class="line"><h2>Instrument editor</h2><span class="version">S11D R2</span><span class="spacer"></span><button type="button" class="close">Close</button></div>
+<div class="editorGrid">
+<div class="options">
+<div class="eyebrow">Instrument</div>
+<label>Name<input id="instrument" required maxlength="48" pattern=".*\S.*"></label>
+<label>Base wave<select id="wave"></select></label>
+<label id="tailRow">Tail wave<select id="tail"></select></label>
+<label>Peak<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
+<label><input type="checkbox" id="calibrated">Use measured volume curves</label>
+<div class="eyebrow divider">Playback</div>
+<label>U4 ROM<select id="rom"><option>Standard</option><option>Inst16 v2</option></select></label>
+<label>Speed<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
+<label><input type="checkbox" id="drums">Play channel 10 as notes</label>
+<p id="romHelp"></p>
+</div>
+<div class="shape">
+<div class="line"><div class="eyebrow">Volume envelope</div><span class="spacer"></span><label>Update <input type="number" required step="any" min="4" max="250" id="period"> ms</label></div>
+<div class="modes" role="group" aria-label="Envelope type">
+<button type="button" data-mode="piano">Piano</button><button type="button" data-mode="adsr">ADSR</button><button type="button" data-mode="draw">Draw</button><button type="button" data-mode="ym">YM2163</button>
+</div>
+<div id="chart"><svg id="graph" viewBox="0 0 512 160" preserveAspectRatio="none" role="img" aria-label="Volume envelope preview"></svg><span>15</span><span>0</span></div>
+<div class="line axis"><span>Key on</span><span class="spacer"></span><span id="scale"></span></div>
+<div id="adsrPanel"><div class="stage head"><span>Stage</span><span>Value</span><span>Waveform</span></div></div>
+<div id="pianoPanel"><label>Decay length<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label></div>
+<div id="ymPanel"><label>Envelope<select id="ym"><option>0 · Natural decay</option><option>1 · Slow attack</option><option>2 · Half sustain</option><option>3 · Gate</option></select></label>
+<label><input type="checkbox" id="sus">SUS · Long release</label></div>
+<div id="drawPanel"><div class="line"><button type="button" id="resetBars">Ramp</button><button type="button" id="clearBars">Clear</button><span class="spacer"></span><label>Release <input id="drawRelease" type="number" min="0" max="5000" required> ms</label></div></div>
+<p id="help"></p>
+</div></div>
+<div class="line actions"><button type="button" id="revert">Reset preset</button><button type="button" id="removePatch" hidden>Delete</button><span id="editStatus" role="status"></span><span class="spacer"></span><button type="button" id="copy">Save as new</button><button class="accent">Save &amp; apply</button></div>
 </form>
 </dialog>
 <dialog id="inspector">
@@ -58,6 +77,8 @@
 <p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 24 registers twice. Moving phases are shown as a dash.</p>
 <div class="line"><button class="accent" id="read">Read 24 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
 <div id="registers"></div><p id="readError"></p>
+<div class="line"><button id="release" disabled>Release USB</button><span id="session"></span></div>
+<p>Keep the FT232H connected between tracks. Release it while idle to use another program.</p>
 <p>Hz is calculated from the selected clock and register step. <a href="/S11D-R2-frequency.csv" download>Download frequency tables (CSV)</a></p>
 </dialog>
 </body></html>

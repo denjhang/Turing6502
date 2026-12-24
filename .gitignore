@@ -6,6 +6,8 @@
 !/WSG-57910/S11A-player/
 /WSG-57910/S11A-player/*
 !/WSG-57910/S11A-player/r2.py
+!/WSG-57910/S11A-player/live.py
+!/WSG-57910/S11A-player/envelopes.py
 !/WSG-57910/S11A-player/S11A-frequency.csv
 !/WSG-57910/S11A-player/volume.json
 !/WSG-57910/S11A-player/calibrate.py
@@ -63,6 +65,7 @@ __pycache__/
 *.bin
 *.zip
 !/WSG-57910/11D/R2/ROM/U*_S11D_R2_SST39SF040.bin
+!/WSG-57910/11D/R2/YM2163/U4_S11D_R2_Inst16_v2_SST39SF040.bin
 !/WSG-57910/11D/R2/WSG_017_S11D_R2_TEST.zip
 *.mp4
 *.mkv

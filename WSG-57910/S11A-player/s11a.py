@@ -5,6 +5,7 @@ from collections import defaultdict, deque
 from contextlib import contextmanager
 import ftd2xx as ft
 import mido
+import envelopes
 
 BOARD = Path(__file__).resolve().parents[1]
 RUN = BOARD / 'board' / '20261223-222738-S11A-Hewitt883'
@@ -39,6 +40,10 @@ if len(CURVES)!=8 or not all(
 
 def volume_code(wave,level,calibrated):
     return CURVES[wave]['codes'][level] if calibrated else level
+
+def tone_code(wave,level,cfg):
+    measured=cfg.get('calibrated',True) and (not cfg.get('ymRom') or wave in (0,1,2,4))
+    return volume_code(wave,level,measured)
 
 UNIT = .200928 / 3000  # archived calibration for D0 wait bytes
 WAVES = ['正弦', '三角', '上行锯齿', '下行锯齿', '方波', '脉冲 25%', '脉冲 12.5%', '脉冲 37.5%']
@@ -121,18 +126,15 @@ def velocity_map(notes,peak):
     span=hi-lo
     return {v:1+((v-lo)*(peak-1)+span//2)//span for v in velocities}
 
-def arrange(notes,cfg,cancel,attacks=None):
-    """R2 voice allocator and envelope. A single scheduled voice per physical slot."""
-    if not notes or cancel.is_set():return []
-    if attacks is None:attacks=velocity_map(notes,cfg['volume'])
-    steps=PITCH_STEPS[clock_hz(cfg)]
+def allocate_lanes(notes,cfg,cancel,precise):
     lanes=[[] for _ in range(4)]
-    events=defaultdict(dict)
     scale=60/cfg['speed']
     orig=max(0, notes[0][0]-1)
     for start,end,k,v in notes:
         if cancel.is_set():return []
-        j=round((start-orig)*scale)
+        # Preserve MIDI timestamps for R2, keep integer ticks for archived S11A.
+        j=(start-orig)*scale
+        if not precise:j=round(j)
         def cost(i):
             if not lanes[i]:return -1
             tick,b,key,_=lanes[i][-1]
@@ -140,7 +142,44 @@ def arrange(notes,cfg,cancel,attacks=None):
             return max(0,b-j)*.4+max(0,6-(j-tick))*5+abs(k-key)*.003+max(0,min(8,b+8-j))*.03
         i=min(range(4),key=cost)
         if cost(i)>=1e6:continue
-        lanes[i].append((j,max(j+1,round((end-orig)*scale)),k,v))
+        off=(end-orig)*scale
+        minimum=.06 if precise and 'env' in cfg else 1
+        lanes[i].append((j,max(j+minimum,off if precise else round(off)),k,v))
+    return lanes
+
+def note_events(note,limit,cfg,attacks):
+    """One note on its original timeline, in fractional 1/60-second units."""
+    j,b,k,v=note
+    step=PITCH_STEPS[clock_hz(cfg)][k]
+    tau=min(.97,max(.40,.70*(261.63/NOTE_HZ[k])**.34*(v/65)**.16))
+    env=cfg['env']
+    bright=max(2,min(7,round(3.6+.065*(v-56)+.09*(60-k))))
+    change=bright*1000/60 if cfg['tail']!=-1 and env['mode']!='adsr' else None
+    last=None
+    gate=(b-j)/.06
+    for ms,gain in envelopes.points(env,gate,(limit-j)/.06,tau,cfg['decay'],change):
+        tick=j+ms*.06
+        if tick>=limit:break
+        w=cfg['wave']
+        if env['mode']=='adsr':
+            stage=3 if ms>=gate else 0 if ms<env['attack'] else 1 if ms<env['attack']+env['decay'] else 2
+            if env['waves'][stage]>=0:w=env['waves'][stage]
+        elif change is not None and ms>=change:
+            w=cfg['tail']
+            if env['mode']=='piano' and w==0:gain*=.67
+        code=tone_code(w,round(attacks[v]*gain),cfg)
+        packed=w*16+code if code else 0
+        if packed!=last:
+            yield tick,(k,step,packed,ms==0)
+            last=packed
+
+def arrange(notes,cfg,cancel,attacks=None,*,precise=False):
+    """R2 voice allocator and envelope. A single scheduled voice per physical slot."""
+    if not notes or cancel.is_set():return []
+    if attacks is None:attacks=velocity_map(notes,cfg['volume'])
+    steps=PITCH_STEPS[clock_hz(cfg)]
+    events=defaultdict(dict)
+    lanes=allocate_lanes(notes,cfg,cancel,precise)
     for i,lane in enumerate(lanes):
         for n,(j,b,k,v) in enumerate(lane):
             if cancel.is_set():return []
@@ -151,14 +190,21 @@ def arrange(notes,cfg,cancel,attacks=None):
             bright=max(2,min(7,round(3.6+.065*(v-56)+.09*(60-k))))
             attack=attacks[v]
             last=None
-            for tick in range(j,min(stop,b+13)):
-                switch=cfg['tail']!=-1 and tick-j>=bright
+            if precise and 'env' in cfg:
+                limit=lane[n+1][0] if n+1<len(lane) else math.inf
+                for tick,row in note_events(lane[n],limit,cfg,attacks):
+                    events[tick][i]=row
+                continue
+            for age in range(math.ceil(min(stop,b+13)-j)):
+                tick=j+age
+                if tick>=stop:break
+                switch=cfg['tail']!=-1 and age>=bright
                 w=cfg['tail'] if switch else cfg['wave']
-                dt=(tick-j)/60/cfg['decay']
+                dt=age/60/cfg['decay']
                 body=.39*math.exp(-dt/.089)+.61*math.exp(-dt/tau)
                 level=attack
                 if tick!=j:
-                    if tick%3 and tick!=b+12 and tick-j!=bright:continue
+                    if not precise and tick%3 and tick!=b+12 and age!=bright:continue
                     level=0 if tick>=b+12 else round(level*body*math.exp(-max(0,tick-b)/2.85)*(.67 if switch and w==0 else 1))
                 code=volume_code(w,level,cfg.get('calibrated',True))
                 packed=w*16+code if code else 0
@@ -200,13 +246,13 @@ def chunks(events):
         elapsed+=cost
     if msg:yield start,bytes(msg)
 
-def resume(events,offset):
+def resume(events,offset,*,include_silent=False):
     state={}
     out=[]
     for tick,group in events:
         if tick<=offset:state.update(group)
         else:out.append((tick-offset+1,group))
-    first={i:(k,s,p,True) for i,(k,s,p,_) in state.items() if p}
+    first={i:(k,s,p,True) for i,(k,s,p,_) in state.items() if p or include_silent}
     if first:out.insert(0,(1,first))
     return out
 

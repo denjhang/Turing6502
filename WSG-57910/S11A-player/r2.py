@@ -5,13 +5,23 @@ import time
 
 # Reuse only the MIDI parser, musical controls, timing constants and device lookup.
 from s11a import (BOARD, RUN, CLOCKS, DEFAULT_CLOCK, FRAME_TICKS, LOCATION,
-                   CURVES, WAVES, clock_hz, device, parse, velocity_map, arrange, resume)
+                   CURVES, WAVES, clock_hz, device, parse, velocity_map, arrange as allocate,
+                   tone_code as volume_code, resume as seek)
 
 sys.path.insert(0, str(BOARD/'11D'/'R2'))
 from port_r2 import R2Port, plan, low
 sys.path.insert(0, str(BOARD/'11B'))
 from bench import transport
 from music_timer import music_timer
+
+
+def arrange(notes, cfg, cancel, attacks=None):
+    return allocate(notes, cfg, cancel, attacks, precise=True)
+
+
+def resume(events, offset):
+    # A silent attack or a zero inside a drawn shape still needs its pitch.
+    return seek(events, offset, include_silent=True)
 
 
 @contextmanager
@@ -63,7 +73,7 @@ def mute(p):
         p.set_step(c, 0)
 
 
-def perform(p, blocks, cancel, begin, end, sent):
+def perform(p, blocks, cancel, begin, end, sent, switching=None):
     count = 0
     voices = [None]*4
     try:
@@ -73,13 +83,7 @@ def perform(p, blocks, cancel, begin, end, sent):
         with music_timer() as until:
             start = time.perf_counter_ns()
             begin(start / 1e9)
-            for tick, writes, group in blocks:
-                deadline = start + tick*1_000_000_000//60
-                while not cancel.is_set():
-                    now = time.perf_counter_ns()
-                    if now >= deadline:
-                        break
-                    until(min(now + 40_000_000, deadline))
+            for writes, group in blocks(until,start):
                 if cancel.is_set():
                     break
                 for command in writes:
@@ -91,4 +95,5 @@ def perform(p, blocks, cancel, begin, end, sent):
     finally:
         if not p.fault:
             mute(p)
-    end(snapshot(p))
+    if switching is None or not switching.is_set():
+        end(snapshot(p))

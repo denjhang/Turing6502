@@ -7,6 +7,129 @@ import s11a as hw
 DEFAULT = dict(wave=3,tail=0,volume=15,decay=1,speed=1,drums=False,calibrated=False)
 
 class TransportTest(unittest.TestCase):
+    def test_inst16_all_slots_and_keys(self):
+        import live
+        from small_patch import K
+        cfg=s.config(dict(DEFAULT,ymRom=True,wave=15,tail=-1,env=dict(mode='ym',ym=3)))
+        score=live.Score([(0,1,60,80)],cfg,Event())
+        score.at[0]=1  # Feed synthetic register events instead of the fixture note.
+        k=0
+        for key in range(21,109):
+            step=hw.PITCH_STEPS[4000000][key]
+            for wave in range(16):
+                score.pending[0].append((0,(key,step,wave*16+15,wave==0)))
+                writes,_=score.pop(0)
+                for c,op,v in writes:
+                    self.assertLess(v,128)
+                    if op==6:k=K[v]
+                    if op<5:
+                        mask=15<<(4*op)
+                        k=(k&~mask)|(K[v]&mask)
+                self.assertEqual(min(k,2**20-k),step)
+                self.assertEqual(((k>>19)<<3)|(score.tones_sent[0]>>4),wave)
+        with self.assertRaises(ValueError):s.config(dict(DEFAULT,wave=8))
+        with self.assertRaises(ValueError):s.config(dict(DEFAULT,wave=16,ymRom=True))
+
+    def test_live_adsr_bank_change(self):
+        import live
+        cfg=s.config(dict(DEFAULT,ymRom=True,env=dict(mode='adsr',attack=60,decay=100,sustain=8,
+                                                     release=80,period=10,waves=[8,12,4,13])))
+        score=live.Score([(0,.3,60,80)],cfg,Event())
+        waves=[]
+        while score.deadline()!=float('inf'):
+            writes,g=score.pop(score.deadline())
+            tone=g[0][2]
+            if tone:
+                w=(score.steps_sent[0]>>19)*8+score.tones_sent[0]//16
+                self.assertEqual(w,tone//16)
+                if not waves or waves[-1]!=w:waves.append(w)
+        self.assertEqual(waves,[8,12,4,13])
+
+    def test_ym_shapes_and_ranges(self):
+        import envelopes as env
+        for y in range(4):
+            for sus in (False,True):
+                cfg=env.validate(dict(mode='ym',ym=y,sus=sus,period=10))
+                points=dict(env.points(cfg,600,2000))
+                self.assertEqual(points[0],int(y!=1))
+                self.assertEqual(points.get(60,1),(.5,1,.5,1)[y])
+                self.assertEqual(max(points), (1260,1800,1800,1800)[y] if sus else (633,720,660,600)[y])
+                self.assertEqual(points[max(points)],0)
+        for bad in [dict(waves=[1,2,3,8]),dict(bars=[1]*31),dict(period=0),dict(ym=4),dict(sustain=20)]:
+            with self.assertRaises(ValueError):env.validate(dict(mode='adsr',**bad))
+
+    def test_adsr_waves(self):
+        e=dict(mode='adsr',period=10,attack=40,decay=60,sustain=8,release=50,waves=[1,2,3,4])
+        cfg=s.config(dict(DEFAULT,env=e))
+        rows=s.hw.arrange([(0,.2,69,64)],cfg,Event())
+        codes={round(t/.06):group[0][2] for t,group in rows}
+        self.assertEqual([codes[t]>>4 for t in (10,40,100,200)],[1,2,3,4])
+        self.assertEqual([codes[t]&15 for t in (0,40,100,200,250)],[0,15,8,8,0])
+        e.update(attack=200,release=100)
+        rows=s.hw.arrange([(0,.1,69,64)],s.config(dict(DEFAULT,env=e)),Event())
+        self.assertEqual(dict(rows)[6][0][2],0x48)
+
+    def test_live_instrument_no_pitch_or_mute(self):
+        import live
+        cfg=s.config(dict(DEFAULT,tail=-1,env=dict(mode='ym',ym=3)))
+        score=live.Score([(0,1,k,70) for k in (50,60,65,70)],cfg,Event())
+        score.refresh(0,seek=True)
+        self.assertEqual(len(score.pop(0)[0]),8)
+        score.instrument(dict(cfg,wave=2))
+        score.refresh(12)
+        self.assertEqual(score.pop(12)[0],[(i,5,47) for i in range(4)])
+        self.assertEqual(score.deadline(),60)
+        self.assertEqual(score.pop(60)[0],[(i,5,0) for i in range(4)])
+
+    def test_live_draw_silent_gap_and_steal(self):
+        import live
+        cfg=s.config(dict(DEFAULT,tail=-1,env=dict(mode='draw',period=20,bars=[15,0,7,0]+[12]*28)))
+        score=live.Score([(0,.2,60,64)],cfg,Event())
+        score.refresh(1.8,seek=True)
+        self.assertEqual(score.pop(1.8)[0],[(0,6,60)])
+        self.assertEqual(score.pop(score.deadline())[0],[(0,5,55)])
+        score=live.Score([(0,1,k,64) for k in (60,62,64,65)]+[(.1,.25,70,64)],cfg,Event())
+        score.refresh(0,seek=True)
+        notes=[]
+        while score.deadline()!=float('inf'):
+            _,group=score.pop(score.deadline())
+            notes.extend(row[0] for row in group.values() if row[3])
+        self.assertEqual(notes,[60,62,64,65,70])
+        self.assertEqual(score.tones_sent,[0]*4)
+
+    def test_precise_player_timing(self):
+        import r2
+        rows=[(.013,.11,60,80),(.314,.44,64,80),(.314,.8,71,100)]
+        events=r2.arrange(rows,DEFAULT,Event())
+        attacks=[(t/60,key) for t,g in events for key,_,_,on in g.values() if on]
+        self.assertEqual([key for _,key in attacks],[60,64,71])
+        for (actual,_),(desired,*_) in zip(attacks,rows):
+            self.assertAlmostEqual(actual,desired,places=9)
+        last={}
+        for _,g in events:last.update(g)
+        self.assertTrue(all(not row[2] for row in last.values()))
+
+    def test_reuse_and_release(self):
+        from unittest.mock import patch
+        from contextlib import contextmanager
+        t=s.Transport()
+        entries=[]
+        @contextmanager
+        def link():
+            entries.append('open')
+            try:yield object()
+            finally:entries.append('closed')
+        with patch.object(s.hw,'link',link):
+            with t.session() as one:pass
+            with t.session() as two:self.assertIs(one,two)
+            self.assertTrue(t.states['linked'])
+            t.command('release',{})
+            self.assertEqual(entries,['open','closed'])
+            with self.assertRaises(IOError):
+                with t.session():raise IOError('disconnect')
+            self.assertFalse(t.states['linked'])
+            self.assertEqual(entries,['open','closed']*2)
+
     def test_r2_register_updates(self):
         import r2
         step=hw.PITCH_STEPS[4_000_000][69]

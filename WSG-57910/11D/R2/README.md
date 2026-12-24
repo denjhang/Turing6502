@@ -1,5 +1,7 @@
 # WSG 017 S11D R2 · S11A 少改线版
 
+**[Inst16 v2 实板升级](YM2163/README.md)**　沿用本页接线，只换 U4，播放器的 U4 ROM 选择 Inst16 v2。下文的测试包和 ROM 目录保留 Standard 八波形版本，用于复核和回退。参见[切歌与延迟对照](runs/20261224-switch/README.md)。
+
 2026-12-24。立创外层工程沿用 WSG 017 S11B Async 4MHz。已覆盖旧 D 的两个在线图页，按页签、图框和文件名中的 R2 识别。实物基线为 S11A R2。[S11D R2 首轮实板静音测试](runs/README.md)已完成，连续性窗口符合预期，步长读回有偶发不符，已完成 [BWV 883 实板播放](runs/20261224-173205-playback.json)，操作者反馈流畅。未采集模拟输出。
 
 [01 S11D R2 Async](https://lceda.cn/editor#id=3209e8df200945b4aecca04573c5adb1) · [02 S11D R2 4066](https://lceda.cn/editor#id=6635b5dbc0404dbe997b545f70ed130d) · [数字图](01/sheet.svg) · [模拟图](02/sheet.svg) · [工程回读](project.json) · [合并端点](nets.txt) · [脚表](pins.json) · [变动脚](changes.csv) · [测试 ROM](WSG_017_S11D_R2_TEST.zip) · [协议与静音自检](port_r2.py) · [微时序与分段写](../../../docs/s11a/少改线候选.md)
