@@ -2,9 +2,11 @@
 
 ## [WSG 实板版本与下载](docs/WSG实板发布/README.md)
 
-最新实板为 [017 S11D R2](docs/WSG实板发布/s11d-r2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2/wsg-board-s11d-r2-hardware.zip)。4 MHz 四声部，按固定节拍扫描，主机异步改参。实板完成 BWV 883 赋格，曲终双读一致。保留动态读回偶发异常的记录。
+最新实板为 [017 S11D R2 Inst16 v2](docs/WSG实板发布/s11d-r2-inst16-v2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v2/wsg-board-s11d-r2-inst16-v2-hardware.zip)。沿用 S11D R2 接线，仅更换 U4。16 种波形已逐槽回读及采集，支持播放中切换乐器、分段选波和手绘包络。复音采集仍有削顶。
 
-上一版 [017 S11A R2](docs/WSG实板发布/s11a-r2/README.md)。修正 DQ4、加权电阻并更换 U8 后完成 BWV 883 四声部赋格，[下载实板录音](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11a-r2/wsg-board-s11a-r2-recordings-1.zip)。曲终双读一致，原录有削波。
+标准八波形版 [017 S11D R2](docs/WSG实板发布/s11d-r2/README.md) · [下载硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2/wsg-board-s11d-r2-hardware.zip)。4 MHz 四声部，按固定节拍扫描，主机异步改参。实板完成 BWV 883 赋格，曲终双读一致。保留动态读回偶发异常的记录。
+
+[017 S11A R2](docs/WSG实板发布/s11a-r2/README.md)。修正 DQ4、加权电阻并更换 U8 后完成 BWV 883 四声部赋格，[下载实板录音](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11a-r2/wsg-board-s11a-r2-recordings-1.zip)。曲终双读一致，原录有削波。
 
 [017 S11A 首测](docs/WSG实板发布/s11a/README.md)。四声部 20 位，补接 A2 后 284 次中 282 次吻合，改参仍会暂停扫描。按实物查找 [5 片标准波表](docs/WSG实板发布/012b/README.md)、[7 片 R-2R](docs/WSG实板发布/015d/README.md)、[7 片硬件写回](docs/WSG实板发布/s7/README.md) 和 [016 S9C](docs/WSG实板发布/s9c/README.md)。
 
