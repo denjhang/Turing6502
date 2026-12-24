@@ -31,7 +31,9 @@
 <button id="next" title="Next track" aria-label="Next track">⏭</button>
 <input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="Playback position" disabled>
 </div>
-<div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit">Edit instrument</button><span class="spacer"></span><span id="hint"></span></div>
+<div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit">Edit instrument</button>
+<label id="priorityLabel" title="Protect the top line and bass in dense piano chords. Pause to change."><input type="checkbox" id="pianoPriority" checked> Piano priority</label>
+<span class="spacer"></span><span id="hint"></span></div>
 </div>
 <div id="error" role="alert" hidden></div>
 <div class="line monitor"><h2>Voice Monitor</h2><span class="spacer"></span><span id="source">Sent values · 88 keys</span></div>
@@ -46,27 +48,40 @@
 <div class="eyebrow">Instrument</div>
 <label>Name<input id="instrument" required maxlength="48" pattern=".*\S.*"></label>
 <label>Base wave<select id="wave"></select></label>
-<label id="tailRow">Tail wave<select id="tail"></select></label>
 <label>Peak<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
 <label><input type="checkbox" id="calibrated">Use measured volume curves</label>
-<div class="eyebrow divider">Playback</div>
-<label>U4 ROM<select id="rom"><option>Standard</option><option>Inst16 v2</option></select></label>
+<div id="adsrPanel">
+<div class="eyebrow divider">YM2413 carrier</div>
+<label><input id="eg" type="checkbox">EG · Hold at sustain level</label>
+<label><input id="sus" type="checkbox">SUS · Release at rate 5</label>
+<label><input id="ksr" type="checkbox">KR · Key rate scaling</label>
+<label><input id="am" type="checkbox">AM · Amplitude modulation</label>
+<label>KL · Key level scaling<select id="ksl"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
+<label>VOL · Attenuation<input id="vol" type="number" required min="0" max="15"></label>
+</div>
+<div class="eyebrow divider">Preview only</div>
+<div class="previewInput"><label>Key<select id="key"></select></label>
+<label>Key off (ms)<input type="number" min="1" max="10000" id="gate" required value="600"></label></div>
+<label>Song level<select id="songLevel"><option>Minimum</option><option selected>Mean</option><option>Maximum</option></select></label>
+<div id="songStats" class="mono"></div>
+<label><input type="checkbox" id="retrigger">Retrigger from full level</label>
+<details><summary>Playback settings</summary>
+<label>U4 ROM<select id="rom"><option value="standard">Standard</option><option value="ym">Inst16 v2</option><option value="piano">Inst16 v3 · Piano</option></select></label>
 <label>Speed<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
 <label><input type="checkbox" id="drums">Play channel 10 as notes</label>
-<p id="romHelp"></p>
+<p id="romHelp"></p></details>
 </div>
 <div class="shape">
 <div class="line"><div class="eyebrow">Volume envelope</div><span class="spacer"></span><label>Update <input type="number" required step="any" min="4" max="250" id="period"> ms</label></div>
 <div class="modes" role="group" aria-label="Envelope type">
-<button type="button" data-mode="piano">Piano</button><button type="button" data-mode="adsr">ADSR</button><button type="button" data-mode="draw">Draw</button><button type="button" data-mode="ym">YM2163</button>
+<button type="button" data-mode="adsr">ADSR · YM2413</button><button type="button" data-mode="draw">Draw</button>
 </div>
-<div id="chart"><svg id="graph" viewBox="0 0 512 160" preserveAspectRatio="none" role="img" aria-label="Volume envelope preview"></svg><span>15</span><span>0</span></div>
-<div class="line axis"><span>Key on</span><span class="spacer"></span><span id="scale"></span></div>
-<div id="adsrPanel"><div class="stage head"><span>Stage</span><span>Value</span><span>Waveform</span></div></div>
-<div id="pianoPanel"><label>Decay length<input type="range" id="decay" min=".25" max="3" step=".05"><output></output></label></div>
-<div id="ymPanel"><label>Envelope<select id="ym"><option>0 · Natural decay</option><option>1 · Slow attack</option><option>2 · Half sustain</option><option>3 · Gate</option></select></label>
-<label><input type="checkbox" id="sus">SUS · Long release</label></div>
-<div id="drawPanel"><div class="line"><button type="button" id="resetBars">Ramp</button><button type="button" id="clearBars">Clear</button><span class="spacer"></span><label>Release <input id="drawRelease" type="number" min="0" max="5000" required> ms</label></div></div>
+<div id="chart"><svg id="graph" viewBox="0 0 512 160" preserveAspectRatio="none" role="img" aria-label="Relative envelope amplitude"></svg><span>100%</span><span>0</span></div>
+<div class="line axis"><span>┄ Target　━ 4-bit estimate</span><span class="spacer"></span><span id="scale"></span></div>
+<div id="stageRows"><div class="stage head"><span>Stage</span><span id="units">Parameter</span><span>Waveform</span></div></div>
+<div id="drawPanel" hidden>
+<div class="line"><strong id="barLabel"></strong><span id="barValue"></span><span class="spacer"></span><button type="button" id="resetBars">Ramp</button><button type="button" id="clearBars">Clear</button></div>
+<svg id="bars" viewBox="0 0 512 120" preserveAspectRatio="none" aria-label="Drag to draw levels"></svg></div>
 <p id="help"></p>
 </div></div>
 <div class="line actions"><button type="button" id="revert">Reset preset</button><button type="button" id="removePatch" hidden>Delete</button><span id="editStatus" role="status"></span><span class="spacer"></span><button type="button" id="copy">Save as new</button><button class="accent">Save &amp; apply</button></div>
@@ -78,6 +93,7 @@
 <div class="line"><button class="accent" id="read">Read 24 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
 <div id="registers"></div><p id="readError"></p>
 <div class="line"><button id="release" disabled>Release USB</button><span id="session"></span></div>
+<p id="runtime" class="mono"></p>
 <p>Keep the FT232H connected between tracks. Release it while idle to use another program.</p>
 <p>Hz is calculated from the selected clock and register step. <a href="/S11D-R2-frequency.csv" download>Download frequency tables (CSV)</a></p>
 </dialog>

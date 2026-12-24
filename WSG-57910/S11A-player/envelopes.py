@@ -1,94 +1,63 @@
-"""Host-side S11D R2 envelopes. All durations below are in milliseconds."""
-from math import ceil, exp
+"""Player envelopes. Arrays use the state numbers in libvgm emu2413.c."""
+from math import inf
+import opll
 
 
 def validate(env, slots=8):
-    if not isinstance(env, dict) or env.get('mode') not in ('piano', 'adsr', 'draw', 'ym'):
-        raise ValueError('Invalid envelope mode')
-    result = {'mode': env['mode']}
-    for key, default, low, high in [('period', 16.667, 4, 250), ('attack', 20, 0, 5000),
-                                    ('decay', 250, 0, 5000), ('sustain', 8, 0, 15),
-                                    ('release', 160, 0, 5000), ('ym', 0, 0, 3)]:
-        x = env.get(key, default)
-        if type(x) not in (int, float) or not low <= x <= high or (key != 'period' and type(x) != int):
-            raise ValueError('Invalid envelope ' + key)
-        result[key] = x
-    result['sus'] = env.get('sus') is True
-    waves = env.get('waves', [-1]*4)
-    if not isinstance(waves, list) or len(waves) != 4 or any(type(x) != int or not -1 <= x < slots for x in waves):
-        raise ValueError('Expected four ADSR waveform slots')
-    result['waves'] = waves.copy()
-    bars = env.get('bars', [15]*32)
-    if not isinstance(bars, list) or len(bars) != 32 or any(type(x) != int or not 0 <= x <= 15 for x in bars):
-        raise ValueError('Expected 32 levels from 0 to 15')
-    result['bars'] = bars.copy()
-    return result
-
-
-def points(env, gate, limit, tau=.7, decay=1, switch=None):
-    """Yield relative ms and gain, including exact segment ends and key-off.
-
-    Skip long plateaux. A zero bar can be followed by a nonzero bar.
-    YM2163 data sheet fig. 2 gives the shapes, not a bit-exact envelope ROM.
-    """
-    mode, period = env['mode'], env['period']
-    release = env['release']
-    if mode == 'piano':
-        def held(t):
-            dt = t / (1000*decay)
-            return .39*exp(-dt/.089) + .61*exp(-dt/tau)
-        release, changing = 200, 18000
-        knots = []
-    elif mode == 'adsr':
-        a, d, s = env['attack'], env['decay'], env['sustain']/15
-        def held(t):
-            if t < a:
-                return t/a
-            if t < a+d:
-                return 1-(1-s)*(t-a)/d
-            return s
-        changing, knots = a+d, [a, a+d]
-    elif mode == 'draw':
-        def held(t):
-            return env['bars'][min(31, int(t/period+1e-9))]/15
-        changing, knots = 31*period, []
+    if not isinstance(env, dict) or env.get('mode') not in ('adsr', 'draw'):
+        raise ValueError('Choose ADSR or Draw')
+    period = env.get('period', 16.667)
+    if type(period) not in (int, float) or not 4 <= period <= 250:
+        raise ValueError('Update must be between 4 and 250 ms')
+    waves = env.get('waves', [-1]*5)
+    if not isinstance(waves, list) or len(waves) != 5 or any(type(w) != int or not -1 <= w < slots for w in waves):
+        raise ValueError('Expected five stage waveforms')
+    out = dict(mode=env['mode'], period=period, waves=waves.copy())
+    if env['mode'] == 'adsr':
+        if any(k in env for k in ('attack','decay','sustain','release')):
+            raise ValueError('Reload the editor to use YM2413 rate parameters')
+        out.update(opll.validate(env))
     else:
-        y, sus = env['ym'], env['sus']
-        def held(t):
-            if y == 1:
-                return min(1, t/60)
-            if y == 3:
-                return 1
-            if t < 60:
-                return 1-t/120
-            return .5 if y == 2 else max(0, (1260-t)/2400)
-        changing = (1260, 60, 60, 0)[y]
-        knots = [60] if y != 3 else []
-        # E0 SUS follows the original decay through key-off. The dashed
-        # E0 short damper slope is approximately 120 ms per full scale.
-        if y == 0 and sus:
-            gate, release = 1260, 0
-        else:
-            release = 1200 if sus else (120*held(gate), 120, 60, 0)[y]
-    end = gate + release
-    times = {0, gate, end}
-    if switch is not None:
-        times.add(switch)
-    times.update(t for t in knots if t < gate)
-    width = min(changing, gate, limit)
-    times.update(i*period for i in range(1, int(width/period+1e-9)+1))
-    if gate < limit:
-        times.update(gate+i*period for i in range(1, ceil(min(limit-gate,release)/period)))
-    gain = held(gate)
-    for t in sorted(times):
-        if t >= limit or t > end:
+        rows = env.get('curves')
+        if not isinstance(rows, list) or len(rows)!=5:
+            raise ValueError('Draw requires five stages')
+        for row in rows:
+            if not isinstance(row,list) or not 1<=len(row)<=32 or any(type(v)!=int or not 0<=v<=15 for v in row):
+                raise ValueError('Each stage needs 1 to 32 levels from 0 to 15')
+        out['curves'] = [row.copy() for row in rows]
+    return out
+
+
+def points(env, key, gate, limit=inf, origin=0, memory=None):
+    """Milliseconds, gain, stage. Each voice carries its own residual level."""
+    if env['mode']=='adsr':
+        yield from opll.points(env,key,gate,limit,origin,memory)
+        return
+    period = env['period']
+    old = memory.get('draw_gain',0.) if memory is not None else 0.
+    gain = old
+    step = 0
+    for stage in (opll.DAMP,opll.ATTACK,opll.DECAY,opll.SUSTAIN):
+        # One zero means immediate damping. A whole silent update here can
+        # consume the entire gate of a short re-key before attack even starts.
+        if stage==opll.DAMP and (not old or env['curves'][stage]==[0]):
+            continue
+        for value in env['curves'][stage]:
+            t = step*period
+            if t>=min(gate,limit):
+                break
+            gain = (old if stage==opll.DAMP else 1.)*value/15
+            yield t,gain,stage
+            step += 1
+    # Sustain holds its last bar until key-off. Early release can interrupt
+    # any stage and scales the level actually reached at key-off.
+    at_off = gain
+    release = env['curves'][opll.RELEASE]
+    for i,value in enumerate(release+[0]):
+        t = gate+i*period
+        if t>=limit:
             break
-        if t >= end:
-            value = 0
-        elif t < gate:
-            value = held(t)
-        elif mode == 'piano':
-            value = held(t)*exp(-(t-gate)/47.5)
-        else:
-            value = gain*(end-t)/release
-        yield t, value
+        gain = at_off*value/15
+        yield t,gain,opll.RELEASE
+    if memory is not None:
+        memory['draw_gain'] = gain

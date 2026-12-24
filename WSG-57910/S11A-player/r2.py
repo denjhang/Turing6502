@@ -5,14 +5,18 @@ import time
 
 # Reuse only the MIDI parser, musical controls, timing constants and device lookup.
 from s11a import (BOARD, RUN, CLOCKS, DEFAULT_CLOCK, FRAME_TICKS, LOCATION,
-                   CURVES, WAVES, clock_hz, device, parse, velocity_map, arrange as allocate,
-                   tone_code as volume_code, resume as seek)
+                   WAVES, clock_hz, device, parse as parse_notes, arrange as allocate,
+                   resume as seek)
+from dynamics import CURVES
 
 sys.path.insert(0, str(BOARD/'11D'/'R2'))
 from port_r2 import R2Port, plan, low
 sys.path.insert(0, str(BOARD/'11B'))
 from bench import transport
 from music_timer import music_timer
+
+def parse(path,cancel,drums=False):
+    return parse_notes(path,cancel,drums,controllers=True)
 
 
 def arrange(notes, cfg, cancel, attacks=None):
@@ -73,7 +77,7 @@ def mute(p):
         p.set_step(c, 0)
 
 
-def perform(p, blocks, cancel, begin, end, sent, switching=None):
+def perform(p, blocks, cancel, begin, end, sent, switching=None, timing=None):
     count = 0
     voices = [None]*4
     try:
@@ -87,7 +91,16 @@ def perform(p, blocks, cancel, begin, end, sent, switching=None):
                 if cancel.is_set():
                     break
                 for command in writes:
+                    before = time.perf_counter_ns()
                     p.request(*command)
+                    elapsed = time.perf_counter_ns()-before
+                    if timing is not None:
+                        timing['maxRequestMs'] = max(timing['maxRequestMs'],elapsed/1e6)
+                        timing['requestsOver5ms'] += elapsed >= 5_000_000
+                        if elapsed >= 5_000_000:
+                            timing['lastSlow'] = dict(at=round((before-start)/1e9,4),
+                                                       voice=command[0],op=command[1],
+                                                       ms=round(elapsed/1e6,3))
                     count += 1
                 for ch, row in group.items():
                     voices[ch] = row

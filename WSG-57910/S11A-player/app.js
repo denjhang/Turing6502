@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id), el=tag=>document.createElement(tag);
-let waves=[], current='', path='', entries=[], list=[], state={}, cfg={wave:3,tail:0,decay:1,speed:1,volume:15,drums:false,calibrated:true};
+let waves=[], current='', path='', entries=[], list=[], state={}, cfg={wave:0,tail:-1,decay:1,speed:1,volume:15,drums:false,calibrated:true};
 let seeking=false, busy=false, reading=false, lastRead='', browseId=0, version=0;
 const time=x=>Math.floor(x/60).toString().padStart(2,'0')+':'+Math.floor(x%60).toString().padStart(2,'0');
 const hex=(v,n=2)=>v.toString(16).toUpperCase().padStart(n,'0');
@@ -111,7 +111,7 @@ const channels=['#62ebc0','#80baff','#ffc176','#cd9efa'].map((color,index)=>{
   return row=>{
     const packed=row?.[2]||0,vol=packed&15,w=vol?packed>>4:cfg.wave;
     const clock=state.cfg?.clockHz??cfg.clockHz;
-    const signature=[row?.[0],row?.[1],w,vol,clock,cfg.ymRom].join(',');
+    const signature=[row?.[0],row?.[1],w,vol,clock,cfg.ymRom,cfg.pianoRom].join(',');
     if(signature===previous)return;
     previous=signature;
     down?.classList.remove('down');down=vol?keys[row[0]]:null;down?.classList.add('down');
@@ -146,6 +146,9 @@ function render(s){
   state=s;
   const running=s.mode==='playing',loading=s.mode==='loading';
   $('clockHz').disabled=running||loading;
+  $('pianoPriority').disabled=running||loading||busy;
+  $('priorityLabel').title='Protect the top line and bass in dense piano chords. Pause to change.'+
+    (s.omitted!=null?' Last allocation: '+s.omitted+' of '+s.notes+' attacks omitted.':'');
   const clock=running||loading?s.cfg.clockHz:cfg.clockHz;
   if(+$('clockHz').value!==clock)displayClock(clock);
   $('device').textContent='FT232H · 26  '+s.device;
@@ -157,15 +160,28 @@ function render(s){
   $('play').disabled=loading||busy||!current;
   $('read').disabled=running||loading||reading||s.device!=='Connected';
   $('release').disabled=running||loading||reading||!s.linked;
-  $('session').textContent=s.linked?'USB session open':'USB released';
+  $('session').textContent=(s.linked?'USB session open':'USB released')+(s.silent?' · Silent test':'');
+  const timing=s.timing;
+  $('runtime').textContent=[s.backend,
+    timing?.mmcss?'MMCSS Pro Audio':null,
+    timing?.isolated?(running?'CPU isolation active':'Last run isolated'):null,
+    timing&&s.acks?'Max USB '+timing.maxRequestMs.toFixed(2)+' ms · ≥5 ms: '+timing.requestsOver5ms+
+      ' · Max event delay '+timing.maxLateMs.toFixed(2)+' ms':null
+  ].filter(Boolean).join(' · ');
+  if(s.silent)$('status').textContent=running?'Silent hardware test':'Silent test mode';
+  if($('error').textContent==='Connection lost. Restart the local player.')error('');
   $('seek').disabled=!s.duration||s.file!==current||loading;
   if(!seeking){
     $('elapsed').textContent=time(s.position)+' / '+time(s.duration);
     $('seek').max=s.duration||1;$('seek').value=s.position;
   }
-  const range=(a,b)=>a===b?String(a):a+'–'+b;
-  const v=s.velocity;
-  $('source').textContent=v?'Velocity '+range(v[0],v[1])+' → Peak '+range(v[2],v[3])+' · '+s.acks.toLocaleString()+' ACKs':'Auto velocity · 88 keys';
+  const stats=s.dynamics;
+  const trio=a=>a.map(x=>+x.toFixed(2)).join(' / ');
+  $('source').textContent=stats?'Velocity min / mean / max  '+trio(stats.raw)
+    +(stats.levels?' · Attack target '+trio(stats.levels):'')+' · '+s.acks.toLocaleString()+' ACKs':'Auto velocity · 88 keys';
+  $('songStats').textContent=stats?'Level after CC7 & CC11 (min / mean / max) · '+trio(stats.effective)
+    +' · '+stats.count.toLocaleString()+' attacks':'Load a song to preview its dynamics.';
+  $('songLevel').disabled=!stats;
   channels.forEach((show,i)=>show(s.voices[i]));
   readback(s.read);
   if(s.error)error(s.error);
@@ -197,6 +213,10 @@ $('clockHz').onchange=()=>{
   cfg.clockHz=+$('clockHz').value;
   patch();
 };
+$('pianoPriority').onchange=()=>{
+  if(!busy&&!running())cfg.pianoPriority=$('pianoPriority').checked;
+  patch();
+};
 $('play').onclick=()=>state.mode==='playing'?action('pause'):play(current,state.mode==='paused'?state.position:0);
 $('stop').onclick=()=>action('stop');
 $('seek').oninput=()=>{seeking=true;$('elapsed').textContent=time(+$('seek').value)+' / '+time(state.duration)};
@@ -214,51 +234,107 @@ $('read').onclick=async()=>{
 };
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 const standard=['Sine','Triangle','Rising saw','Falling saw','Square','Pulse 25%','Pulse 12.5%','Pulse 37.5%'];
-let modified=[],ymPaths=[];
-const ramp=()=>Array.from({length:32},(_,i)=>Math.round(15*(31-i)/31));
-const envelope=(mode='piano',args={})=>({mode,period:16.667,attack:20,decay:250,sustain:8,release:160,
-  bars:ramp(),waves:[-1,-1,-1,-1],ym:0,sus:false,...args});
-const instrument=(name,wave,env= envelope(),tail=-1)=>({instrument:name,wave,tail,env,volume:15,calibrated:true,decay:1});
-function factory(mod){
-  if(mod)return [
-    instrument('Grand Piano',3,envelope(),0),
-    instrument('Recorder',8,envelope('adsr',{attack:36,decay:120,sustain:13,release:90})),
-    instrument('Violin',9,envelope('adsr',{attack:85,decay:130,sustain:12,release:220})),
-    instrument('Guitar',10,envelope('adsr',{attack:0,decay:920,sustain:2,release:125})),
-    instrument('Pipe Organ',11,envelope('adsr',{attack:26,decay:100,sustain:15,release:140})),
-    instrument('Accordion',12,envelope('adsr',{attack:47,decay:140,sustain:12,release:145})),
-    instrument('Celesta',13,envelope('ym',{ym:0,sus:true})),
-    instrument('Electric Piano',14,envelope('adsr',{attack:0,decay:460,sustain:4,release:230})),
-    instrument('Oboe',15,envelope('adsr',{attack:40,decay:90,sustain:12,release:110})),
-    ...[['Strings',2,1],['Organ',5,3],['Clarinet',7,2],['Piano',3,0],['Harpsichord',6,0]]
-      .map(([name,wave,ym])=>instrument('YM2163 · '+name,wave,envelope('ym',{ym}))),
-    instrument('Flute',0,envelope('ym',{ym:1})),instrument('Music Box',1,envelope('ym',{ym:0})),
-    instrument('Chiptune Lead',4,envelope('ym',{ym:3}))
-  ];
-  const instruments=[
-    instrument('Grand Piano',3,envelope(),0),
-    instrument('Electric Piano',1,envelope('adsr',{attack:0,decay:370,sustain:3,release:210,waves:[-1,1,0,0]})),
-    instrument('Flute',0,envelope('adsr',{attack:65,decay:90,sustain:13,release:100})),
-    instrument('Violin',2,envelope('adsr',{attack:90,decay:180,sustain:11,release:200})),
-    instrument('Clarinet',4,envelope('ym',{ym:2})),
-    instrument('Pipe Organ',1,envelope('ym',{ym:3})),
-    instrument('Music Box',0,envelope('ym',{ym:0,sus:true})),
-    instrument('Harp',1,envelope('draw',{period:25}))];
-  return instruments;
+let ymPaths=[];
+const romKey=p=>p.pianoRom?'piano':p.ymRom?'ym':'standard';
+const romFlags=key=>({ymRom:key!=='standard',pianoRom:key==='piano'});
+const editorRom=()=>$('rom').value;
+const romTables=key=>key==='piano'?board.inst16v3:board.inst16;
+const stages=['Attack','Decay','Sustain','Release','Damp'];
+const order=[4,0,1,2,3],rates=['ar','dr','sl','rr'],flags=['eg','sus','ksr','am'];
+const colors=['#62ebc0','#80baff','#ffc176','#cd9efa','#fa968b'];
+const emptyDraw=()=>[[15],[15],[15],[0],[0]];
+// libvgm emu2413.c, melodic carrier only. WSG slots replace the FM operators.
+// Name, AR, DR, SL, RR, EG, Inst16 slot, Standard slot, KR, AM
+const carriers=[
+  ['Violin',          7, 8,1,7,true,  9,2],
+  ['Guitar',         15, 7,1,3,false,10,1],
+  ['Acoustic Piano', 12, 4,2,3,false, 3,1],
+  ['Flute',           6, 4,2,7,true,  8,0],
+  ['Clarinet',        7, 6,2,8,true,  7,4],
+  ['Oboe',            7, 1,1,8,true, 15,5],
+  ['Trumpet',         8, 1,0,7,true,  2,2],
+  ['Organ',           7, 0,0,7,true, 11,7],
+  ['Horn',            6, 5,1,7,true,  1,1],
+  ['Synthesizer',    15, 0,0,7,true,  4,4],
+  ['Harpsichord',    14,15,0,4,false, 6,6],
+  ['Vibraphone',     15, 8,1,2,false,13,0,false,true],
+  ['Synth Bass',     15, 5,4,2,false, 2,2,true],
+  ['Acoustic Bass',   9, 0,0,2,false,10,1],
+  ['Electric Guitar',14, 4,1,3,false,12,5]
+];
+const piano=2;
+function factory(key){
+  const mod=key!=='standard';
+  const make=(instrument,wave,env)=>({instrument,wave,tail:-1,volume:15,calibrated:true,decay:1,
+    env:{waves:Array(5).fill(-1),...env}});
+  const items=carriers.map(([name,ar,dr,sl,rr,eg,inst,standard,ksr=false,am=false])=>
+    make(name,mod?inst:standard,{mode:'adsr',period:16.667,...board.egInit,ar,dr,sl,rr,eg,ksr,am}));
+  // YM2163 St/Or/Cl/Pf/Hc. Sample the old E1/E3/E2/E0 shapes as editable
+  // relative bars. E0 needs a longer update to fit its tail in 32 bars.
+  if(mod){
+    const draw=(name,wave,attack,decay,hold,release,period=20)=>
+      make('YM2163 · '+name,wave,{mode:'draw',period,curves:[attack,decay,[hold],release,[0]]});
+    const pluck=(name,wave)=>draw(name,wave,[15],
+      Array.from({length:31},(_,i)=>Math.round(15*(i===0?2/3:(1260-40*(i+1))/2400))),
+      0,[15,10,5],40);
+    items.push(draw('Strings',2,[0,5,10,15],[15],15,[15,13,10,8,5,3]),
+      draw('Organ',5,[15],[15],15,[0]),
+      draw('Clarinet',7,[15],[13,10],8,[15,10,5]),
+      pluck('Piano',3),pluck('Harpsichord',6));
+    if(key==='piano'){
+      items[piano].wave=8;
+      items.find(p=>p.instrument==='Flute').wave=0;
+    }else{
+      // v2 has no dedicated acoustic slot. Keep the whole note in bank 0.
+      items[piano].env.waves=[-1,-1,1,1,-1];
+    }
+  }
+  items.push(make('Electric Piano',mod?14:0,{mode:'adsr',period:16.667,
+    ...board.egInit,ar:14,dr:6,sl:1,rr:2,eg:false}));
+  return items;
 }
-const stages=['Attack','Decay','Sustain','Release'],fields=['attack','decay','sustain','release'];
-const colors=['#62ebc0','#80baff','#ffc176','#cd9efa'];
-let banks={},selected=0,mode,bars,previewId=0,drag=null,rootName='',patchVersion=0;
-const bank=mod=>banks[mod?'ym':'standard'];
+// Replace only the former factory piano slots. Other edits and copies keep
+// their original indices except for the new EP before the custom patches.
+function upgradePianos(saved){
+  if(saved.pianoVersion===1)return;
+  for(const [key,items] of Object.entries(saved.banks)){
+    const ep=stock[key].length-1;
+    items[piano]=stock[key][piano];
+    if(key==='piano')items[ep]=stock[key][ep];
+    else{
+      items.splice(ep,0,stock[key][ep]);
+      if(romKey(saved.cfg)===key&&saved.selected>=ep)saved.selected++;
+    }
+  }
+}
+const storage='s11dr2-eg-v3';
+let curves,editing=0,previewTimer;
+let banks={},selected=piano,mode,previewId=0,drag=null,rootName='',patchVersion=0;
+const stock={};
 const running=()=>state.mode==='playing'||state.mode==='loading';
 function patch(){
   displayClock(cfg.clockHz);
-  waves=cfg.ymRom?modified:standard;
-  $('preset').replaceChildren(...bank(cfg.ymRom).map((p,i)=>new Option(p.instrument,i)));
+  $('pianoPriority').checked=cfg.pianoPriority!==false;
+  const key=romKey(cfg),tables=romTables(key);
+  waves=cfg.ymRom?tables.map(w=>w.name):standard;
+  ymPaths=tables.map(w=>w.levels.map((v,i)=>(i?'L':'M')+(40*i/31)+' '+(18-v*16/15)).join(' '));
+  const menu=$('preset');
+  menu.replaceChildren();
+  let group;
+  const ep=stock[key].length-1;
+  const order=[piano,ep,...banks[key].map((_,i)=>i).filter(i=>i!==piano&&i!==ep)];
+  order.forEach(i=>{
+    const p=banks[key][i];
+    const family=i===piano||i===ep?'Pianos':i>=stock[key].length?'Custom':i<carriers.length?'YM2413':'YM2163';
+    if(group?.label!==family){
+      group=el('optgroup');group.label=family;menu.append(group);
+    }
+    group.append(new Option(p.instrument,i));
+  });
   $('preset').value=String(selected);
-  $('hint').textContent=({adsr:'ADSR',ym:'YM2163 · E'+cfg.env.ym,piano:'Piano',draw:'Drawn'})[cfg.env.mode]+
-    '  ·  '+cfg.env.period+' ms  ·  Peak '+cfg.volume+'/15'+(cfg.ymRom?'  ·  Inst16 v2':'');
-  try{localStorage.setItem('s11dr2-instruments-v1',JSON.stringify({banks,selected,cfg,revision:2}))}catch{error('Cannot save instruments in this browser.')}
+  $('hint').textContent=(cfg.env.mode==='draw'?'Draw':'ADSR · YM2413')+
+    '  ·  '+cfg.env.period+' ms  ·  Peak '+cfg.volume+'/15'+(cfg.pianoRom?'  ·  Inst16 v3':cfg.ymRom?'  ·  Inst16 v2':'');
+  try{localStorage.setItem(storage,JSON.stringify({banks,selected,cfg,pianoVersion:1}))}catch{error('Cannot save instruments in this browser.')}
   channels.forEach((show,i)=>show(state.voices?.[i]));
 }
 async function apply(next,index){
@@ -270,114 +346,164 @@ async function apply(next,index){
 }
 $('preset').onchange=()=>{
   const i=+$('preset').value;
-  apply({...cfg,...bank(cfg.ymRom)[i]},i);
+  apply({...cfg,...banks[romKey(cfg)][i]},i);
 };
-for(const [i,k] of fields.entries()){
-  const row=el('div');
+for(let key=0;key<128;key++)$('key').add(new Option(name(key),key));
+$('key').value='60';
+for(const i of order){
+  const row=el('div'),title=stages[i],rate=rates[i]?.toUpperCase();
   row.className='stage';row.style.setProperty('--stage',colors[i]);
-  row.innerHTML='<b>'+stages[i]+'</b><label><input type="number" required id="env'+i+'" aria-label="'+stages[i]+'" min="0" max="'+(i===2?15:5000)+'">'+(i===2?'/ 15':'ms')+'</label><select id="stage'+i+'" aria-label="'+stages[i]+' waveform"></select>';
-  $('adsrPanel').append(row);
+  row.innerHTML='<button type="button" class="stageName" id="pick'+i+'">'+title+'</button>'+
+    '<div><label id="rate'+i+'">'+(rate?'<span>'+rate+'</span><input type="number" required id="env'+i+'" aria-label="'+rate+'" min="0" max="15">':'Fixed rate 12')+'</label>'+
+    '<label id="size'+i+'"><input id="len'+i+'" type="number" required min="1" max="32" aria-label="'+title+' bars"> bars</label></div>'+
+    '<select id="stage'+i+'" aria-label="'+title+' waveform"></select>';
+  $('stageRows').append(row);
+  $('pick'+i).onclick=()=>{editing=i;drawBars()};
+  $('len'+i).oninput=()=>{
+    editing=i;
+    const n=+$('len'+i).value;
+    if(!$('len'+i).checkValidity())return;
+    const row=curves[i];
+    while(row.length<n)row.push(row.at(-1));
+    row.length=n;
+    drawBars();
+  };
 }
-const isMod=()=>$('rom').selectedIndex===1;
 function waveMenus(values){
-  const names=isMod()?modified:standard;
-  ['wave','tail','stage0','stage1','stage2','stage3'].forEach((id,i)=>{
-    const menu=$(id),value=values?values[i]:menu.value;
+  const key=editorRom();
+  const names=key==='standard'?standard:romTables(key).map(w=>w.name);
+  ['wave',...stages.map((_,i)=>'stage'+i)].forEach((id,i)=>{
+    const menu=$(id);
     menu.replaceChildren(...names.map((name,n)=>new Option(n+' · '+name,n)));
-    if(i)menu.add(new Option(i===1?'Keep base wave':'Base wave',-1),0);
-    menu.value=value;
+    if(i)menu.add(new Option('Base wave',-1),0);
+    menu.value=values[i];
   });
-  $('romHelp').textContent=isMod()?'Requires Inst16 v2 in U4. Only slots 0, 1, 2 and 4 have measured curves. Crossing slots 7 / 8 changes phase direction.':'Match the installed U4. YM2163 envelopes work with either ROM. Stop playback to change ROM, speed or percussion.';
+  $('romHelp').textContent=key==='piano'?'Inst16 v3 · Acoustic Piano replaces Recorder in slot 8. Its volume curve is estimated.':
+    key==='ym'?'Inst16 v2 · All 16 slots measured with R5 = 10 kΩ. Crossing banks changes phase direction.':'Standard · Measured curves for slots 0, 1, 2 and 4 only.';
 }
 function readEnv(){
-  const e=envelope(mode,{period:+$('period').value,bars:bars.slice(),ym:$('ym').selectedIndex,sus:$('sus').checked});
-  fields.forEach((k,i)=>{e[k]=+$('env'+i).value;e.waves[i]=+$('stage'+i).value});
-  if(mode==='draw')e.release=+$('drawRelease').value;
+  const e={mode,period:+$('period').value,waves:stages.map((_,i)=>+$('stage'+i).value)};
+  if(mode==='draw')e.curves=curves.map(row=>row.slice());
+  else{
+    rates.forEach((k,i)=>e[k]=+$('env'+i).value);
+    flags.forEach(k=>e[k]=$(k).checked);
+    e.ksl=+$('ksl').value;e.vol=+$('vol').value;
+  }
   return e;
 }
 function setMode(next){
-  mode=next;
-  for(const btn of document.querySelectorAll('[data-mode]')){
-    const visible=btn.dataset.mode===mode;
-    btn.setAttribute('aria-pressed',visible);
-    const panel=$(btn.dataset.mode+'Panel');
-    panel.hidden=!visible;
-    for(const input of panel.querySelectorAll('input,select'))input.disabled=!visible;
+  mode=next;drag=null;
+  const draw=mode==='draw';
+  for(const btn of document.querySelectorAll('[data-mode]'))btn.setAttribute('aria-pressed',btn.dataset.mode===mode);
+  $('adsrPanel').hidden=draw;$('drawPanel').hidden=!draw;
+  for(const input of $('adsrPanel').querySelectorAll('input,select'))input.disabled=draw;
+  for(const i of order){
+    $('pick'+i).disabled=draw===false;
+    $('pick'+i).setAttribute('aria-pressed',draw&&editing===i);
+    $('rate'+i).hidden=draw;$('size'+i).hidden=!draw;
+    if(i<4)$('env'+i).disabled=draw;
+    $('len'+i).disabled=!draw;
   }
-  $('tailRow').hidden=mode==='adsr';
-  $('graph').classList.toggle('editable',mode==='draw');
-  $('help').textContent={
-    piano:'Natural decay from the first strike. The tail wave enters after 33–117 ms, depending on pitch and velocity.',
-    adsr:'Each stage can use a different wave. Zero-length stages are skipped. Release starts at the current level on key-up.',
-    draw:'Drag across 32 bars. Each bar lasts one update. The last level holds until key-up, then fades over the release time.',
-    ym:'YM2163 envelope model · SUS extends release to 1.2 s. With E0 it allows the natural decay to finish.'
-  }[mode];
+  $('units').textContent=draw?'Length':'Parameter';
+  if(draw)drawBars();
   preview();
 }
 function drawBars(index){
-  $('graph').innerHTML=bars.map((v,i)=>'<rect x="'+(i*16+1)+'" width="14" y="'+(158-v*10.4)+'" height="'+(2+v*10.4)+'" rx="2" fill="'+(i===index?'#ffc176':v?'#62ebc0':'#677684')+'"/>').join('');
-  $('scale').textContent=(index==null?'32 steps':'Step '+(index+1)+' · Level '+bars[index]+'/15')+'  ·  '+(32*+$('period').value).toFixed(1)+' ms';
+  for(const i of order)$('pick'+i).setAttribute('aria-pressed',editing===i);
+  const row=curves[editing],width=512/row.length;
+  $('bars').innerHTML=row.map((v,i)=>'<rect x="'+(i*width+1)+'" width="'+(width-2)+'" y="'+(118-v*7.8)+'" height="'+(2+v*7.8)+'" rx="2" fill="'+(i===index?'#fff':v?colors[editing]:'#677684')+'"/>').join('');
+  $('barLabel').textContent=stages[editing];
+  $('barValue').textContent=index==null?(row.length*+$('period').value).toFixed(1)+' ms':'Bar '+(index+1)+' · '+row[index]+'/15';
+  $('help').textContent='Pick a stage and drag its bars. One bar lasts one update. '+[
+    'Bars scale each note’s attack level.','Decay scales each note’s peak.','The last bar holds until key off.',
+    'Release scales the level at key off, then ends in silence.','Damp scales the previous level. A single zero starts the next attack immediately.'
+  ][editing];
 }
-async function preview(){
+function preview(){
+  clearTimeout(previewTimer);
   const id=++previewId;
-  for(const k of ['volume','speed','decay'])$(k).nextElementSibling.value=$(k).value+(k==='volume'?'/15':'×');
-  if(mode==='draw'){drawBars();return}
+  for(const k of ['volume','speed'])$(k).nextElementSibling.value=$(k).value+(k==='volume'?'/15':'×');
+  if(mode==='draw')drawBars();
   if(!$('patchForm').checkValidity())return;
-  const env=readEnv();
-  try{
-    const gate=mode==='adsr'?Math.max(600,env.attack+env.decay+150):600;
-    const data=await api('preview',{env,decay:+$('decay').value});
-    if(id!==previewId)return;
-    const end=Math.max(gate+50,data.at(-1)[0]),x=t=>512*t/end;
-    let svg='',last=158,area='M0 158';
-    data.forEach(([t,v],i)=>{
-      const stage=t>=gate?3:t<env.attack?0:t<env.attack+env.decay?1:2;
-      const color=mode==='adsr'?colors[stage]:t>=600?colors[3]:colors[0];
-      const y=158-154*Math.round(v*15)/15;
-      svg+='<path d="M'+x(t)+' '+last+' V'+y+' H'+x(data[i+1]?.[0]??end)+'" fill="none" stroke="'+color+'" stroke-width="2"/>';
-      area+=' H'+x(t)+' V'+y;
-      last=y;
-    });
-    $('graph').innerHTML='<path d="'+area+' H512 V160 H0 Z" fill="#62ebc018"/>'+svg+
-      '<path d="M'+x(gate)+' 0V160" stroke="#abbac9" stroke-dasharray="4 4"/>';
-    $('scale').textContent='Key off at '+gate+' ms  ·  '+Math.round(end)+' ms';
-  }catch(e){if(id===previewId)$('editStatus').textContent=e.message}
+  const env=readEnv(),gate=+$('gate').value,key=+$('key').value,retrigger=$('retrigger').checked;
+  if(mode==='adsr'){
+    $('help').textContent='Before board mapping: SL −'+(env.sl*3)+' dB · VOL −'+(env.vol*3)+' dB. '+
+      (env.eg?'Sustain holds. ':'Sustain falls at RR. ')+'Key off uses rate '+(env.sus?5:env.eg?env.rr:7)+
+      '. Update controls writes. Rates follow the YM2413 clock.';
+  }
+  previewTimer=setTimeout(async()=>{
+    try{
+      const curve={volume:+$('volume').value,wave:+$('wave').value,...romFlags(editorRom()),calibrated:$('calibrated').checked};
+      const data=await api('preview',{env,key,gate,retrigger,curve,position:$('songLevel').selectedIndex});
+      if(id!==previewId)return;
+      const end=Math.max(gate+50,data.at(-1)[0]),x=t=>512*t/end;
+      let svg='',last=158,area='M0 158',target='M0 158';
+      data.forEach(([t,v,stage,w,code,predicted],i)=>{
+        const y=158-154*(predicted??v),right=x(data[i+1]?.[0]??end);
+        svg+='<path d="M'+x(t)+' '+last+' V'+y+' H'+right+'" fill="none" stroke="'+colors[stage]+'" stroke-width="2"/>';
+        target+=' V'+(158-154*v)+' H'+right;
+        area+=' V'+y+' H'+right;
+        last=y;
+      });
+      $('graph').innerHTML='<path d="'+area+' H512 V160 H0 Z" fill="#62ebc018"/>'+svg+
+        '<path d="'+target+'" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="5 4"/>'+
+        '<path d="M'+x(gate)+' 0V160" stroke="#abbac9" stroke-dasharray="4 4"/>';
+      const stageMean=stage=>{
+        let duration=0,total=0;
+        data.forEach(([t,,s,,code],i)=>{
+          if(s!==stage||t>=gate)return;
+          const dt=Math.min(gate,data[i+1]?.[0]??gate)-t;
+          duration+=dt;total+=dt*code;
+        });
+        return duration?(total/duration).toFixed(1):'–';
+      };
+      $('scale').textContent=name(key)+' · Peak '+data.reduce((m,r)=>Math.max(m,r[4]),0)+'/15 · D avg '+stageMean(1)+' · S avg '+stageMean(2)+' · '+Math.round(end)+' ms';
+      $('editStatus').textContent='';
+    }catch(e){if(id===previewId)$('editStatus').textContent=e.message}
+  },55);
 }
 function paint(e){
-  const r=$('graph').getBoundingClientRect();
-  const i=Math.max(0,Math.min(31,Math.floor(32*(e.clientX-r.left)/r.width)));
+  const r=$('bars').getBoundingClientRect(),bars=curves[editing];
+  const i=Math.max(0,Math.min(bars.length-1,Math.floor(bars.length*(e.clientX-r.left)/r.width)));
   const v=Math.max(0,Math.min(15,Math.round(15*(r.bottom-e.clientY)/r.height)));
   if(drag&&i!==drag.i)for(let j=Math.min(i,drag.i);j<=Math.max(i,drag.i);j++)
     bars[j]=Math.round(drag.v+(v-drag.v)*(j-drag.i)/(i-drag.i));
   bars[i]=v;drag={i,v};drawBars(i);
 }
-$('graph').onpointerdown=e=>{
+$('bars').onpointerdown=e=>{
   if(mode!=='draw'||e.button!==0)return;
-  e.preventDefault();$('graph').setPointerCapture(e.pointerId);paint(e);
+  e.preventDefault();$('bars').setPointerCapture(e.pointerId);paint(e);
 };
-$('graph').onpointermove=e=>{if(drag)paint(e)};
-$('graph').onpointerup=e=>{if(drag)paint(e);drag=null};
-$('graph').onlostpointercapture=()=>{drag=null};
-$('clearBars').onclick=()=>{bars=Array(32).fill(0);drawBars()};
-$('resetBars').onclick=()=>{bars=ramp();drawBars()};
+$('bars').onpointermove=e=>{if(drag)paint(e)};
+$('bars').onpointerup=e=>{if(drag)paint(e);drag=null;preview()};
+$('bars').onlostpointercapture=()=>{if(drag){drag=null;preview()}};
+$('clearBars').onclick=()=>{curves[editing].fill(0);preview()};
+$('resetBars').onclick=()=>{
+  const row=curves[editing];
+  curves[editing]=row.map((_,i)=>Math.round(15*(editing===0?(i+1)/row.length:1-(i+1)/row.length)));
+  preview();
+};
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
 $('patchForm').oninput=e=>{if(e.target.id!=='instrument')preview()};
 $('rom').onchange=()=>{
-  const mod=isMod();
-  edit(mod===!!cfg.ymRom?cfg:{...cfg,ymRom:mod,...bank(mod)[0]});
+  const key=editorRom();
+  edit(key===romKey(cfg)?cfg:{...cfg,...romFlags(key),...banks[key][piano]});
 };
 function edit(p){
   $('editStatus').textContent='';
-  for(const k of ['instrument','volume','speed','decay'])$(k).value=p[k];
+  for(const k of ['instrument','volume','speed'])$(k).value=p[k];
   for(const k of ['calibrated','drums'])$(k).checked=p[k];
   for(const k of ['speed','drums','rom'])$(k).disabled=running();
-  $('rom').selectedIndex=+!!p.ymRom;
-  const e=p.env;
-  waveMenus([p.wave,p.tail,...e.waves]);
-  $('period').value=e.period;bars=e.bars.slice();$('drawRelease').value=e.release;
-  fields.forEach((k,i)=>$('env'+i).value=e[k]);
-  $('ym').selectedIndex=e.ym;$('sus').checked=e.sus;
-  const custom=!!p.ymRom===!!cfg.ymRom&&selected>=factory(p.ymRom).length;
+  $('rom').value=romKey(p);
+  const e={...board.egInit,...p.env};
+  waveMenus([p.wave,...e.waves]);
+  $('period').value=e.period;editing=0;
+  curves=e.curves?.map(r=>r.slice())??emptyDraw();
+  curves.forEach((row,i)=>$('len'+i).value=row.length);
+  rates.forEach((k,i)=>$('env'+i).value=e[k]);
+  flags.forEach(k=>$(k).checked=e[k]);
+  $('vol').value=e.vol;$('ksl').value=e.ksl;
+  const custom=romKey(p)===romKey(cfg)&&selected>=stock[romKey(p)].length;
   $('removePatch').hidden=!custom;
   $('removePatch').textContent='Delete';
   $('revert').textContent=custom?'Revert changes':'Reset preset';
@@ -385,16 +511,20 @@ function edit(p){
 }
 $('edit').onclick=()=>{edit(cfg);$('settings').showModal()};
 $('removePatch').onclick=()=>{
-  if(selected<factory(cfg.ymRom).length||isMod()!==!!cfg.ymRom)return;
+  const key=romKey(cfg);
+  if(selected<stock[key].length||editorRom()!==key)return;
   if($('removePatch').textContent==='Delete'){$('removePatch').textContent='Confirm delete';return}
-  bank(cfg.ymRom).splice(selected,1);
-  $('settings').close();apply({...cfg,...bank(cfg.ymRom)[0]},0);
+  banks[key].splice(selected,1);
+  $('settings').close();apply({...cfg,...banks[key][piano]},piano);
 };
-$('revert').onclick=()=>edit({...cfg,ymRom:isMod(),...factory(isMod())[isMod()===!!cfg.ymRom?selected:0]});
+$('revert').onclick=()=>{
+  const key=editorRom(),i=key===romKey(cfg)?selected:piano;
+  edit({...cfg,...romFlags(key),...stock[key][i]});
+};
 function save(copy){
   if(!$('patchForm').reportValidity())return;
-  const mod=isMod(),items=bank(mod);
-  let i=mod!==!!cfg.ymRom?0:selected;
+  const key=editorRom(),items=banks[key];
+  let i=key!==romKey(cfg)?piano:selected;
   let name=$('instrument').value.trim();
   if(copy||i<0){
     i=items.length;
@@ -402,45 +532,47 @@ function save(copy){
     for(let n=2;items.some(p=>p.instrument===name);n++)name=stem+' '+n;
   }
   if(items.some((p,j)=>i!==j&&p.instrument===name)){$('editStatus').textContent='Choose a unique name.';return}
-  if(running()&&(mod!==!!cfg.ymRom||+$('speed').value!==cfg.speed||$('drums').checked!==cfg.drums)){
+  if(running()&&(key!==romKey(cfg)||+$('speed').value!==cfg.speed||$('drums').checked!==cfg.drums)){
     $('editStatus').textContent='Stop to change playback settings.';return;
   }
-  const p={instrument:name,wave:+$('wave').value,tail:+$('tail').value,volume:+$('volume').value,
-    calibrated:$('calibrated').checked,decay:+$('decay').value,env:readEnv()};
+  const p={instrument:name,wave:+$('wave').value,tail:-1,volume:+$('volume').value,
+    calibrated:$('calibrated').checked,decay:1,env:readEnv()};
   items[i]=p;
   $('settings').close();
-  apply({...p,ymRom:mod,clockHz:cfg.clockHz,speed:+$('speed').value,drums:$('drums').checked},i);
+  apply({...p,...romFlags(key),clockHz:cfg.clockHz,pianoPriority:cfg.pianoPriority,
+    speed:+$('speed').value,drums:$('drums').checked},i);
 }
 $('patchForm').onsubmit=e=>{e.preventDefault();save(false)};
 $('copy').onclick=()=>save(true);
 async function init(){
-  board=await api('init');rootName=board.root;
+  board=await api('init');
+  if(!board.egInit)throw Error('Restart the player to load the current envelope engine.');
+  rootName=board.root;
   for(const clock of board.clocks)$('clockHz').add(new Option(clock/1e6+' MHz',clock));
-  modified=board.inst16.map(w=>w.name);
-  ymPaths=board.inst16.map(w=>w.levels.map((v,i)=>(i?'L':'M')+(40*i/31)+' '+(18-v*16/15)).join(' '));
-  banks={standard:factory(false),ym:factory(true)};
-  try{
-    const saved=JSON.parse(localStorage.getItem('s11dr2-instruments-v1'));
-    if(saved){banks=saved.banks;selected=saved.selected;cfg=saved.cfg;
-      if(saved.revision!==2){banks.ym=factory(true);if(cfg.ymRom)selected=0}
-    }
-    else{
-      const old=JSON.parse(localStorage.getItem('s11dr2-tone'));
-      if(old){
-        Object.assign(cfg,old);
-        if(old.wave!==3||old.tail!==0){
-          selected=banks.standard.length;
-          banks.standard.push({...instrument('Previous instrument',old.wave),tail:old.tail,volume:old.volume,decay:old.decay,calibrated:old.calibrated});
-        }else Object.assign(banks.standard[0],{volume:old.volume,decay:old.decay,calibrated:old.calibrated});
-      }
-    }
-  }catch{}
-  cfg={...cfg,...bank(cfg.ymRom)[selected]};
+  for(const key of ['standard','ym','piano']){
+    stock[key]=factory(key);
+    banks[key]=stock[key].slice();
+  }
   state=await api('state');
-  if(state.cfg&&state.mode!=='idle'){
-    Object.assign(cfg,state.cfg);
-    const i=bank(cfg.ymRom).findIndex(p=>p.instrument===cfg.instrument);
-    if(i>=0)selected=i;
+  try{
+    const saved=JSON.parse(localStorage.getItem(storage));
+    if(saved){
+      upgradePianos(saved);
+      Object.assign(banks,saved.banks);selected=saved.selected;cfg=saved.cfg;
+    }else{
+      const old=JSON.parse(localStorage.getItem('s11dr2-eg-v2'))?.cfg||
+        JSON.parse(localStorage.getItem('s11dr2-instruments-v1'))?.cfg||
+        JSON.parse(localStorage.getItem('s11dr2-tone'))||state.cfg||{};
+      for(const key of ['clockHz','speed','drums','ymRom','pianoRom'])if(key in old)cfg[key]=old[key];
+    }
+    localStorage.removeItem('s11dr2-eg-v2');
+    localStorage.removeItem('s11dr2-instruments-v1');
+    localStorage.removeItem('s11dr2-tone');
+  }catch{}
+  cfg={...cfg,...banks[romKey(cfg)][selected]};
+  if(state.cfg&&running()&&state.cfg.env?.waves?.length===5){
+    const i=banks[romKey(state.cfg)].findIndex(p=>p.instrument===state.cfg.instrument);
+    if(i>=0){selected=i;Object.assign(cfg,state.cfg)}
   }
   if(!board.clocks.includes(cfg.clockHz))cfg.clockHz=board.defaultClock;
   let previous='';

@@ -1,5 +1,7 @@
 # WSG 017 S11D R2 · S11A 少改线版
 
+**[Inst16 v3 Piano](YM2163/Inst16_v3/README.md)**　现用 U4 的槽 8 为原声钢琴，配套 [Windows 纯 C 播放器](../../S11A-player/README.md)。已装 v3 的板子更新播放器无需重新烧录。实物音量支路与原图的差异见[标定记录](../../board/20261224-S11D-R2-242k-R5-10k/测试过程与结果.md)。[实板静音传输报告](runs/20261225-playback/README.md)保留首次失败和修正后的记录。
+
 **[Inst16 v2 实板升级](YM2163/README.md)**　沿用本页接线，只换 U4，播放器的 U4 ROM 选择 Inst16 v2。下文的测试包和 ROM 目录保留 Standard 八波形版本，用于复核和回退。参见[切歌与延迟对照](runs/20261224-switch/README.md)。
 
 2026-12-24。立创外层工程沿用 WSG 017 S11B Async 4MHz。已覆盖旧 D 的两个在线图页，按页签、图框和文件名中的 R2 识别。实物基线为 S11A R2。[S11D R2 首轮实板静音测试](runs/README.md)已完成，连续性窗口符合预期，步长读回有偶发不符，已完成 [BWV 883 实板播放](runs/20261224-173205-playback.json)，操作者反馈流畅。未采集模拟输出。

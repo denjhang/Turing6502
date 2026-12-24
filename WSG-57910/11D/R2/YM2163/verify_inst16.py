@@ -10,12 +10,14 @@ import test_small_patch as sim
 from pitch_order import plan
 
 
-def verify():
+def verify(v3=False):
     if not __debug__:
         raise RuntimeError('Enable assertions')
-    data = (HERE/'U4_S11D_R2_Inst16_v2_SST39SF040.bin').read_bytes()
-    assert sha256(data).hexdigest() == (HERE/'SHA256SUMS.txt').read_text().split()[0]
-    tables = json.loads((HERE/'waves.json').read_text())
+    folder = HERE/'Inst16_v3' if v3 else HERE
+    digest, name = (folder/'SHA256SUMS.txt').read_text().split()
+    data = (folder/name).read_bytes()
+    assert sha256(data).hexdigest() == digest
+    tables = json.loads((folder/'waves.json').read_text())
     u4 = sim.compile_rom(4, data.__getitem__)
     b = sim.Model()
     seen = set()
@@ -42,4 +44,4 @@ def verify():
 
 
 if __name__=='__main__':
-    verify()
+    verify('--v3' in sys.argv)
