@@ -119,6 +119,11 @@ static bool parse_config(const cJSON *obj, const cJSON *env, bool editor, Config
         return fail(err,"Invalid waveform or volume");
     cfg->wave = wave->valueint;
     cfg->volume = volume->valueint;
+    const cJSON *lift=field(obj,"lift");
+    if(lift){
+        if(!integer(lift,0,3))return fail(err,"Attack lift must be 0, 1, 2 or 3");
+        cfg->lift=lift->valueint;
+    }
     if (!editor) {
         const cJSON *tail = field(obj,"tail"), *decay = field(obj,"decay"), *speed = field(obj,"speed");
         if (!integer(tail,-1,slots-1) || !number(decay,.25,3) || !number(speed,.5,2))
@@ -199,9 +204,8 @@ double peak_level(const Stats *stats, const double *sorted, const Config *cfg, d
     if (!stats || stats->count<=0) return peak;
     const double *v = stats->effective;
     if (vel>=v[2]) return peak;
-    /* Original score-relative strike. Apply a lift once, before the EG.
-       At Peak 15, codes 1..9 gain three steps, then taper to zero
-       extra gain at 15. Keep accents distinct instead of clipping them. */
+    /* Lift only the strike, with half of the remaining headroom as a
+       ceiling. At zero keep even the original rounding at code boundaries. */
     double q=0;
     if (vel>v[0]) {
         double span = vel<v[1] ? v[1]-v[0] : v[2]-v[1];
@@ -212,8 +216,9 @@ double peak_level(const Stats *stats, const double *sorted, const Config *cfg, d
                    (2.0*stats->count);
         q=.9*rank+.1*linear;
     }
+    if(!cfg->lift)return 1.0/15+q*(peak-1.0/15);
     double strike=1+q*(cfg->volume-1);
-    double lift=fmin(3*peak,.5*(cfg->volume-strike));
+    double lift=fmin(cfg->lift*peak,.5*(cfg->volume-strike));
     return (strike+lift)/15;
 }
 

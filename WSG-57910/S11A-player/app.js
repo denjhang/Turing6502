@@ -177,8 +177,9 @@ function render(s){
   }
   const stats=s.dynamics;
   const trio=a=>a.map(x=>+x.toFixed(2)).join(' / ');
+  const targets=stats?.levelsByLift?.[cfg.lift]??stats?.levels;
   $('source').textContent=stats?'Velocity min / mean / max  '+trio(stats.raw)
-    +(stats.levels?' · Attack target '+trio(stats.levels):'')+' · '+s.acks.toLocaleString()+' ACKs':'Auto velocity · 88 keys';
+    +(targets?' · Attack target '+trio(targets):'')+' · '+s.acks.toLocaleString()+' ACKs':'Auto velocity · 88 keys';
   $('songStats').textContent=stats?'Level after CC7 & CC11 (min / mean / max) · '+trio(stats.effective)
     +' · '+stats.count.toLocaleString()+' attacks':'Load a song to preview its dynamics.';
   $('songLevel').disabled=!stats;
@@ -313,6 +314,9 @@ let banks={},selected=piano,mode,previewId=0,drag=null,rootName='',patchVersion=
 const stock={};
 const running=()=>state.mode==='playing'||state.mode==='loading';
 function patch(){
+  cfg.lift??=0;
+  $('lift').value=cfg.lift;
+  $('liftValue').value=cfg.lift?'+'+cfg.lift:'0';
   displayClock(cfg.clockHz);
   $('pianoPriority').checked=cfg.pianoPriority!==false;
   const key=romKey(cfg),tables=romTables(key);
@@ -337,13 +341,21 @@ function patch(){
   try{localStorage.setItem(storage,JSON.stringify({banks,selected,cfg,pianoVersion:1}))}catch{error('Cannot save instruments in this browser.')}
   channels.forEach((show,i)=>show(state.voices?.[i]));
 }
+let sendPatch=Promise.resolve();
 async function apply(next,index){
   const id=++patchVersion;
   cfg=next;selected=index;patch();error('');
   if(!running()&&!busy)return;
-  try{await api('instrument',{cfg:next})}
+  try{
+    sendPatch=sendPatch.catch(()=>{}).then(()=>id===patchVersion?api('instrument',{cfg:next}):undefined);
+    await sendPatch;
+  }
   catch(e){if(id===patchVersion)error(e.message)}
 }
+$('lift').oninput=()=>{
+  apply({...cfg,lift:+$('lift').value},selected);
+  render(state);
+};
 $('preset').onchange=()=>{
   const i=+$('preset').value;
   apply({...cfg,...banks[romKey(cfg)][i]},i);
@@ -433,7 +445,7 @@ function preview(){
   }
   previewTimer=setTimeout(async()=>{
     try{
-      const curve={volume:+$('volume').value,wave:+$('wave').value,...romFlags(editorRom()),calibrated:$('calibrated').checked};
+      const curve={volume:+$('volume').value,lift:cfg.lift,wave:+$('wave').value,...romFlags(editorRom()),calibrated:$('calibrated').checked};
       const data=await api('preview',{env,key,gate,retrigger,curve,position:$('songLevel').selectedIndex});
       if(id!==previewId)return;
       const end=Math.max(gate+50,data.at(-1)[0]),x=t=>512*t/end;
@@ -539,7 +551,7 @@ function save(copy){
     calibrated:$('calibrated').checked,decay:1,env:readEnv()};
   items[i]=p;
   $('settings').close();
-  apply({...p,...romFlags(key),clockHz:cfg.clockHz,pianoPriority:cfg.pianoPriority,
+  apply({...p,...romFlags(key),clockHz:cfg.clockHz,pianoPriority:cfg.pianoPriority,lift:cfg.lift,
     speed:+$('speed').value,drums:$('drums').checked},i);
 }
 $('patchForm').onsubmit=e=>{e.preventDefault();save(false)};

@@ -14,7 +14,7 @@ cJSON *read_json(const wchar_t *path) {
 }
 
 static Config piano(void){
-    return (Config){.volume=15,.clockHz=4000000,.speed=1,.pianoPriority=true,
+    return (Config){.volume=15,.lift=3,.clockHz=4000000,.speed=1,.pianoPriority=true,
         .pianoRom=true,.ymRom=true,.calibrated=true,.wave=8,
         .env={.ar=12,.dr=4,.sl=2,.rr=3,.period=16.667,.waves={-1,-1,-1,-1,-1}}};
 }
@@ -71,6 +71,21 @@ int wmain(int argc,wchar_t **argv){
     }
     Stats stats={.count=5,.effective={26,60,95},.meanRank=.6};
     double levels[]={26,42,49,88,95};
+    for(int lift=0;lift<=3;lift++){
+        cfg.lift=lift;
+        assert(fabs(peak_level(&stats,levels,&cfg,26)*15-(1+lift))<1e-6);
+        assert(fabs(peak_level(&stats,levels,&cfg,60)*15-fmin(9.26+lift,12.13))<1e-6);
+        assert(peak_level(&stats,levels,&cfg,95)==1);
+        assert(peak_level(&stats,levels,&cfg,0)==0);
+        cJSON *input=cJSON_Parse("{\"wave\":8,\"pianoRom\":true,\"volume\":15,\"speed\":1,\"tail\":-1,\"decay\":1}");
+        Config parsed;
+        assert(config_parse(input,&parsed,err) && parsed.lift==0);
+        cJSON *val=cJSON_AddNumberToObject(input,"lift",lift);
+        assert(config_parse(input,&parsed,err) && parsed.lift==lift);
+        cJSON_SetNumberValue(val,4);
+        assert(!config_parse(input,&parsed,err));
+        cJSON_Delete(input);
+    }
     assert(fabs(peak_level(&stats,levels,&cfg,60)*15-12.13)<1e-6);
     double cases[][5]={{1,1,1,1,127},{1,127,127,127,127},{89,89,90,91,91},
                         {67,67,67,67,67},{1,2,3,4,5},{123,124,125,126,127}};

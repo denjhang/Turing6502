@@ -148,9 +148,15 @@ static cJSON *dynamics_info(const Display *s){
     num(r,"meanRank",a->meanRank);
     num(r,"muted",a->muted);
     num(r,"count",a->count);
-    double levels[3];
-    for(int i=0;i<3;i++)levels[i]=15*peak_level(a,NULL,&s->current,a->effective[i]);
-    add(r,"levels",cJSON_CreateDoubleArray(levels,3));
+    /* Also expose the stopped track's targets without opening the bridge. */
+    cJSON *options=cJSON_AddArrayToObject(r,"levelsByLift");
+    Config cfg=s->current;
+    for(cfg.lift=0;cfg.lift<=3;cfg.lift++){
+        double levels[3];
+        for(int i=0;i<3;i++)levels[i]=15*peak_level(a,NULL,&cfg,a->effective[i]);
+        cJSON_AddItemToArray(options,cJSON_CreateDoubleArray(levels,3));
+        if(cfg.lift==s->current.lift)add(r,"levels",cJSON_CreateDoubleArray(levels,3));
+    }
     return r;
 }
 static cJSON *status(void){

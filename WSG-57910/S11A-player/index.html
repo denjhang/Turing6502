@@ -32,7 +32,10 @@
 <input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="Playback position" disabled>
 </div>
 <div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit">Edit instrument</button>
+<div class="line performance">
 <label id="priorityLabel" title="Protect the top line and bass in dense piano chords. Pause to change."><input type="checkbox" id="pianoPriority" checked> Piano priority</label>
+<label class="lift" title="Raise note attacks by up to three steps. Zero restores the original dynamics.">Lift <input type="range" id="lift" aria-label="Attack lift" min="0" max="3" step="1" value="0"><output id="liftValue" for="lift">0</output></label>
+</div>
 <span class="spacer"></span><span id="hint"></span></div>
 </div>
 <div id="error" role="alert" hidden></div>

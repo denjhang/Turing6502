@@ -55,6 +55,11 @@ input[type=range]{accent-color:var(--mint);flex:1;width:80px;cursor:pointer}
 #seek{margin-left:10px;height:14px}
 .patch{flex-wrap:wrap;font-size:13px;border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
 .patch select{padding:5px 9px}
+.performance{gap:16px;white-space:nowrap}
+.lift{gap:6px}
+#lift{width:86px;flex:none;margin:0}
+#liftValue{min-width:2ch;color:var(--mint);font:600 13px Consolas,monospace}
+@media(max-width:1240px){#hint{display:none}}
 .monitor{margin:13px 2px 9px}
 #voices{display:grid;grid-template-rows:repeat(4,minmax(96px,1fr));flex:1;gap:9px}
 article{padding:9px 14px 11px;display:flex;flex-direction:column;gap:8px}

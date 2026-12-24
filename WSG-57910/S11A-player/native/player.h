@@ -25,7 +25,7 @@ typedef struct {
     int waves[5],curves[5][32],lengths[5];
 } Env;
 typedef struct {
-    int clockHz,wave,tail,volume;
+    int clockHz,wave,tail,volume,lift;
     double decay,speed;
     bool drums,pianoPriority,calibrated,ymRom,pianoRom;
     Env env;
