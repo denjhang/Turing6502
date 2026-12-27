@@ -2,7 +2,9 @@
 
 ## [WSG 实板版本与下载](docs/WSG实板发布/README.md)
 
-最新实板为 [018 S11D R3c 六声部实验版](docs/WSG实板发布/s11d-r3c/README.md) · [Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-hardware.zip)。4 MHz，每声部 15.873 kHz。已实板试听，仍有错音和高频噪音。
+最新实板为 [018 S11D R4a 五通道](docs/WSG实板发布/s11d-r4a/README.md) · [Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r4a/wsg-board-s11d-r4a-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r4a/wsg-board-s11d-r4a-hardware.zip)。4 MHz，每声部 19.048 kHz。五路独奏、合奏、静音与恢复已实测，零音量时固定波点为 8，保留相位累加。长时间稳定性待验证。
+
+六声部对照 [018 S11D R3c 实验版](docs/WSG实板发布/s11d-r3c/README.md) · [Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-hardware.zip)。4 MHz，每声部 15.873 kHz。已实板试听，仍有错音和高频噪音。
 
 四声部对照 [017 S11D R2 Inst16 v3 Piano](docs/WSG实板发布/s11d-r2-inst16-v3/README.md) · [Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-hardware.zip)。纯 C 播放器支持 0～+3 起音调整，保留原钢琴包络。已装 v3 无需重烧。
 

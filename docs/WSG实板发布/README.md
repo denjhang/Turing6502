@@ -1,16 +1,16 @@
 # WSG 面包板实测版本与下载
 
-最新实板为 [018 S11D R3c 六声部实验版](s11d-r3c/README.md)，仍有音高错误和高频噪音。四声部对照见 [017 S11D R2 Inst16 v3 Piano](s11d-r2-inst16-v3/README.md)。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
+最新实板为 [018 S11D R4a 五通道](s11d-r4a/README.md)，4 MHz，每声部 19.048 kHz。对照版有 [018 S11D R3c 六声部](s11d-r3c/README.md)和 [017 S11D R2 Inst16 v3 Piano 四声部](s11d-r2-inst16-v3/README.md)。先用版本号定位实物，再看该行的驱动和网表。7、9、11 为历史路线名。早期统计把已有模拟后级另计，后期则把板上模拟 IC 计入，FT232H、时基和采集卡单列。
 
 - **2、3、4、5 片** 分别从 003 或 007、008、009、011 开始。要复现标准波表的 5 片板，选择 012B。001 为单 SRAM 起点，002 为未确认有效测试音的对照。
 - **7 片** 先有 015D 系列 R-2R 波形与 4066 音量，后来改为 S7 加权电阻与硬件写回。二者的 U2 接线和驱动不同。S7B 的图中另计一个缓冲器。
-- **9 片路线** 的实板是 S9C，含模拟合计 10 片。**11 片路线** 包括 S11A 和异步版 S11D R2、R3c，含模拟各计 12 片。不同版本的 ROM 和控制协议不可交换。主机改参时暂停扫描的缺陷仍保留在 S11A。
+- **9 片路线** 的实板是 S9C，含模拟合计 10 片。**11 片路线** 包括 S11A 和异步版 S11D R2、R3c、R4a，含模拟各计 12 片。按版本配套使用 ROM 和播放器。主机改参时暂停扫描的缺陷仍保留在 S11A。
 - 只收录有实物记录的接线和固件组合。相同板子连续复测放在同一个发布包，保留无声、削顶、读回失败等结果。实验编号与工程名分列，不能根据片数或在线页标题选择镜像。
 - 点击版本号看归档和附件，点硬件包可直接下载。将同一版的 recordings 附件与硬件包解压到同一位置可回填录音。Git 仓库保存图纸、网表、驱动、ROM 和主要记录，体积大的录音和原始数据以 Release 附件为准。外部 MIDI 不随包分发。
 - 只烧硬件包根目录 ROM 下按位号命名的文件。各版文件均为 512 KiB 的 SST39SF040 镜像，不适用于直接截断烧入 010。原始数据里的 BIN、旧参考表和 ROM-TEST 只用于复核。用编程器按实物选型并回读校验。
 - [按位号下载 ROM](ROM.md) · [ROM 指纹](rom.csv) · [全部附件及校验值](assets.csv) · [离线检查下载包](verify.py) · [FT232H 开关与 GPIO 记录](../ram-pc/microstore-05/00/WSG-GPIO/README.md)
 
-目前 29 个发布标签共 46 个附件。用 Python 3 执行 `python verify.py 下载目录` 可逐项离线检查，追加 `--all` 要求所有 46 个附件齐全。
+目前 30 个发布标签共 48 个附件。用 Python 3 执行 `python verify.py 下载目录` 可逐项离线检查，追加 `--all` 要求所有 48 个附件齐全。
 
 本页文件与校验均来自归档，不新增实测。每轮结论只适用于当时的接线与程序，不能当作整板验收。重演时请在短路径解压，先关后级，核实接线与设备号。历史脚本可能在启动后直接访问硬件、覆写 SRAM 或发声。
 
@@ -45,6 +45,7 @@
 |[S11D R2 Inst16 v2](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r2-inst16-v2)|017 仅换 U4 · 4 MHz|[20261224](s11d-r2-inst16-v2/README.md)|[硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v2/wsg-board-s11d-r2-inst16-v2-hardware.zip) · [SHA256](s11d-r2-inst16-v2/SHA256SUMS)|16 槽逐一回读及采集。两轮切换乐器共 2,776 次 ACK，复音录音有削顶。|
 |[S11D R2 Inst16 v3 Piano](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r2-inst16-v3)|017 仅换 U4 · 4 MHz|[20261225](s11d-r2-inst16-v3/README.md)|[Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r2-inst16-v3/wsg-board-s11d-r2-inst16-v3-hardware.zip) · [SHA256](s11d-r2-inst16-v3/SHA256SUMS)|纯 C 播放器、原声钢琴槽 8、起音提升 0～3 档。数字传输与包络分开验证。|
 |[S11D R3c 六声部](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r3c)|018 R3c · 4 MHz|[20261228](s11d-r3c/README.md)|[Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r3c/wsg-board-s11d-r3c-hardware.zip) · [SHA256](s11d-r3c/SHA256SUMS)|六路试听，稳定性有改善。保持复测发现 CH0 步长读值异常，仍有错音及高频噪音。|
+|[S11D R4a 五通道](https://github.com/denjhang/Turing6502/releases/tag/wsg-board-s11d-r4a)|018 R4a · 4 MHz|[20261228](s11d-r4a/README.md)|[Windows x64 播放器](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r4a/wsg-board-s11d-r4a-player-win64.zip) · [完整硬件包](https://github.com/denjhang/Turing6502/releases/download/wsg-board-s11d-r4a/wsg-board-s11d-r4a-hardware.zip) · [SHA256](s11d-r4a/SHA256SUMS)|U4-30 接 DQ7。零音量时固定波点，实板短测未再检出明显的随音高变化的残音。73 组双读一致，长时间稳定性待验证。|
 
 ## 容易混淆的实验
 
@@ -52,6 +53,7 @@
 - 015C 先测试双 DAC 后的 4066 跟踪保持，015B 后测单 DAC 与 4066 加权音量。015D 改用纯电阻波形 DAC，三者信号用途不同。
 - 名称带 derived 的网表由历史网表和实际改线说明整理，原页注释可能与实际跳线不同。005～007 的旧第 03 页仅供数字区参考。014Q、015C 的同步线按随包说明复核。
 - S9、S9B、S10B 和 S11B 没有独立实板验收资料，不设发布标签。此处只列本轮补发，保留原有 WSG10 历史发布。
+- R4 和 R4a 都是五通道。R4 的 U4-30 在 GROUP 上，R4a 改接 DQ7 并更换 U4、U6 两片镜像。R4 的零音量残音对照收在 R4a 的[调试记录](../../WSG-57910/11D/R4-five/runs/README.md)中。
 
 
 ## 拆分模块之前的整板排障
