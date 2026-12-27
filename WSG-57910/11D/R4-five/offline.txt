@@ -1,0 +1,10 @@
+U10 vs independent R2 decode: 524288 addresses, CH2 -> CH3 and CH4 -> CH0
+Idle startup: 65536 U9/U12 states, <= 212 ticks
+U6 all 524288 addresses checked, 88 piano notes, 5 complete digit alphabets
+3+2 bank order, 30 SRAM addresses, 500 phase and U5 slots every 42 ticks, 21000 random idle ticks
+14 reserved addresses: no ACK and no pitch or tone update
+5 x 210 REQ offsets, 88 keys per channel, no other pitch change. ACK rise/fall max ticks: 210 210
+400 digit writes, 5 distinct tones, 140 serial bits read; digital model only
+5 x 128 OP6 codes incl. 118 and no-change holes, per-voice zero step by five digit writes OK
+e419ceb9530057c5a73f84427803bc6d8c15881b6c55ac7496b2f3cc77fc9018  U6_R4_5CH_4MHz_Inst16v3_OFFLINE_SST39SF040.bin
+903ad133b80fa1e522df1112085fde0de16c8597a9dfc9b2fcc91a3f858c083d  U10_R4_5CH_4MHz_Inst16v3_OFFLINE_SST39SF040.bin

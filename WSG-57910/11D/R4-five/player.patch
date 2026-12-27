@@ -1,0 +1,388 @@
+--- a/native/player.h
++++ b/native/player.h
+@@ -11,7 +11,7 @@
+ #include <string.h>
+ #include "cJSON.h"
+
+-enum { MAX_LIFT = 5, VOICES = 6, FRAME_TICKS = 42 * VOICES, WORK_BYTES = 6 * VOICES };
++enum { MAX_LIFT = 5, VOICES = 5, FRAME_TICKS = 42 * VOICES, WORK_BYTES = 6 * VOICES };
+
+ typedef struct { double start,off; int key; double vel; } Note;
+ typedef struct { Note *note; int count; } Lane;
+--- a/native/bus.h
++++ b/native/bus.h
+@@ -46,7 +46,8 @@
+     if((unsigned)ch>=VOICES||(unsigned)op>7||(unsigned)v>127)return -1;
+     static const int group[2][8]={{2,3,4,-1,-1,0,1,-1},{-1,-1,-1,2,3,0,1,4}};
+     int g=group[v>>6][op];
+-    if(g<0 || (op==7 && v<120) || (op==6 && (v<64?v>45:v>117)))return -1;
++    if(g<0 || (op==7 && v<120) || (op==6 && (v<64?v>45:v>118)))return -1;
++    // D0..4 retain the six-address stride. CH5 never acknowledges.
+     return 6*g+ch+((v&64)>>1);
+ }
+ int pitch_plan(int old,int target,Cmd result[5]);
+--- a/native/bus.c
++++ b/native/bus.c
+@@ -136,7 +136,7 @@
+        FT_GetLatencyTimer(dev,&latency)||FT_SetLatencyTimer(dev,2))goto error;
+     changed_latency=true;
+     b->linked=true;
+-    // Drain the idle write before timing the guard. R3c has no U14.
++    // Drain the idle write before timing the guard. R4a keeps the R3c host pinout.
+     // Keep CS# high while stale command/ACK states clear. Only on open.
+     if(!send_sampled(b,idle,sizeof(idle))||ack(b,false)<0)goto error;
+     Sleep(2);
+@@ -152,7 +152,7 @@
+     if(b->fault)return -1;
+     int addr=r3_address(ch,op,v);
+     if(addr<0){
+-        fail(b,"Invalid S11D R3 request");
++        fail(b,"Invalid S11D R4a request");
+         return -1;
+     }
+     if(b->silent&&op==5)v&=112;
+@@ -160,7 +160,7 @@
+     if(b->offline){
+         int *m=b->memory[ch];
+         if((v&63)>=56&&op!=5)return (m[op==7?5:op]>>(v&7))&1;
+-        if(op==5)m[5]=v;
++        if(op==5)m[5]=v|((v&15)?128:0);
+         else{
+             int old=0;
+             for(int j=0;j<5;j++)old|=(m[j]>>4)<<(j*4);
+@@ -238,7 +238,7 @@
+     for(int ch=0;ch<VOICES;ch++)if(byte_at(b,ch,5)!=0)return fail(b,"Mute readback failed");
+     if(b->silent||b->offline){
+         // An all-zero result alone cannot detect stuck-low RDATA.
+-        const int words[]={0x12345,0x10000,0x04bb2,0xfffff,0x65321,0x321de};
++        const int words[]={0x12345,0x10000,0x04bb2,0xfffff,0x65321};
+         for(int ch=0;ch<VOICES;ch++){
+             Cmd cmd[5];
+             int count=pitch_plan(0,words[ch],cmd);
+@@ -256,7 +256,7 @@
+             if(b->fault)return false;
+         }
+         if(!mute(b))return false;
+-        if(!same)return fail(b,"R3 pitch / wave self-check mismatch");
++        if(!same)return fail(b,"R4a pitch / wave self-check mismatch");
+     }
+     return true;
+ }
+@@ -293,7 +293,8 @@
+             stable&=raw[0][j]==v;
+         }
+         if(verify&&(k||t||!same))fail(b,"Final silent readback mismatch");
+-        int values[]={k,phase,t>>4,t&15};
++        // R4a stores the gate in bit 7. The wave bank still comes from K19.
++        int values[]={k,phase,(t>>4)&7,t&15};
+         cJSON *row=cJSON_CreateIntArray(values,4);
+         if(k||!stable)cJSON_ReplaceItemInArray(row,1,cJSON_CreateNull());
+         cJSON_AddItemToArray(rows,row);
+--- a/native/pitch.c
++++ b/native/pitch.c
+@@ -1,5 +1,5 @@
+ #include "bus.h"
+-#include "r3_codes.h"
++#include "r4_codes.h"
+
+ // U6 bank 0 selects digits 0..2. Bank 1 selects digits 3..4.
+ static int digits[5][16];
+--- a/native/player.c
++++ b/native/player.c
+@@ -181,7 +181,7 @@
+     s.read=duplicate(ui.read);
+     ReleaseSRWLockShared(&display);
+     cJSON *obj=cJSON_CreateObject();
+-    str(obj,"board","S11D R3c");str(obj,"backend","C / Win32 / D2XX");
++    str(obj,"board","S11D R4a 5CH 4 MHz");str(obj,"backend","C / Win32 / D2XX");
+     str(obj,"mode",s.mode);str(obj,"device",s.connected?"Connected":"Disconnected");
+     flag(obj,"linked",s.linked);flag(obj,"silent",bus.silent||bus.offline);
+     flag(obj,"isolationRequested",isolate);
+@@ -318,7 +318,7 @@
+     else{
+         const cJSON *p=field(body,"clockHz");
+         double hz=p?cJSON_GetNumberValue(p):4000000;
+-        if(hz!=4000000&&hz!=5000000&&hz!=6000000)return error_text(err,"Invalid clock");
++        if(hz!=4000000)return error_text(err,"Invalid clock");
+         if(bridge_open(&bus))read=snapshot(&bus,(int)hz,"Manual",false);
+         if(!read){error_text(err,bus.error);bridge_close(&bus);}
+     }
+--- a/native/http.c
++++ b/native/http.c
+@@ -10,9 +10,9 @@
+
+ #define PLAYER_HOST "127.0.0.1:18308"
+ #define PLAYER_URL "http://" PLAYER_HOST
+-#define IDENTITY "WSG-S11D-R3-Player"
+-#define STOP_EVENT L"Local\\WSG-S11D-R3-18308-Stop"
+-#define CLOSED_EVENT L"Local\\WSG-S11D-R3-18308-Closed"
++#define IDENTITY "WSG-S11D-R4-Player"
++#define STOP_EVENT L"Local\\WSG-S11D-R4-18308-Stop"
++#define CLOSED_EVENT L"Local\\WSG-S11D-R4-18308-Closed"
+ enum { PATH_CAP=32768, MAX_CLIENTS=12, MAX_HEADER=16384, MAX_BODY=16384 };
+ static wchar_t library[PATH_CAP];
+ static char *init_text;
+@@ -130,7 +130,7 @@
+     cJSON *obj=cJSON_Parse("{\"eg\":\"emu2413\",\"egInit\":{"
+         "\"ar\":15,\"dr\":0,\"sl\":0,\"rr\":15,\"eg\":true,\"sus\":false,"
+         "\"ksr\":false,\"ksl\":0,\"am\":false,\"vol\":0},"
+-        "\"clocks\":[4000000,5000000,6000000],\"defaultClock\":4000000,"
++        "\"clocks\":[4000000],\"defaultClock\":4000000,"
+         "\"phaseMod\":1048576,"
+         "\"waves\":[\"Sine\",\"Triangle\",\"Saw up\",\"Saw down\","
+         "\"Square\",\"Pulse 25%\",\"Pulse 12.5%\",\"Pulse 37.5%\"]}");
+@@ -280,7 +280,7 @@
+     }else if(!strcmp(path,"/"))return asset(s,keep,"index.html","text/html");
+     else if(!strcmp(path,"/app.js"))return asset(s,keep,"app.js","text/javascript");
+     else if(!strcmp(path,"/style.css"))return asset(s,keep,"style.css","text/css");
+-    else if(!strcmp(path,"/S11D-R3-frequency.csv"))return asset(s,keep,"S11D-R3-frequency.csv","text/csv");
++    else if(!strcmp(path,"/S11D-R4a-frequency.csv"))return asset(s,keep,"S11D-R4a-frequency.csv","text/csv");
+     else if(!strcmp(path,"/instance"))return reply(s,keep,200,"text/plain",IDENTITY);
+     else if(!strcmp(path,"/init"))return reply(s,keep,200,mime,init_text);
+     else if(!strcmp(path,"/state"))result=player_request(path,NULL,err);
+--- a/native/envelope.c
++++ b/native/envelope.c
+@@ -1,4 +1,4 @@
+-/* S11D R3 carrier envelope, velocity distribution and final 4-bit board mapping.
++/* S11D R4a carrier envelope, velocity distribution and final 4-bit board mapping.
+    The editor and the live scheduler use the same envelope and calibration. */
+ #include "player.h"
+ #include <limits.h>
+@@ -94,8 +94,8 @@
+     *cfg = (Config){.clockHz=4000000,.tail=-1,.decay=1,.speed=1};
+     const cJSON *clock = field(obj,"clockHz"), *name = field(obj,"instrument");
+     if (clock) {
+-        if (!integer(clock,4000000,6000000) || clock->valueint%1000000)
+-            return fail(err,"Select a 4, 5 or 6 MHz board clock");
++        if (!integer(clock,4000000,4000000))
++            return fail(err,"This board requires a 4 MHz clock");
+         cfg->clockHz = clock->valueint;
+     }
+     if (name) {
+--- a/native/engine.c
++++ b/native/engine.c
+@@ -19,7 +19,7 @@
+                        &t->song,&v->after,&v->events,t->error);
+ }
+ static bool refresh(Track *t,Voice *voices,Events *tmp,double pos,bool seek){
+-    // Seek once before arming the clock. A live edit only replaces the six
++    // Seek once before arming the clock. A live edit only replaces the five
+     // current envelopes. Completed notes do not restart.
+     double finish=0,sw=pos;
+     for(int ch=0;ch<VOICES;ch++){
+--- a/native/midi.c
++++ b/native/midi.c
+@@ -1,4 +1,4 @@
+-/* SMF 0/1 reader and six-lane allocator. File time stays in seconds through
++/* SMF 0/1 reader and five-lane allocator. File time stays in seconds through
+    chord selection. Only the exported lanes use speed-adjusted milliseconds. */
+ #include "player.h"
+ #include <math.h>
+--- a/native/test_driver.c
++++ b/native/test_driver.c
+@@ -17,12 +17,13 @@
+         assert(!request_up);
+         assert(p[0]==0x80&&p[2]==255);
+         last=p[1];
++        assert((last&31)<30 && (last&31)%6<VOICES);
+         assert((last&192)==0);
+         for(int i=3;i<15;i+=3){
+             assert(p[i]==0x82&&p[i+2]==63&&p[i+1]==p[4]);
+         }
+         assert(p[15]==0x80&&p[16]==(last|64)&&p[17]==255);
+-        if((last&31)<6)assert(!(p[4]&15)); // silent test
++        if((last&31)<VOICES)assert(!(p[4]&15)); // silent test
+         request_up=1;
+     }else if(n==5){
+         assert(request_up&&p[0]==0x80&&p[1]==last&&p[2]==255);
+@@ -43,9 +44,12 @@
+ }
+ int main(void){
+     codes_init();
++    assert(VOICES==5 && WORK_BYTES==30 && FRAME_TICKS==210);
++    for(int op=0;op<8;op++)for(int v=0;v<128;v++)assert(r3_address(5,op,v)<0);
+     assert(r3_address(6,5,0)<0 && r3_address(0,0,120)<0 && r3_address(2,4,1)<0);
+     for(int c=0;c<VOICES;c++){
+         for(int v=0;v<128;v++){
++            assert(r3_address(c,6,v)==((v<=45||(v>=64&&v<=118))?6+c+32*(v/64):-1));
+             assert(r3_address(c,5,v)==c+32*(v/64));
+             for(int j=0;j<5;j++){
+                 int addr=r3_address(c,j,v);
+@@ -96,11 +100,25 @@
+     assert(snap && !b.fault);
+     cJSON *packed=cJSON_GetObjectItem(snap,"addresses");
+     cJSON *physical=cJSON_GetObjectItem(snap,"sramAddresses");
+-    assert(cJSON_GetArraySize(packed)==36 && cJSON_GetArraySize(physical)==36);
+-    for(int j=0;j<6;j++)for(int ch=0;ch<6;ch++){
+-        int offset=4*j+ch%3, i=6*j+ch;
++    assert(cJSON_GetArraySize(packed)==WORK_BYTES && cJSON_GetArraySize(physical)==WORK_BYTES);
++    for(int j=0;j<6;j++)for(int ch=0;ch<VOICES;ch++){
++        int offset=4*j+ch%3, i=VOICES*j+ch;
+         assert(cJSON_GetArrayItem(packed,i)->valueint==offset+(ch<3?0:32));
+         assert(cJSON_GetArrayItem(physical,i)->valueint==offset+(ch<3?0:0x4000));
+     }
+     cJSON_Delete(snap);
++    b.silent=false;
++    for(int c=0;c<VOICES;c++)for(int v=0;v<128;v++){
++        assert(request(&b,c,5,v)==0);
++        assert(byte_at(&b,c,5)==(v|((v&15)?128:0)));
++    }
++    assert(mute(&b)&&check_muted(&b));
++    assert(request(&b,0,5,0x32)==0);
++    snap=snapshot(&b,4000000,"R4a",false);
++    assert(snap && !b.fault);
++    assert(cJSON_GetArrayItem(cJSON_GetObjectItem(snap,"raw"),5*VOICES)->valueint==0xb2);
++    cJSON *voice=cJSON_GetArrayItem(cJSON_GetObjectItem(snap,"voices"),0);
++    assert(cJSON_GetArrayItem(voice,2)->valueint==3 && cJSON_GetArrayItem(voice,3)->valueint==2);
++    cJSON_Delete(snap);
++    b.memory[0][5]=0;
+     Cmd cmd[5];
+@@ -112,11 +130,11 @@
+         assert(n>=0&&n<=5);
+         int k=old<0?1048575:old;
+         for(int i=0;i<n;i++){
+-            assert(r3_address(5,cmd[i].op,cmd[i].v)>=0 && (cmd[i].v&63)<56);
++            assert(r3_address(VOICES-1,cmd[i].op,cmd[i].v)>=0 && (cmd[i].v&63)<56);
+             k=apply_code(k,cmd[i].op,cmd[i].v);
+         }
+         assert(k==target);
+     }
+-    puts("R3 packet, ACK, data edge, mute and pitch tests passed.");
++    puts("R4a packet, ACK, data edge, gate, mute and pitch tests passed.");
+     return 0;
+ }
+--- a/native/test_schedule.c
++++ b/native/test_schedule.c
+@@ -59,7 +59,13 @@
+     }
+     return false;
+ }
++static bool muted(void){
++    for(int i=0;i<VOICES;i++)if(levels[i])return false;
++    return true;
++}
+ bool transmit(Bus *b,int ch,int op,int value){
++    int addr=r3_address(ch,op,value);
++    assert(addr>=0 && (addr&31)<30 && (addr&31)%6<VOICES);
+     double start=(ticks-b->origin)/10000.;
+     ticks+=llround(cost*10000.);
+     if(stallMs&&!injected&&start>=stallAt){
+@@ -79,9 +85,9 @@
+         return true;
+     }
+     burst=0;
+-    bool silent=!(levels[0]|levels[1]|levels[2]|levels[3]|levels[4]|levels[5]);
++    bool silent=muted();
+     levels[ch]=value&15;
+-    if(!silent&&!(levels[0]|levels[1]|levels[2]|levels[3]|levels[4]|levels[5]))noSound=end;
++    if(!silent&&muted())noSound=end;
+     if(levels[ch]){
+         if(silent&&started&&end-noSound>=50){
+             bool hold=held((noSound+end)*.5);
+--- a/app.js
++++ b/app.js
+@@ -113,7 +113,7 @@
+   }
+ }
+ const refreshFolder=()=>browse(path,true);
+-const channels=['#62ebc0','#80baff','#ffc176','#cd9efa','#ff9089','#a9d973'].map((color,index)=>{
++const channels=['#62ebc0','#80baff','#ffc176','#cd9efa','#ff9089'].map((color,index)=>{
+   const a=el('article');a.style.setProperty('--ch',color);
+   a.innerHTML='<div class="line"><span class="ch">CH 0'+index+'</span><span class="note"></span><span class="hz"></span><span class="spacer"></span><svg viewBox="0 0 40 20" class="wave"><path/></svg><span class="wname"></span><span>Volume</span><div class="level">'+'<i></i>'.repeat(15)+'</div><span class="vol"></span></div><div class="keys"></div>';
+   const find=s=>a.querySelector(s);
+@@ -160,8 +160,8 @@
+   for(const data of r.same?[r.raw]:[r.raw,r.second]){
+     const pre=el('pre');
+     pre.textContent=Array.from({length:6},(_,j)=>{
+-      const offset=j*6;
+-      const group=i=>(r.sramAddresses?'0x'+hex(r.sramAddresses[i],4):hex(r.addresses[i]))+'  '+data.slice(i,i+3).map(n=>hex(n)).join(' ');
++      const offset=j*r.voices.length;
++      const group=i=>(r.sramAddresses?'0x'+hex(r.sramAddresses[i],4):hex(r.addresses[i]))+'  '+data.slice(i,Math.min(i+3,offset+r.voices.length)).map(n=>hex(n)).join(' ');
+       return group(offset)+'     '+group(offset+3);
+     }).join('\n');
+     $('registers').append(pre);
+@@ -338,7 +338,7 @@
+     }
+   }
+ }
+-const storage='s11dr3-eg-v3';
++const storage='s11dr4-eg-v3';
+ let curves,editing=0,previewTimer,originalPatch,deletedPatch;
+ let banks={},selected=piano,mode,previewId=0,drag=null,rootName='',patchVersion=0;
+ const stock={};
+@@ -662,7 +662,7 @@
+       $('key').value=prefs.key;$('gate').value=prefs.gate;
+       $('songLevel').selectedIndex=prefs.level;$('retrigger').checked=prefs.retrigger;
+     }
+-    const saved=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('s11dr2-eg-v3'));
++    const saved=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('s11dr3-eg-v3'));
+     if(saved){
+       upgradePianos(saved);
+       Object.assign(banks,saved.banks);selected=saved.selected;cfg=saved.cfg;
+@@ -672,9 +672,6 @@
+         JSON.parse(localStorage.getItem('s11dr2-tone'))||state.cfg||{};
+       for(const key of ['clockHz','speed','drums','ymRom','pianoRom'])if(key in old)cfg[key]=old[key];
+     }
+-    localStorage.removeItem('s11dr2-eg-v2');
+-    localStorage.removeItem('s11dr2-instruments-v1');
+-    localStorage.removeItem('s11dr2-tone');
+   }catch{}
+   if(!cfg.pianoRom||!banks.piano[selected])selected=piano;
+   cfg={...cfg,...romFlags('piano'),...banks.piano[selected]};
+--- a/style.css
++++ b/style.css
+@@ -63,7 +63,7 @@
+ .monitor{margin:13px 2px 9px}
+ #voiceArea{position:relative;display:flex;flex:1 0 auto;container-type:inline-size}
+ #voiceArea:has(#settings[open]) #voices{visibility:hidden}
+-#voices{display:grid;grid-template-rows:repeat(6,minmax(68px,1fr));flex:1;gap:9px}
++#voices{display:grid;grid-template-rows:repeat(5,minmax(68px,1fr));flex:1;gap:9px}
+ article{padding:6px 12px 8px;display:flex;flex-direction:column;gap:5px}
+ article .line{font:13px Consolas,"Microsoft YaHei",monospace;color:#ccd4de}
+ .ch{color:var(--ch);font-weight:bold;letter-spacing:1px;min-width:45px}
+@@ -178,9 +178,9 @@
+ td,th{padding:7px 4px;border-bottom:1px solid var(--edge)}
+ th{color:var(--muted);font-weight:400}
+ pre{background:#101317;padding:12px;border-radius:7px;line-height:1.9;color:var(--mint);overflow:auto}
+-@media(max-height:760px){section{padding:10px 16px}#player{padding:9px 14px}.monitor{margin:8px 0}article{padding:4px 10px 5px;gap:4px}#voices{gap:6px;grid-template-rows:repeat(6,minmax(62px,1fr))}.patch{padding-top:6px;margin-top:6px}header{height:50px}main{height:calc(100dvh - 50px)}}
++@media(max-height:760px){section{padding:10px 16px}#player{padding:9px 14px}.monitor{margin:8px 0}article{padding:4px 10px 5px;gap:4px}#voices{gap:6px;grid-template-rows:repeat(5,minmax(62px,1fr))}.patch{padding-top:6px;margin-top:6px}header{height:50px}main{height:calc(100dvh - 50px)}}
+ @media(max-width:970px){.level i{width:4px}.level{gap:2px}article .line{gap:6px}.wave{display:none}.hz,.wname{min-width:0;margin-right:8px}#hint,.version{display:none}section{padding:10px}.keys i{font-size:7px}}
+-@media(max-width:800px){main{display:flex;flex-direction:column;height:auto}header{padding:0 10px;gap:6px}h1{display:none}aside{height:36vh;min-height:220px;padding:10px 12px}#crumb{padding:5px 0}#files{margin:6px 0}footer,.level{display:none}article{padding:8px}.patch{flex-wrap:wrap}#voices{grid-template-rows:repeat(6,74px)}.keys i{font-size:0}.hz{font-size:11px}.ch{min-width:38px}.wname{font-size:11px}#device{font-size:12px}#reg{padding:6px 9px}}
++@media(max-width:800px){main{display:flex;flex-direction:column;height:auto}header{padding:0 10px;gap:6px}h1{display:none}aside{height:36vh;min-height:220px;padding:10px 12px}#crumb{padding:5px 0}#files{margin:6px 0}footer,.level{display:none}article{padding:8px}.patch{flex-wrap:wrap}#voices{grid-template-rows:repeat(5,74px)}.keys i{font-size:0}.hz{font-size:11px}.ch{min-width:38px}.wname{font-size:11px}#device{font-size:12px}#reg{padding:6px 9px}}
+
+ @container (max-width:640px){
+   article .line{gap:6px;font-size:12px}
+--- a/index.html
++++ b/index.html
+@@ -2,13 +2,13 @@
+ <html lang="en">
+ <head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+-<title>WSG · S11D R3c Six-Voice MIDI Player</title>
++<title>WSG · S11D R4a 5CH 4 MHz Five-Voice MIDI Player</title>
+ <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+ </head>
+ <body>
+ <header>
+ <svg class="brand" viewBox="0 0 38 32" aria-hidden="true"><path d="M2 16h5v-6h5v13h5V4h5v24h5V12h5v4h4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+-<b>WSG</b><h1>Six-Voice MIDI Player</h1><span class="version" title="Configured board profile">S11D R3c</span>
++<b>WSG</b><h1>Five-Voice MIDI Player</h1><span class="version" title="Configured board profile">S11D R4a 5CH 4 MHz</span>
+ <label class="clock">Clock <select id="clockHz" aria-label="Board clock" title="Match the installed oscillator. Pause playback to change." disabled></select></label>
+ <span id="sampleRate" class="mono"></span>
+ <div class="spacer"></div><span id="device">Checking FT232H…</span><button id="reg">Registers</button>
+@@ -102,12 +102,12 @@
+ </main>
+ <dialog id="inspector">
+ <div class="line"><h2>Hardware Registers</h2><span class="spacer"></span><button class="close">Close</button></div>
+-<p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 36 working bytes twice. Moving phases are shown as a dash.</p>
+-<div class="line"><button class="accent" id="read">Read 36 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
++<p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 30 working bytes twice. Moving phases are shown as a dash.</p>
++<div class="line"><button class="accent" id="read">Read 30 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
+ <div id="registers"></div><p id="readError"></p>
+ <div class="line"><button id="release" disabled>Release USB</button><span id="session"></span></div>
+ <p id="runtime" class="mono"></p>
+ <p>Keep the FT232H connected between tracks. Release it while idle to use another program.</p>
+-<p>Hz is calculated from the selected clock and register step. <a href="/S11D-R3-frequency.csv" download>Download frequency tables (CSV)</a></p>
++<p>Hz is calculated from the selected clock and register step. <a href="/S11D-R4a-frequency.csv" download>Download frequency tables (CSV)</a></p>
+ </dialog>
+ </body></html>

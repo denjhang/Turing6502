@@ -1,0 +1,4 @@
+/player-local/
+/runs/*.wav
+!candidate/U*_R4_5CH_*.bin
+!R4a/ROM/U*_R4a_5CH_*.bin

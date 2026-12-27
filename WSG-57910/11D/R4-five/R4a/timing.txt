@@ -1,0 +1,67 @@
+Independent R4a image SHA256
+U4 f90bb98d3c7ced093d99353b2e7fd15d5dcd7938255c1d87e563fc9821c9e55b
+U6 a7f4a8a569428396d0be9daca3481211851f125fea8901e7a82676940a834658
+U10 903ad133b80fa1e522df1112085fde0de16c8597a9dfc9b2fcc91a3f858c083d
+U13 29f320d7e4681fa41bdaac212262ac9b5470b34fe4fb993c6786dc3d430d19a7
+150 sequences, 94500 clocks. U3 CLK rises at end of (j,f): [(0, 1), (1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (5, 5)]
+U5 STEP2 rise at end of j5 f1 only. U2 drives f1,f2. U6 drives f4,f5,f6.
+U3 reads U2 at end of f1. In an accepted tone write U3 also captures U6 at
+end of j5 f5 with WE# rising. Playback uses this tone on the next visit.
+Sensitivity only, ns. No measured margins or guaranteed chip speed grades.
+Assumptions from 11B/audit.py, 11D/corners.py and WSG-57910/timing.py.
+T=250, CQ budget 30, setup 20, adverse skew 10, tAA=100. CS# held low.
+Each line L=5+2.2*50*pF/1000. pF is total load per line, not an added amount.
+OE# falls one clock after the address. Setup at end of f1 is limited by
+max(tAA-T,tOE). At f4 assume U6 address/control valid after one launch delay.
+U6->U3 budget charges 2 clocks from f4 start, U6->WE# fall target uses 1.
+pF  tOE  ROM   U2-U4-U5  U2-U3  U6-U3  U6-before-WEfall
+ 10   35   70       66.7  142.8  357.8     107.8
+ 10   35   90       46.7  142.8  337.8      87.8
+ 10   35  150      -13.3  142.8  277.8      27.8
+ 10   50   70       51.7  127.8  357.8     107.8
+ 10   50   90       31.7  127.8  337.8      87.8
+ 10   50  150      -28.3  127.8  277.8      27.8
+ 10   70   70       31.7  107.8  357.8     107.8
+ 10   70   90       11.7  107.8  337.8      87.8
+ 10   70  150      -48.3  107.8  277.8      27.8
+ 10  100   70        1.7   77.8  357.8     107.8
+ 10  100   90      -18.3   77.8  337.8      87.8
+ 10  100  150      -78.3   77.8  277.8      27.8
+ 50   35   70       53.5  134.0  349.0      99.0
+ 50   35   90       33.5  134.0  329.0      79.0
+ 50   35  150      -26.5  134.0  269.0      19.0
+ 50   50   70       38.5  119.0  349.0      99.0
+ 50   50   90       18.5  119.0  329.0      79.0
+ 50   50  150      -41.5  119.0  269.0      19.0
+ 50   70   70       18.5   99.0  349.0      99.0
+ 50   70   90       -1.5   99.0  329.0      79.0
+ 50   70  150      -61.5   99.0  269.0      19.0
+ 50  100   70      -11.5   69.0  349.0      99.0
+ 50  100   90      -31.5   69.0  329.0      79.0
+ 50  100  150      -91.5   69.0  269.0      19.0
+100   35   70       37.0  123.0  338.0      88.0
+100   35   90       17.0  123.0  318.0      68.0
+100   35  150      -43.0  123.0  258.0       8.0
+100   50   70       22.0  108.0  338.0      88.0
+100   50   90        2.0  108.0  318.0      68.0
+100   50  150      -58.0  108.0  258.0       8.0
+100   70   70        2.0   88.0  338.0      88.0
+100   70   90      -18.0   88.0  318.0      68.0
+100   70  150      -78.0   88.0  258.0       8.0
+100  100   70      -28.0   58.0  338.0      88.0
+100  100   90      -48.0   58.0  318.0      68.0
+100  100  150     -108.0   58.0  258.0       8.0
+Hold assumptions: no minimum delay credited to bus release or traces.
+U2 OE# release and U6 disable are 1 clock after the respective captures.
+For unchanged address/control and hold<=5, skew<=10: >= 235 ns to disable. This is not a bound on all contamination paths.
+Independent same-edge paths: U3 Q -> U4 -> U5 at j5 f1; U3 Q -> U6 ->
+U3/U2 at j5 f5. U6 OP7 CY=0 ignores U3 logically. Hazards not excluded.
+Worst-case hold slack = CQmin + contamination - hold - relative skew.
+skew | slack for (CQmin, contamination)=(3,0),(5,3),(10,5), hold=5
+  -5 | [3, 8, 15]
+   0 | [-2, 3, 10]
+   5 | [-7, -2, 5]
+  10 | [-12, -7, 0]
+The new DQ7 branch adds a U4 input comparable to DQ4..6. Its settled U4
+function only changes wave bits. ROM hazards, bus contention, rail drop,
+actual skew, host setup and board parasitics require hardware checks.

@@ -1,0 +1,15 @@
+{"start": "2026-12-28T00:26:18.605266+08:00", "location": 26, "board": "R4", "test": "silent"}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "tone", "expected": 0, "actual": [0, 0, 0, 0, 0]}
+{"stage": "tone", "expected": 16, "actual": [16, 16, 16, 16, 16]}
+{"stage": "tone", "expected": 0, "actual": [0, 0, 0, 0, 0]}
+{"stage": "markers", "expected": [[186705, 0], [256610, 0], [326515, 0], [334980, 0], [404885, 0]], "reads": [[[186705, 0], [256610, 0], [326515, 0], [334980, 0], [404885, 0]], [[186705, 0], [256610, 0], [326515, 0], [334980, 0], [404885, 0]]], "iteration": 0}
+{"stage": "idle-before", "expected": [[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]], "reads": [[[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]], [[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]]], "iteration": 0}
+{"stage": "idle-after", "expected": [[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]], "reads": [[[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]], [[18146, 0], [48444, 0], [21579, 0], [27188, 0], [12831, 0]]], "iteration": 0, "seconds": 0.5004069999558851}
+{"stage": "zero-final", "expected": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "reads": [[[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]]]}
+{"stage": "shutdown", "clear_ack": true, "cs_disabled": false, "transactions": 1345}
+{"stage": "complete"}

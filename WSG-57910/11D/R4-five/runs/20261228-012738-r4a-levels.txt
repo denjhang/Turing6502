@@ -1,0 +1,12 @@
+20261228-012738-r4a-levels.jsonl CH2 target 698.4529 Hz. Other four channels silent.
+Steady Hann peak within 2 Hz. Trim first 200, last 100 ms. L/R dBFS.
+Rail samples 0
+v=0   -66.4   -66.4
+v=1   -55.5   -55.7
+v=2   -49.2   -49.4
+v=4   -44.5   -44.7
+v=0   -72.9   -72.9
+v=4   -43.9   -44.1
+v=2   -49.2   -49.4
+v=1   -55.0   -55.3
+v=0   -65.5   -65.5

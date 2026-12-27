@@ -1,0 +1,9 @@
+﻿U4: all 524288 bytes checked, 219648 changed
+U6: all 524288 bytes checked, 47104 changed
+8192 slots / 344064 clocks: 7680 active samples unchanged, 512 mute samples all W=8 V=0
+13 control lines matched. No changed phase or pitch. 210 clocks/frame, U5 every 42 clocks.
+640 tone transactions, 120 full-byte serial readbacks including gate, no cross-voice changes
+Stale flags corrected after one scan. Negative control (GROUP still on U4-30) blanks CH0-2.
+f90bb98d3c7ced093d99353b2e7fd15d5dcd7938255c1d87e563fc9821c9e55b  U4_R4a_5CH_4MHz_Mute8_SST39SF040.bin
+a7f4a8a569428396d0be9daca3481211851f125fea8901e7a82676940a834658  U6_R4a_5CH_4MHz_Mute8_SST39SF040.bin
+Offline digital results only. No hardware or audio claims for R4a.

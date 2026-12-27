@@ -1,0 +1,10 @@
+{"start": "2026-12-28T01:21:00.072821+08:00", "location": 26, "board": "R4a", "test": "gate"}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "all-closed", "expected": [[27188, 64], [12831, 64], [38450, 64], [18146, 64], [48444, 64]], "reads": [[[581084, 254], [442244, 203], [376809, 27], [422360, 21], [848526, 238]], [[581084, 254], [442244, 203], [376809, 27], [422360, 21], [848526, 238]]]}
+{"stage": "zero-final", "expected": [[0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "reads": [[[581084, 254], [442244, 203], [376809, 27], [422360, 21], [848526, 238]], [[581084, 254], [442244, 203], [376809, 27], [422360, 21], [848526, 238]]]}
+{"stage": "shutdown", "clear_ack": true, "cs_disabled": false, "transactions": 630}
+{"error": "zero-final pass1 CH0 8DDDC/FE wanted 00000/00 pass1 CH1 6BF84/CB wanted 00000/00 pass1 CH2 5BFE9/1B wanted 00000/00 pass1 CH3 671D8/15 wanted 00000/00 pass1 CH4 CF28E/EE wanted 00000/00 pass2 CH0 8DDDC/FE wanted 00000/00 pass2 CH1 6BF84/CB wanted 00000/00 pass2 CH2 5BFE9/1B wanted 00000/00 pass2 CH3 671D8/15 wanted 00000/00 pass2 CH4 CF28E/EE wanted 00000/00"}

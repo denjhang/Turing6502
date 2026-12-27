@@ -1,0 +1,18 @@
+﻿Initial memory = observed stale R4a bytes. Last column uses modelled serial read commands.
+Condition                      d1   held     k0      SRAM tones    serial tones
+R4 baseline                   23    0/30     5/5      0000000000    0000000000
+R4a nominal                   25    0/30     5/5      0000000000    0000000000
+U4-30 still GROUP             25    0/30     5/5      0000000000    0000000000
+R4a old U6                    23    0/30     5/5      0000000000    0000000000
+R4a old U4                    25    0/30     5/5      0000000000    0000000000
+U4-30 stuck 0                 25    0/30     5/5      0000000000    0000000000
+U4-30 stuck 1                 25    0/30     5/5      0000000000    0000000000
+U2-27 stuck 1                  0   30/30     0/5      fecb1b15ee    fecb1b15ee
+U13-2 stuck 1                 25    4/30     0/5      fecb9b95ee    be8dd3cbfe
+U6-22 stuck 1                 30    0/30     5/5      0000000000    0000000000
+U6-24 stuck 1                 30    0/30     5/5      0000000000    0000000000
+U6-25 stuck 1                 24    3/30     5/5      fecb9b95ee    fecb9b95ee
+U2-20 stuck 1                  0   30/30     0/5      fecb1b15ee    0000000000
+U6 off, ideal data retention   0   30/30     0/5      fecb1b15ee    fecb1b15ee
+d1 = bytes changed in 210 clocks before commands. Floating bus model is zero except last case.
+A match does not identify a physical pin. Separate read-path errors, delays and power not modelled.

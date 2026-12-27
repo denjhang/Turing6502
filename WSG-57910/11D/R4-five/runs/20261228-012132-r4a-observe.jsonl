@@ -1,0 +1,10 @@
+{"start": "2026-12-28T01:21:32.707217+08:00", "board": "R4a", "location": 26, "kind": "read commands only"}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"i": 0, "hex": ["CD D1 D5 D7 8B FE", "4E 87 F2 BE 67 CB", "94 E8 F7 BF 5C 1B", "89 DB 1E 7C 6E 15", "EF 83 26 F5 C2 EE"], "K": ["8DDDC", "6BF84", "5BFE9", "671D8", "CF28E"], "phaseBits": ["B751D", "7E27E", "CF784", "ECEB9", "2563F"], "transactions": 240, "extra": 100, "mixed": 57}
+{"i": 1, "hex": ["CD D1 D5 D7 8B FE", "4E 87 F2 BE 67 CB", "94 E8 F7 BF 5C 1B", "89 DB 1E 7C 6E 15", "EF 83 26 F5 C2 EE"], "K": ["8DDDC", "6BF84", "5BFE9", "671D8", "CF28E"], "phaseBits": ["B751D", "7E27E", "CF784", "ECEB9", "2563F"], "transactions": 480, "extra": 213, "mixed": 110}
+{"i": 2, "hex": ["CD D1 D5 D7 8B FE", "4E 87 F2 BE 67 CB", "94 E8 F7 BF 5C 1B", "89 DB 1E 7C 6E 15", "EF 83 26 F5 C2 EE"], "K": ["8DDDC", "6BF84", "5BFE9", "671D8", "CF28E"], "phaseBits": ["B751D", "7E27E", "CF784", "ECEB9", "2563F"], "transactions": 720, "extra": 315, "mixed": 167}
+{"stage": "deselected", "CS": 1, "REQ": 0}
