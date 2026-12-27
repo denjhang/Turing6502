@@ -1,0 +1,21 @@
+20261227-182312-r3a-isolate.wav
+2026-12-27T18:23:12.600593+08:00 WSG018 R3 FT232H loc 26
+2026-12-27T18:23:12.805358+08:00 0 ��˷����� (2- USB PnP Audio Device)
+capture warmup 0.149 recorded 0.15
+RDATA 0 0x0 0x0
+RDATA 3 0x0 0x0
+captured 3.97 s 20261227-182312-r3a-isolate.wav
+Mute and zero K ACK x6. Total transactions: 144
+C windows / nonuniform / polled again: 453 322 164
+channel -1 note 0 window 0.15 0.99
+peak Hz,dBFS 125.98 -45.57 440/659 dBFS -65.3 -71.3
+peak Hz,dBFS 125.98 -45.68 440/659 dBFS -65.4 -71.4
+channel 0 note 69 window 1.09 1.93
+peak Hz,dBFS 122.68 -43.67 440/659 dBFS -67.4 -65.9
+peak Hz,dBFS 122.68 -43.78 440/659 dBFS -67.5 -66.1
+channel 3 note 76 window 2.05 2.9
+peak Hz,dBFS 119.75 -44.15 440/659 dBFS -65.5 -71.9
+peak Hz,dBFS 119.75 -44.25 440/659 dBFS -65.6 -71.9
+channel -1 note 0 window 3.01 3.86
+peak Hz,dBFS 129.27 -45.12 440/659 dBFS -65.8 -67.1
+peak Hz,dBFS 129.27 -45.23 440/659 dBFS -65.9 -67.2

@@ -1,0 +1,16 @@
+Single forced receiver | R3a first set (00) | R3c (00) | R3c (5A)
+Initial SRAM in parentheses. Undriven data bus reads as 00 in all cases.
+None zero:0/12 zero:24/60 stored:18/18 zero:24/60 stored:18/18
+('U13-28', 0) ACK-timeout zero:60/60 stored:0/18 zero:0/60 stored:0/18
+('U13-2', 1) zero:12/12 zero:60/60 stored:0/18 zero:0/60 stored:0/18
+('U6-25', 1) zero:6/12 zero:60/60 stored:0/18 zero:0/60 stored:0/18
+('U2-27', 1) zero:12/12 zero:60/60 stored:0/18 zero:0/60 stored:0/18
+('U10-28', 0) zero:0/12 zero:3/60 stored:18/18 zero:5/60 stored:18/18
+('U10-5', 0) ACK-timeout ACK-timeout ACK-timeout
+('U6-23', 0) zero:1/12 zero:5/60 stored:0/18 zero:4/60 stored:0/18
+('U2-20', 1) zero:12/12 zero:60/60 stored:0/18 zero:60/60 stored:0/18
+('U6-24', 1) zero:12/12 zero:60/60 stored:0/18 zero:60/60 stored:0/18
+('U2-22', 1) zero:12/12 zero:60/60 stored:3/18 zero:60/60 stored:3/18
+('U6-22', 1) zero:12/12 zero:60/60 stored:0/18 zero:60/60 stored:0/18
+('U4-2', 0) ACK-timeout zero:24/60 stored:18/18 zero:24/60 stored:18/18
+('U4-1', 0) ACK-timeout zero:24/60 stored:18/18 zero:24/60 stored:18/18

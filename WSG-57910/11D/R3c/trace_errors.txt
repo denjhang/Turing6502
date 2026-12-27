@@ -1,0 +1,101 @@
+R3 saved evidence, no hardware access. CH0..5, j0 = least significant K digit.
+Count a word only if before was correct and both later reads agree on a wrong value.
+A same-position hex match is a candidate only. Reads are not a trace of SRAM writes.
+
+ 20261227-180333-stress.jsonl SHA256 2b6c215247c91fb4ebb33605a35ce1c35c17461f05975aa0f8ef8ca594fee6c5
+Log line / stimulus / affected CH / expected -> twice observed / digit: expected>observed [matches before | matches target]
+ 4 D0-4      CH0 0550F -> 05507   j0: F>7 [2 | 2]
+ 4 D0-4      CH2 06527 -> 0B527   j3: 6>B [5 | 5]
+ 5 D5        CH2 06527 -> 0652C   j0: 7>C [5 | 5]
+ 9 D0-4      CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+ 9 D0-4      CH3 07F72 -> 07F77   j0: 2>7 [2 | 2]
+14 D0-4      CH3 07F72 -> 07F77   j0: 2>7 [2 | 2]
+15 D5        CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+19 D0-4      CH0 0550F -> 05F0F   j2: 5>F [3 | 3]
+19 D0-4      CH2 06527 -> 0B537   j1: 2>3 [5 | 5], j3: 6>B [5 | 5]
+19 D0-4      CH3 07F72 -> 07F77   j0: 2>7 [2 | 2]
+20 D5        CH3 07F72 -> 07F7F   j0: 2>F [0 | 0]
+20 D5        CH4 03C25 -> 03C2C   j0: 5>C [5 | 5]
+22 C0-2      CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+24 D0-4      CH0 0550F -> 05507   j0: F>7 [2 | 2]
+24 D0-4      CH2 06527 -> 0B527   j3: 6>B [5 | 5]
+24 D0-4      CH5 0B43C -> 0B42C   j1: 3>2 [2/4 | 2/4]
+25 D5        CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+29 D0-4      CH0 0550F -> 05507   j0: F>7 [2 | 2]
+29 D0-4      CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+29 D0-4      CH3 07F72 -> 07F77   j0: 2>7 [2 | 2]
+39 D0-4      CH2 06527 -> 0B527   j3: 6>B [5 | 5]
+40 D5        CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+44 D0-4      CH0 0550F -> 05507   j0: F>7 [2 | 2]
+44 D0-4      CH2 06527 -> 0B527   j3: 6>B [5 | 5]
+Mode       windows   words/initially correct   initial misses   digits   matches(before,target)   ambiguous   paired(possible,unique)
+constant      9            0/51                  3          0          0,0                0             0,0
+C0-2          9            1/52                  2          1          1,1                0             1,1
+C3-5          9            0/52                  2          0          0,0                0             0,0
+D0-4          9           17/53                  1         18         18,18               1            10,9
+D5            9            6/54                  0          6          6,6                0             5,5
+All          45           24/262                 8         25         25,25               1            16,15
+Same-digit matches by destination, using before. A slash means multiple candidates.
+CH0 j0 <- 2    x4
+CH0 j2 <- 3    x1
+CH2 j0 <- 5    x1
+CH2 j1 <- 5    x7
+CH2 j3 <- 5    x5
+CH3 j0 <- 0    x1
+CH3 j0 <- 2    x4
+CH4 j0 <- 5    x1
+CH5 j1 <- 2/4  x1
+
+ 20261227-180003-retention.jsonl SHA256 9fa34e4d0df94328d4e024131e36cbe84601d05a59e78c0e672f056247ebf380
+Log line / stimulus / affected CH / expected -> twice observed / digit: expected>observed [matches before | matches target]
+ 4 pins      CH2 0550F -> 05F0F   j2: 5>F [5 | 5]
+10 pins      CH0 0550F -> 05504   j0: F>4 [- | -]
+10 pins      CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+11 tone      CH0 0550F -> 05500   j0: F>0 [- | -]
+11 tone      CH2 06527 -> 06537   j1: 2>3 [5 | 5]
+12 idle      CH5 0B43C -> 0B4BC   j1: 3>B [- | -]
+13 idle      CH2 07F72 -> 07F0F   j0: 2>F [5 | 5], j1: 7>0 [5 | 5]
+14 tone      CH3 03C25 -> 03C2E   j0: 5>E [- | -]
+18 idle      CH0 06527 -> 06E27   j2: 5>E [- | -]
+22 pins      CH2 0550F -> 0750F   j3: 5>7 [5 | 5]
+24 idle      CH2 0550F -> 05503   j0: F>3 [- | -]
+25 idle      CH0 0B43C -> 0B433   j0: C>3 [- | -]
+Mode       windows   words/initially correct   initial misses   digits   matches(before,target)   ambiguous   paired(possible,unique)
+idle          9            5/53                  1          6          2,2                0             2,2
+tone          9            3/53                  1          3          1,1                0             1,1
+pins          9            4/52                  2          4          3,3                0             3,3
+All          27           12/158                 4         13          6,6                0             6,6
+Same-digit matches by destination, using before. A slash means multiple candidates.
+CH0 j0 <- -    x3
+CH0 j2 <- -    x1
+CH2 j0 <- -    x1
+CH2 j0 <- 5    x1
+CH2 j1 <- 5    x3
+CH2 j2 <- 5    x1
+CH2 j3 <- 5    x1
+CH3 j0 <- -    x1
+CH5 j1 <- -    x1
+
+Fixed and rotating tests differ in stimuli and duration. Do not pool them.
+25/25 is restricted to the fixed stress set. The rotating test has 7/13 unmatched.
+Single-edge counterexamples on ideal ROMs, no host request. Zero initial phase and tone.
+For each case inject separately at the end of f1, f2, f3 and f4. Inspect K one frame later.
+Initial K: 0550F 0E315 06527 07F72 03C25 0B43C
+R3   CH2 j0 control no K change x4
+R3   CH2 j0 N1      CH3 07F72->07F77 x4
+R3   CH2 j0 STEP1   CH0 0550F->05507 x4
+R3   CH5 j3 GROUP   CH2 06527->0B527 x4
+R3a  CH2 j0 control no K change x4
+R3a  CH2 j0 N1      CH0 0550F->05507 x4
+R3a  CH2 j0 STEP1   CH0 0550F->05507 x4
+R3a  CH5 j3 GROUP   CH2 06527->0B527 x4
+R3b  CH2 j0 control no K change x4
+R3b  CH2 j0 N1      CH0 0550F->05507 x4
+R3b  CH2 j0 STEP1   CH0 0550F->05507 x4
+R3b  CH5 j3 GROUP   CH2 06527->0B527 x4
+R3c  CH2 j0 control no K change x4
+R3c  CH2 j0 N1      CH0 0550F->05507 x4
+R3c  CH2 j0 STEP1   CH0 0550F->05507 x4
+R3c  CH5 j3 GROUP   CH2 06527->0B527 x4
+N1 flips U10-14 upstream. STEP1 and GROUP flip a captured bit downstream.
+Injected flips show sufficiency only. No glitch was measured. They are not fault rates.

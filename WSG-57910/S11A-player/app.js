@@ -54,7 +54,9 @@ function showFile(){
   $('title').title=current;
   for(const item of $('files').children)item.classList.toggle('current',item.dataset.path===current);
 }
-function files(){
+function files({preservePosition=false}={}){
+  const panel=$('files'),scroll=panel.scrollTop;
+  const focused=preservePosition&&panel.contains(document.activeElement)?document.activeElement.dataset.path:null;
   const filter=$('search').value.trim().toLowerCase();
   const visible=entries.filter(([d,n])=>n.toLowerCase().includes(filter));
   $('files').replaceChildren();list=[];
@@ -76,13 +78,26 @@ function files(){
   $('prev').disabled=$('next').disabled=!list.length;
   if(!visible.length)$('files').textContent='No matching files or folders';
   showFile();
-  $('files').querySelector('.current')?.scrollIntoView({block:'nearest'});
+  if(preservePosition){
+    panel.scrollTop=scroll;
+    if(focused)Array.from(panel.children).find(b=>b.dataset.path===focused)?.focus({preventScroll:true});
+  }else panel.querySelector('.current')?.scrollIntoView({block:'nearest'});
 }
-async function browse(target){
+let folderPending=false;
+async function browse(target,refresh=false){
+  // A user navigation always supersedes a background check, never the reverse.
+  if(refresh&&(document.hidden||folderPending))return;
+  folderPending=true;
   const id=++browseId;
   try{
     const result=await api('folder?path='+encodeURIComponent(target));
     if(id!==browseId)return;
+    if(refresh){
+      if(result.length===entries.length&&result.every(([d,n],i)=>d===entries[i][0]&&n===entries[i][1]))return;
+      entries=result;
+      files({preservePosition:true});
+      return;
+    }
     path=target;entries=result;$('search').value='';$('crumb').replaceChildren();
     const parts=path?path.split('/'):[];
     [rootName,...parts].forEach((s,i)=>{
@@ -90,9 +105,15 @@ async function browse(target){
       if(i)$('crumb').append('›');$('crumb').append(b);
     });
     $('up').disabled=!path;$('root').disabled=!path;$('files').scrollTop=0;files();
-  }catch(e){error(e.message)}
+  }catch(e){
+    // Keep the last usable list on a transient scan failure and retry next time.
+    if(id===browseId&&!refresh)error(e.message);
+  }finally{
+    if(id===browseId)folderPending=false;
+  }
 }
-const channels=['#62ebc0','#80baff','#ffc176','#cd9efa'].map((color,index)=>{
+const refreshFolder=()=>browse(path,true);
+const channels=['#62ebc0','#80baff','#ffc176','#cd9efa','#ff9089','#a9d973'].map((color,index)=>{
   const a=el('article');a.style.setProperty('--ch',color);
   a.innerHTML='<div class="line"><span class="ch">CH 0'+index+'</span><span class="note"></span><span class="hz"></span><span class="spacer"></span><svg viewBox="0 0 40 20" class="wave"><path/></svg><span class="wname"></span><span>Volume</span><div class="level">'+'<i></i>'.repeat(15)+'</div><span class="vol"></span></div><div class="keys"></div>';
   const find=s=>a.querySelector(s);
@@ -138,13 +159,22 @@ function readback(r){
   $('registers').replaceChildren(t);
   for(const data of r.same?[r.raw]:[r.raw,r.second]){
     const pre=el('pre');
-    pre.textContent=[0,8,16].map(i=>hex(i)+'   '+data.slice(i,i+8).map(n=>hex(n)).join('  ')).join('\n');
+    pre.textContent=Array.from({length:6},(_,j)=>{
+      const offset=j*6;
+      const group=i=>(r.sramAddresses?'0x'+hex(r.sramAddresses[i],4):hex(r.addresses[i]))+'  '+data.slice(i,i+3).map(n=>hex(n)).join(' ');
+      return group(offset)+'     '+group(offset+3);
+    }).join('\n');
     $('registers').append(pre);
   }
 }
 function render(s){
+  const previous=state;
   state=s;
   const running=s.mode==='playing',loading=s.mode==='loading';
+  if($('settings').open){
+    lockPlaybackSettings();
+    if(previous.file!==s.file||previous.notes!==s.notes)preview();
+  }
   $('clockHz').disabled=running||loading;
   $('pianoPriority').disabled=running||loading||busy;
   $('priorityLabel').title='Protect the top line and bass in dense piano chords. Pause to change.'+
@@ -233,7 +263,7 @@ $('read').onclick=async()=>{
   try{await api('read',{clockHz:cfg.clockHz});render(await api('state'))}catch(e){$('readError').textContent=e.message}
   finally{reading=false;$('read').disabled=false}
 };
-document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('inspector').querySelector('.close').onclick=()=>$('inspector').close();
 const standard=['Sine','Triangle','Rising saw','Falling saw','Square','Pulse 25%','Pulse 12.5%','Pulse 37.5%'];
 let ymPaths=[];
 const romKey=p=>p.pianoRom?'piano':p.ymRom?'ym':'standard';
@@ -308,18 +338,26 @@ function upgradePianos(saved){
     }
   }
 }
-const storage='s11dr2-eg-v3';
-let curves,editing=0,previewTimer;
+const storage='s11dr3-eg-v3';
+let curves,editing=0,previewTimer,originalPatch,deletedPatch;
 let banks={},selected=piano,mode,previewId=0,drag=null,rootName='',patchVersion=0;
 const stock={};
 const running=()=>state.mode==='playing'||state.mode==='loading';
-function patch(){
+function patch(rebuild=true){
   cfg.lift??=0;
   $('lift').value=cfg.lift;
   $('liftValue').value=cfg.lift?'+'+cfg.lift:'0';
   displayClock(cfg.clockHz);
   $('pianoPriority').checked=cfg.pianoPriority!==false;
   const key=romKey(cfg),tables=romTables(key);
+  if(rebuild)populateMenu(key,tables);
+  $('preset').value=String(selected);
+  $('hint').textContent=(cfg.env.mode==='draw'?'Draw':'ADSR · YM2413')+
+    '  ·  '+cfg.env.period+' ms  ·  Peak '+cfg.volume+'/15'+(cfg.pianoRom?'  ·  Inst16 v3':cfg.ymRom?'  ·  Inst16 v2':'');
+  try{localStorage.setItem(storage,JSON.stringify({banks,selected,cfg,pianoVersion:1}))}catch{error('Cannot save instruments in this browser.')}
+  channels.forEach((show,i)=>show(state.voices?.[i]));
+}
+function populateMenu(key,tables){
   waves=cfg.ymRom?tables.map(w=>w.name):standard;
   ymPaths=tables.map(w=>w.levels.map((v,i)=>(i?'L':'M')+(40*i/31)+' '+(18-v*16/15)).join(' '));
   const menu=$('preset');
@@ -335,16 +373,11 @@ function patch(){
     }
     group.append(new Option(p.instrument,i));
   });
-  $('preset').value=String(selected);
-  $('hint').textContent=(cfg.env.mode==='draw'?'Draw':'ADSR · YM2413')+
-    '  ·  '+cfg.env.period+' ms  ·  Peak '+cfg.volume+'/15'+(cfg.pianoRom?'  ·  Inst16 v3':cfg.ymRom?'  ·  Inst16 v2':'');
-  try{localStorage.setItem(storage,JSON.stringify({banks,selected,cfg,pianoVersion:1}))}catch{error('Cannot save instruments in this browser.')}
-  channels.forEach((show,i)=>show(state.voices?.[i]));
 }
 let sendPatch=Promise.resolve();
-async function apply(next,index){
+async function apply(next,index,rebuild=true){
   const id=++patchVersion;
-  cfg=next;selected=index;patch();error('');
+  cfg=next;selected=index;error('');patch(rebuild);
   if(!running()&&!busy)return;
   try{
     sendPatch=sendPatch.catch(()=>{}).then(()=>id===patchVersion?api('instrument',{cfg:next}):undefined);
@@ -353,12 +386,14 @@ async function apply(next,index){
   catch(e){if(id===patchVersion)error(e.message)}
 }
 $('lift').oninput=()=>{
-  apply({...cfg,lift:+$('lift').value},selected);
+  apply({...cfg,lift:+$('lift').value},selected,false);
+  if($('settings').open)preview();
   render(state);
 };
 $('preset').onchange=()=>{
   const i=+$('preset').value;
   apply({...cfg,...banks[romKey(cfg)][i]},i);
+  if($('settings').open)edit(cfg);
 };
 for(let key=0;key<128;key++)$('key').add(new Option(name(key),key));
 $('key').value='60';
@@ -395,12 +430,11 @@ function waveMenus(values){
 }
 function readEnv(){
   const e={mode,period:+$('period').value,waves:stages.map((_,i)=>+$('stage'+i).value)};
-  if(mode==='draw')e.curves=curves.map(row=>row.slice());
-  else{
-    rates.forEach((k,i)=>e[k]=+$('env'+i).value);
-    flags.forEach(k=>e[k]=$(k).checked);
-    e.ksl=+$('ksl').value;e.vol=+$('vol').value;
-  }
+  // Keep both sets of edits when switching modes. The engine reads only the active one.
+  e.curves=curves.map(row=>row.slice());
+  rates.forEach((k,i)=>e[k]=+$('env'+i).value);
+  flags.forEach(k=>e[k]=$(k).checked);
+  e.ksl=+$('ksl').value;e.vol=+$('vol').value;
   return e;
 }
 function setMode(next){
@@ -435,7 +469,7 @@ function preview(){
   clearTimeout(previewTimer);
   const id=++previewId;
   for(const k of ['volume','speed'])$(k).nextElementSibling.value=$(k).value+(k==='volume'?'/15':'×');
-  if(mode==='draw')drawBars();
+  if(mode==='draw')drawBars(drag?.i);
   if(!$('patchForm').checkValidity())return;
   const env=readEnv(),gate=+$('gate').value,key=+$('key').value,retrigger=$('retrigger').checked;
   if(mode==='adsr'){
@@ -470,8 +504,7 @@ function preview(){
         return duration?(total/duration).toFixed(1):'–';
       };
       $('scale').textContent=name(key)+' · Peak '+data.reduce((m,r)=>Math.max(m,r[4]),0)+'/15 · D avg '+stageMean(1)+' · S avg '+stageMean(2)+' · '+Math.round(end)+' ms';
-      $('editStatus').textContent='';
-    }catch(e){if(id===previewId)$('editStatus').textContent=e.message}
+    }catch(e){if(id===previewId)$('scale').textContent=e.message}
   },55);
 }
 function paint(e){
@@ -480,32 +513,58 @@ function paint(e){
   const v=Math.max(0,Math.min(15,Math.round(15*(r.bottom-e.clientY)/r.height)));
   if(drag&&i!==drag.i)for(let j=Math.min(i,drag.i);j<=Math.max(i,drag.i);j++)
     bars[j]=Math.round(drag.v+(v-drag.v)*(j-drag.i)/(i-drag.i));
-  bars[i]=v;drag={i,v};drawBars(i);
+  if(drag?.i===i&&drag.v===v)return;
+  bars[i]=v;drag={i,v};
+  if(!paintFrame)paintFrame=requestAnimationFrame(flushPaint);
+}
+let paintFrame=0;
+function flushPaint(){
+  cancelAnimationFrame(paintFrame);paintFrame=0;
+  liveEdit();
 }
 $('bars').onpointerdown=e=>{
   if(mode!=='draw'||e.button!==0)return;
   e.preventDefault();$('bars').setPointerCapture(e.pointerId);paint(e);
 };
 $('bars').onpointermove=e=>{if(drag)paint(e)};
-$('bars').onpointerup=e=>{if(drag)paint(e);drag=null;preview()};
-$('bars').onlostpointercapture=()=>{if(drag){drag=null;preview()}};
-$('clearBars').onclick=()=>{curves[editing].fill(0);preview()};
+$('bars').onpointerup=e=>{if(drag){paint(e);drag=null;flushPaint()}};
+$('bars').onlostpointercapture=()=>{if(drag){drag=null;flushPaint()}};
+$('clearBars').onclick=()=>{curves[editing].fill(0);liveEdit()};
 $('resetBars').onclick=()=>{
   const row=curves[editing];
   curves[editing]=row.map((_,i)=>Math.round(15*(editing===0?(i+1)/row.length:1-(i+1)/row.length)));
-  preview();
+  liveEdit();
 };
-for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
-$('patchForm').oninput=e=>{if(e.target.id!=='instrument')preview()};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{setMode(b.dataset.mode);liveEdit()};
+$('patchForm').oninput=e=>{
+  if(e.target.id==='rom')return;
+  if(e.target.closest('#previewInputs')){
+    if(e.target.checkValidity()){
+      const prefs={key:$('key').value,gate:$('gate').value,level:$('songLevel').selectedIndex,retrigger:$('retrigger').checked};
+      try{localStorage.setItem(storage+'-preview',JSON.stringify(prefs))}catch{error('Cannot save preview settings.')}
+    }
+    preview();return;
+  }
+  liveEdit();
+};
 $('rom').onchange=()=>{
   const key=editorRom();
-  edit(key===romKey(cfg)?cfg:{...cfg,...romFlags(key),...banks[key][piano]});
+  if(!running()&&!busy&&key!==romKey(cfg))apply({...cfg,...romFlags(key),...banks[key][piano]},piano);
+  edit(cfg);
 };
+function lockPlaybackSettings(){
+  $('rom').disabled=true;
+  for(const k of ['speed','drums'])$(k).disabled=running()||busy;
+}
 function edit(p){
+  originalPatch=banks[romKey(p)][selected];
+  cancelAnimationFrame(paintFrame);paintFrame=0;
   $('editStatus').textContent='';
+  $('instrument').setCustomValidity('');
+  $('settings').querySelector('.editorGrid').scrollTop=0;
   for(const k of ['instrument','volume','speed'])$(k).value=p[k];
   for(const k of ['calibrated','drums'])$(k).checked=p[k];
-  for(const k of ['speed','drums','rom'])$(k).disabled=running();
+  lockPlaybackSettings();
   $('rom').value=romKey(p);
   const e={...board.egInit,...p.env};
   waveMenus([p.wave,...e.waves]);
@@ -517,48 +576,78 @@ function edit(p){
   $('vol').value=e.vol;$('ksl').value=e.ksl;
   const custom=romKey(p)===romKey(cfg)&&selected>=stock[romKey(p)].length;
   $('removePatch').hidden=!custom;
-  $('removePatch').textContent='Delete';
+  $('undoDelete').hidden=deletedPatch?.key!==romKey(p);
   $('revert').textContent=custom?'Revert changes':'Reset preset';
   setMode(e.mode);
 }
-$('edit').onclick=()=>{edit(cfg);$('settings').showModal()};
+function toggleEditor(){
+  const panel=$('settings');
+  if(panel.open){
+    if(paintFrame)flushPaint();
+    panel.close();$('edit').focus({preventScroll:true});
+  }else{
+    edit(cfg);panel.show();
+  }
+  $('edit').setAttribute('aria-expanded',String(panel.open));
+  $('edit').textContent=panel.open?'Show keyboards':'Edit instrument';
+}
+$('edit').onclick=toggleEditor;
+$('settings').querySelector('.close').onclick=toggleEditor;
+$('settings').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();toggleEditor()}};
 $('removePatch').onclick=()=>{
   const key=romKey(cfg);
   if(selected<stock[key].length||editorRom()!==key)return;
-  if($('removePatch').textContent==='Delete'){$('removePatch').textContent='Confirm delete';return}
-  banks[key].splice(selected,1);
-  $('settings').close();apply({...cfg,...banks[key][piano]},piano);
+  deletedPatch={key,index:selected,patch:banks[key].splice(selected,1)[0]};
+  apply({...cfg,...banks[key][piano]},piano);edit(cfg);
+};
+$('undoDelete').onclick=()=>{
+  if(!deletedPatch||deletedPatch.key!==romKey(cfg))return;
+  const {key,index,patch:p}=deletedPatch;
+  deletedPatch=null;
+  p.instrument=uniqueName(key,p.instrument);
+  banks[key].splice(index,0,p);
+  apply({...cfg,...p},index);edit(cfg);
 };
 $('revert').onclick=()=>{
-  const key=editorRom(),i=key===romKey(cfg)?selected:piano;
-  edit({...cfg,...romFlags(key),...stock[key][i]});
+  const key=romKey(cfg),p=stock[key][selected]??originalPatch;
+  banks[key][selected]=p;
+  apply({...cfg,...p},selected);edit(cfg);
 };
-function save(copy){
-  if(!$('patchForm').reportValidity())return;
-  const key=editorRom(),items=banks[key];
-  let i=key!==romKey(cfg)?piano:selected;
-  let name=$('instrument').value.trim();
-  if(copy||i<0){
-    i=items.length;
-    const stem=name.slice(0,42);
-    for(let n=2;items.some(p=>p.instrument===name);n++)name=stem+' '+n;
-  }
-  if(items.some((p,j)=>i!==j&&p.instrument===name)){$('editStatus').textContent='Choose a unique name.';return}
-  if(running()&&(key!==romKey(cfg)||+$('speed').value!==cfg.speed||$('drums').checked!==cfg.drums)){
-    $('editStatus').textContent='Stop to change playback settings.';return;
-  }
+function uniqueName(key,stem){
+  let instrument=stem;
+  for(let n=2;banks[key].some(p=>p.instrument===instrument);n++)instrument=stem.slice(0,42)+' '+n;
+  return instrument;
+}
+function createPatch(copy){
+  const key=romKey(cfg),items=banks[key];
+  const instrument=uniqueName(key,copy?cfg.instrument.slice(0,37)+' copy':'New instrument');
+  const source=copy?items[selected]:stock[key][piano];
+  const p={...structuredClone(source),instrument};
+  items.push(p);
+  apply({...cfg,...p},items.length-1);edit(cfg);
+  $('instrument').focus();$('instrument').select();
+}
+function liveEdit(){
+  const key=romKey(cfg),items=banks[key];
+  const name=$('instrument').value.trim();
+  const duplicate=items.some((p,j)=>j!==selected&&p.instrument===name)||
+    stock[key].some((p,j)=>j!==selected&&p.instrument===name);
+  $('instrument').setCustomValidity(duplicate?'Choose a unique name.':'');
+  const invalid=$('patchForm').querySelector('input:invalid:not(#gate)');
+  $('editStatus').textContent=invalid?(duplicate?'Choose a unique name.':'Check the highlighted field.'):'';
+  if(invalid)return;
   const p={instrument:name,wave:+$('wave').value,tail:-1,volume:+$('volume').value,
     calibrated:$('calibrated').checked,decay:1,env:readEnv()};
-  items[i]=p;
-  $('settings').close();
-  apply({...p,...romFlags(key),clockHz:cfg.clockHz,pianoPriority:cfg.pianoPriority,lift:cfg.lift,
-    speed:+$('speed').value,drums:$('drums').checked},i);
+  items[selected]=p;
+  apply({...cfg,...p,speed:+$('speed').value,drums:$('drums').checked},selected,name!==cfg.instrument);
+  preview();
 }
-$('patchForm').onsubmit=e=>{e.preventDefault();save(false)};
-$('copy').onclick=()=>save(true);
+$('patchForm').onsubmit=e=>e.preventDefault();
+$('newPatch').onclick=()=>createPatch(false);
+$('copy').onclick=()=>createPatch(true);
 async function init(){
   board=await api('init');
-  if(!board.egInit)throw Error('Restart the player to load the current envelope engine.');
+  if(!board.egInit||board.voiceCount!==channels.length)throw Error('Restart the player to load the current envelope engine.');
   rootName=board.root;
   for(const clock of board.clocks)$('clockHz').add(new Option(clock/1e6+' MHz',clock));
   for(const key of ['standard','ym','piano']){
@@ -566,8 +655,14 @@ async function init(){
     banks[key]=stock[key].slice();
   }
   state=await api('state');
+  document.querySelector('header .version').textContent=state.board;
   try{
-    const saved=JSON.parse(localStorage.getItem(storage));
+    const prefs=JSON.parse(localStorage.getItem(storage+'-preview'));
+    if(prefs){
+      $('key').value=prefs.key;$('gate').value=prefs.gate;
+      $('songLevel').selectedIndex=prefs.level;$('retrigger').checked=prefs.retrigger;
+    }
+    const saved=JSON.parse(localStorage.getItem(storage)||localStorage.getItem('s11dr2-eg-v3'));
     if(saved){
       upgradePianos(saved);
       Object.assign(banks,saved.banks);selected=saved.selected;cfg=saved.cfg;
@@ -581,7 +676,8 @@ async function init(){
     localStorage.removeItem('s11dr2-instruments-v1');
     localStorage.removeItem('s11dr2-tone');
   }catch{}
-  cfg={...cfg,...banks[romKey(cfg)][selected]};
+  if(!cfg.pianoRom||!banks.piano[selected])selected=piano;
+  cfg={...cfg,...romFlags('piano'),...banks.piano[selected]};
   if(state.cfg&&running()&&state.cfg.env?.waves?.length===5){
     const i=banks[romKey(state.cfg)].findIndex(p=>p.instrument===state.cfg.instrument);
     if(i>=0){selected=i;Object.assign(cfg,state.cfg)}
@@ -592,6 +688,9 @@ async function init(){
   current=state.file||previous||board.initial;
   patch();render(state);
   await browse(current.split('/').slice(0,-1).join('/'));
+  setInterval(refreshFolder,2000);
+  document.addEventListener('visibilitychange',refreshFolder);
+  window.addEventListener('focus',refreshFolder);
   poll();
 }
 init().catch(e=>error(e.message));

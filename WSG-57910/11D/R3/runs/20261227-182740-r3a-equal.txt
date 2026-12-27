@@ -1,0 +1,17 @@
+20261227-182741-r3a-equal.wav
+2026-12-27T18:27:41.209027+08:00 WSG018 R3 FT232H loc 26
+2026-12-27T18:27:41.398122+08:00 0 ��˷����� (2- USB PnP Audio Device)
+capture warmup 0.147 recorded 0.15
+0 0 ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+69 4 ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+76 4 ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+69 20 ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+0 0 ['0x0', '0x0', '0x0', '0x0', '0x0', '0x0']
+captured 3.86 s 20261227-182741-r3a-equal.wav
+Mute and zero K ACK x6. Total transactions: 354
+C windows / nonuniform / polled again: 960 431 251
+0 0 0.17 0.89 peak Hz,dBFS 194.09 -61.41 440/659/scan dBFS -79.8 -82.5 -28.7
+69 4 0.91 1.63 peak Hz,dBFS 192.99 -60.87 440/659/scan dBFS -80.5 -78.1 -28.6
+76 4 1.66 2.37 peak Hz,dBFS 180.18 -55.32 440/659/scan dBFS -75.4 -77.6 -28.9
+69 20 2.39 3.11 peak Hz,dBFS 190.8 -60.52 440/659/scan dBFS -77.2 -81.5 -28.5
+0 0 3.13 3.85 peak Hz,dBFS 192.99 -60.78 440/659/scan dBFS -84.5 -85.7 -28.7

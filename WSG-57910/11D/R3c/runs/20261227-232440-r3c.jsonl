@@ -1,0 +1,10 @@
+{"stage": "R3c silent", "start": "2026-12-27T23:24:40.229329+08:00", "location": 26, "rounds": 1, "u6": "e417791d3e8ee04f64f8bca4c52998452b401a6ecd1be7ba87da4ac8ef79d75d"}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 2, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 1, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "tone", "expected": 0, "actual": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "expected": 16, "actual": [0, 0, 0, 0, 0, 0]}
+{"stage": "shutdown", "clear_ack": true, "cs_disabled": false, "transactions": 180}
+{"error": "Tone expected 10: CH0 got 00, CH1 got 00, CH2 got 00, CH3 got 00, CH4 got 00, CH5 got 00"}

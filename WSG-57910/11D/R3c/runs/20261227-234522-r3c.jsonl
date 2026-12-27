@@ -1,0 +1,21 @@
+{"stage": "R3c silent", "start": "2026-12-27T23:45:22.293826+08:00", "location": 26, "rounds": 9, "u6": "e417791d3e8ee04f64f8bca4c52998452b401a6ecd1be7ba87da4ac8ef79d75d"}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "tone", "expected": 0, "actual": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "expected": 16, "actual": [16, 16, 16, 16, 16, 16]}
+{"stage": "tone", "expected": 0, "actual": [0, 0, 0, 0, 0, 0]}
+{"stage": "markers", "expected": [186705, 256610, 326515, 334980, 404885, 474790], "actual": [186705, 256610, 326515, 334980, 404885, 474790], "differences": [], "iteration": 0, "sample": 1}
+{"stage": "markers", "expected": [186705, 256610, 326515, 334980, 404885, 474790], "actual": [186705, 256610, 326515, 334980, 404885, 474790], "differences": [], "iteration": 0, "sample": 2}
+{"stage": "constant", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "before"}
+{"stage": "constant", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "after", "seconds": 0.1404782000463456, "again": [21775, 58133, 25895, 32626, 15397, 46140]}
+{"stage": "constant", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "again"}
+{"stage": "C0-2", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "before"}
+{"stage": "C0-2", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "after", "seconds": 0.1404882000060752, "again": [21775, 58133, 25895, 32626, 15397, 46140]}
+{"stage": "C0-2", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "again"}
+{"stage": "C3-5", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [21775, 58133, 25895, 32626, 15397, 46140], "differences": [], "iteration": 0, "sample": "before"}
+{"stage": "C3-5", "expected": [21775, 58133, 25895, 32626, 15397, 46140], "actual": [742671, 58133, 25895, 32626, 15397, 46140], "differences": ["CH0 expected 0550F got B550F j4=B unmatched"], "iteration": 0, "sample": "after", "seconds": 0.14054140006192029, "again": [742671, 58133, 25895, 32626, 15397, 46140]}
+{"stage": "shutdown", "clear_ack": true, "cs_disabled": false, "transactions": 1602}
+{"error": "C3-5: CH0 expected 0550F got B550F j4=B unmatched"}

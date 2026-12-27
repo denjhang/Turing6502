@@ -1,6 +1,9 @@
 #include "engine.h"
 #include <wchar.h>
 #include <process.h>
+#include <io.h>
+#include <fcntl.h>
+#include <sys/stat.h>
 
 #define field cJSON_GetObjectItemCaseSensitive
 #define num cJSON_AddNumberToObject
@@ -16,7 +19,7 @@ typedef struct {
     double pos,duration;
     Stats stats;
     int omitted;
-    Event voices[4];
+    Event voices[VOICES];
     Metrics perf;
     char error[256];
     cJSON *file,*cfg,*read;
@@ -64,7 +67,6 @@ static void replace(cJSON **old,cJSON *value){
 static void publish_locked(Track *t){
     ui.pos=fmin(t->position,t->finish);
     ui.perf=t->bus->timing;
-    if(ui.perf.slow&&t->clock.freq)ui.perf.last_at-=t->clock.base/(double)t->clock.freq;
     memcpy(ui.voices,t->voices,sizeof(ui.voices));
 }
 void publish_track(Track *t,bool full){
@@ -151,7 +153,7 @@ static cJSON *dynamics_info(const Display *s){
     /* Also expose the stopped track's targets without opening the bridge. */
     cJSON *options=cJSON_AddArrayToObject(r,"levelsByLift");
     Config cfg=s->current;
-    for(cfg.lift=0;cfg.lift<=3;cfg.lift++){
+    for(cfg.lift=0;cfg.lift<=MAX_LIFT;cfg.lift++){
         double levels[3];
         for(int i=0;i<3;i++)levels[i]=15*peak_level(a,NULL,&cfg,a->effective[i]);
         cJSON_AddItemToArray(options,cJSON_CreateDoubleArray(levels,3));
@@ -179,7 +181,7 @@ static cJSON *status(void){
     s.read=duplicate(ui.read);
     ReleaseSRWLockShared(&display);
     cJSON *obj=cJSON_CreateObject();
-    str(obj,"board","S11D R2");str(obj,"backend","C / Win32 / D2XX");
+    str(obj,"board","S11D R3c");str(obj,"backend","C / Win32 / D2XX");
     str(obj,"mode",s.mode);str(obj,"device",s.connected?"Connected":"Disconnected");
     flag(obj,"linked",s.linked);flag(obj,"silent",bus.silent||bus.offline);
     flag(obj,"isolationRequested",isolate);
@@ -193,7 +195,7 @@ static cJSON *status(void){
                  15*peak_level(&s.stats,NULL,&s.current,s.stats.effective[2])};
     add(obj,"velocity",s.stats.count?cJSON_CreateDoubleArray(vel,4):cJSON_CreateNull());
     cJSON *voices=cJSON_AddArrayToObject(obj,"voices");
-    for(int i=0;i<4;i++){
+    for(int i=0;i<VOICES;i++){
         Event v=s.voices[i];
         int values[]={v.key,v.step,v.tone};
         cJSON *row=v.step?cJSON_CreateIntArray(values,3):cJSON_CreateNull();
@@ -206,6 +208,15 @@ static cJSON *status(void){
     num(p,"maxLateMs",s.perf.late);num(p,"maxWakeLateMs",s.perf.wake);
     num(p,"extraPolls",s.perf.polls);num(p,"merged",s.perf.merged);
     num(p,"preparedPitches",s.perf.prepared);num(p,"attacks",s.perf.attacks);
+    num(p,"pitchWrites",s.perf.pitchWrites);
+    num(p,"ackHighRetries",s.perf.highPolls);num(p,"ackLowRetries",s.perf.lowPolls);
+    num(p,"maxHighRoundTripMs",s.perf.highMax);num(p,"maxLowRoundTripMs",s.perf.lowMax);
+    num(p,"maxDriverReadMs",s.perf.readMax);num(p,"maxDriverWriteMs",s.perf.writeMax);
+    num(p,"maxGateDelayMs",s.perf.gateMax);num(p,"gatesOver5ms",s.perf.gateLate);
+    num(p,"maxGateDueMs",s.perf.gateAt);
+    num(p,"zeroGaps5To50ms",s.perf.shortGaps);num(p,"zeroGaps50ms",s.perf.gaps);
+    num(p,"heldZeroGaps50ms",s.perf.heldGaps);
+    num(p,"maxZeroGapMs",s.perf.gapMax);num(p,"maxZeroGapStartMs",s.perf.gapAt);
     unsigned total=0;
     for(int i=0;i<500&&s.perf.count;i++){
         total+=s.perf.buckets[i];
@@ -364,11 +375,25 @@ static BOOL WINAPI cancel_test(DWORD code){
 }
 int diagnostic(int argc,wchar_t **argv){
     if(argc<3){fputs("Expected a JSON play request path\n",stderr);return 2;}
+    FILE *log=NULL;
+    for(int i=3;i<argc;i++)if(!wcscmp(argv[i],L"--trace")){
+        int fd=log||++i>=argc?-1:_wopen(argv[i],_O_CREAT|_O_EXCL|_O_WRONLY|_O_BINARY,_S_IREAD|_S_IWRITE);
+        if(fd<0||!(log=_fdopen(fd,"wb"))){
+            if(fd>=0)_close(fd);
+            fputs("Trace needs a new output file\n",stderr);
+            return 2;
+        }
+        bus.capacity=100000;
+        bus.log=calloc(bus.capacity,sizeof(RequestTime));
+        if(!bus.log){fclose(log);return 2;}
+    }
     cJSON *obj=read_json(argv[2]);
     char err[256]="";
     if(!obj||!start(obj,false,err)){
         fprintf(stderr,"Cannot start test: %s\n",err);
         cJSON_Delete(obj);
+        if(log)fclose(log);
+        free(bus.log);
         return 2;
     }
     cJSON_Delete(obj);
@@ -379,6 +404,17 @@ int diagnostic(int argc,wchar_t **argv){
         char *data=cJSON_PrintUnformatted(s);
         free(data);
         cJSON_Delete(s);
+    }
+    if(log){
+        fputs("start_ms,end_ms,ch,op,level,high_ms,low_ms,read_max_ms,write_max_ms,up_retry,down_retry,gate_due_ms\n",log);
+        for(unsigned i=0;i<bus.timing.count&&i<bus.capacity;i++){
+            RequestTime *r=bus.log+i;
+            fprintf(log,"%.4f,%.4f,%d,%d,%d,%.4f,%.4f,%.4f,%.4f,%u,%u,%.4f\n",
+                r->start,r->end,r->ch,r->op,r->level,r->high,r->low,r->read,r->write,r->up,r->down,r->due);
+        }
+        if(ferror(log)||bus.timing.count>bus.capacity)snprintf(ui.error,256,"Trace incomplete");
+        if(fclose(log))snprintf(ui.error,256,"Trace flush failed");
+        free(bus.log);
     }
     cJSON *s=status();
     cJSON_DeleteItemFromObject(s,"file");

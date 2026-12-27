@@ -10,9 +10,9 @@
 
 #define PLAYER_HOST "127.0.0.1:18308"
 #define PLAYER_URL "http://" PLAYER_HOST
-#define IDENTITY "WSG-S11D-R2-Player"
-#define STOP_EVENT L"Local\\WSG-S11D-R2-18308-Stop"
-#define CLOSED_EVENT L"Local\\WSG-S11D-R2-18308-Closed"
+#define IDENTITY "WSG-S11D-R3-Player"
+#define STOP_EVENT L"Local\\WSG-S11D-R3-18308-Stop"
+#define CLOSED_EVENT L"Local\\WSG-S11D-R3-18308-Closed"
 enum { PATH_CAP=32768, MAX_CLIENTS=12, MAX_HEADER=16384, MAX_BODY=16384 };
 static wchar_t library[PATH_CAP];
 static char *init_text;
@@ -131,10 +131,12 @@ static char *init_response(void) {
         "\"ar\":15,\"dr\":0,\"sl\":0,\"rr\":15,\"eg\":true,\"sus\":false,"
         "\"ksr\":false,\"ksl\":0,\"am\":false,\"vol\":0},"
         "\"clocks\":[4000000,5000000,6000000],\"defaultClock\":4000000,"
-        "\"frameTicks\":168,\"phaseMod\":1048576,"
+        "\"phaseMod\":1048576,"
         "\"waves\":[\"Sine\",\"Triangle\",\"Saw up\",\"Saw down\","
         "\"Square\",\"Pulse 25%\",\"Pulse 12.5%\",\"Pulse 37.5%\"]}");
     if(!obj)return NULL;
+    cJSON_AddNumberToObject(obj,"frameTicks",FRAME_TICKS);
+    cJSON_AddNumberToObject(obj,"voiceCount",VOICES);
     const wchar_t *leaf=wcsrchr(library,L'\\');
     char *root=utf8(leaf && leaf[1] ? leaf+1 : library);
     char *initial=initial_track();
@@ -278,7 +280,7 @@ static bool dispatch(SOCKET s,bool keep,char *path,const char *payload) {
     }else if(!strcmp(path,"/"))return asset(s,keep,"index.html","text/html");
     else if(!strcmp(path,"/app.js"))return asset(s,keep,"app.js","text/javascript");
     else if(!strcmp(path,"/style.css"))return asset(s,keep,"style.css","text/css");
-    else if(!strcmp(path,"/S11D-R2-frequency.csv"))return asset(s,keep,"S11A-frequency.csv","text/csv");
+    else if(!strcmp(path,"/S11D-R3-frequency.csv"))return asset(s,keep,"S11D-R3-frequency.csv","text/csv");
     else if(!strcmp(path,"/instance"))return reply(s,keep,200,"text/plain",IDENTITY);
     else if(!strcmp(path,"/init"))return reply(s,keep,200,mime,init_text);
     else if(!strcmp(path,"/state"))result=player_request(path,NULL,err);

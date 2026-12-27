@@ -1,0 +1,144 @@
+[probe]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+pad=0 probes=96 missed=96 busy=4 wall_with_fence_ms=15.915
+pad=16 probes=96 missed=74 busy=25 wall_with_fence_ms=16.443
+pad=32 probes=96 missed=45 busy=51 wall_with_fence_ms=19.501
+pad=48 probes=96 missed=30 busy=31 wall_with_fence_ms=22.797
+pad=64 probes=96 missed=9 busy=10 wall_with_fence_ms=26.474
+pad=96 probes=96 missed=0 busy=0 wall_with_fence_ms=31.650
+pad=128 probes=96 missed=0 busy=0 wall_with_fence_ms=34.599
+pad=160 probes=96 missed=0 busy=0 wall_with_fence_ms=39.025
+pad=192 probes=96 missed=0 busy=0 wall_with_fence_ms=40.758
+pad=224 probes=96 missed=0 busy=0 wall_with_fence_ms=46.851
+pad=256 probes=96 missed=0 busy=0 wall_with_fence_ms=49.075
+pad=320 probes=96 missed=0 busy=0 wall_with_fence_ms=54.740
+pad=384 probes=96 missed=0 busy=0 wall_with_fence_ms=63.844
+pad=448 probes=96 missed=0 busy=0 wall_with_fence_ms=71.353
+pad=512 probes=96 missed=0 busy=0 wall_with_fence_ms=90.522
+pad=640 probes=96 missed=0 busy=0 wall_with_fence_ms=92.014
+pad=768 probes=96 missed=0 busy=0 wall_with_fence_ms=107.935
+pad=1024 probes=96 missed=0 busy=0 wall_with_fence_ms=136.332
+pad=1280 probes=96 missed=0 busy=0 wall_with_fence_ms=164.188
+pad=1536 probes=96 missed=0 busy=0 wall_with_fence_ms=193.636
+test=PASS final_zero_K_and_tone=VERIFIED
+
+[pad144]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+setup=48 pad=144
+sampled tags: 4 x 4 writes, exact double readback (including phase)
+write-only tags: 4 x 4 writes, exact double readback (including phase)
+sampled step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+write-only step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+test=PASS final_zero_K_and_tone=VERIFIED
+
+[bench144]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+setup=48 pad=144
+sampled tags: 4 x 4 writes, exact double readback (including phase)
+write-only tags: 4 x 4 writes, exact double readback (including phase)
+sampled step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+write-only step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+mode=poll groups=128 writes_per_group=5 mean_ms=1.2374 median_ms=1.2111 p99_ms=2.7399 max_ms=2.7581
+mode=sampled groups=128 writes_per_group=5 mean_ms=1.1642 median_ms=1.0825 p99_ms=1.2441 max_ms=11.0130
+mode=write-only+end-check groups=128 writes_per_group=5 mean_ms=1.3633 median_ms=1.0863 p99_ms=1.1722 max_ms=36.3805
+test=PASS final_zero_K_and_tone=VERIFIED
+
+[score144]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+setup=48 pad=144
+sampled tags: 4 x 4 writes, exact double readback (including phase)
+write-only tags: 4 x 4 writes, exact double readback (including phase)
+sampled step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+write-only step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+mode=poll duration_ms=30002.55 mmcss=1 groups=876 writes=1068 gates=87 max_group_ms=39.3799 max_write_ms=37.6338 max_read_ms=2.0856 final_fence_ms=0.0399 max_wake_ms=2.9325 gate_delay_ms=14.6208 gates_over5=1 gaps50=3 held=3 longest_gap_ms=2828.5817 double_check=PASS
+mode=write-only duration_ms=30002.54 mmcss=1 groups=872 writes=1064 gates=87 max_group_ms=38.6427 max_write_ms=38.6408 max_read_ms=0.0000 final_fence_ms=0.1337 max_wake_ms=0.9334 gate_delay_ms=34.7472 gates_over5=6 gaps50=3 held=3 longest_gap_ms=2843.2791 double_check=PASS
+test=PASS final_zero_K_and_tone=VERIFIED
+
+[reverse144]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+setup=48 pad=144
+sampled tags: 4 x 4 writes, exact double readback (including phase)
+write-only tags: 4 x 4 writes, exact double readback (including phase)
+sampled step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+write-only step: 4 x (4 whole + 5 digits), exact double readback (excluding running phase)
+slow mode=write-only at_ms=2262.259 ch=0 first_op=5 count=1 group_ms=26.0063 write_max_ms=26.0043 read_max_ms=0.0000
+slow mode=write-only at_ms=2374.483 ch=0 first_op=5 count=1 group_ms=33.1702 write_max_ms=33.1684 read_max_ms=0.0000
+slow mode=write-only at_ms=4088.511 ch=2 first_op=5 count=1 group_ms=9.5954 write_max_ms=9.5938 read_max_ms=0.0000
+slow mode=write-only at_ms=6251.194 ch=1 first_op=5 count=1 group_ms=14.0086 write_max_ms=14.0067 read_max_ms=0.0000
+slow mode=write-only at_ms=8735.167 ch=3 first_op=3 count=4 group_ms=11.9560 write_max_ms=11.9529 read_max_ms=0.0000
+slow mode=write-only at_ms=9746.635 ch=3 first_op=5 count=1 group_ms=32.0631 write_max_ms=32.0613 read_max_ms=0.0000
+slow mode=write-only at_ms=11323.964 ch=2 first_op=5 count=1 group_ms=23.2444 write_max_ms=23.2424 read_max_ms=0.0000
+slow mode=write-only at_ms=12323.983 ch=2 first_op=5 count=1 group_ms=36.2767 write_max_ms=36.2756 read_max_ms=0.0000
+slow mode=write-only at_ms=13544.023 ch=2 first_op=5 count=1 group_ms=16.7349 write_max_ms=16.7331 read_max_ms=0.0000
+slow mode=write-only at_ms=13652.178 ch=1 first_op=5 count=1 group_ms=30.1288 write_max_ms=30.1272 read_max_ms=0.0000
+slow mode=write-only at_ms=20798.245 ch=2 first_op=5 count=1 group_ms=19.4411 write_max_ms=19.4393 read_max_ms=0.0000
+slow mode=write-only at_ms=21792.569 ch=3 first_op=5 count=1 group_ms=37.6451 write_max_ms=37.6435 read_max_ms=0.0000
+slow mode=write-only at_ms=26666.671 ch=1 first_op=5 count=1 group_ms=34.4937 write_max_ms=34.4924 read_max_ms=0.0000
+slow mode=write-only at_ms=29120.070 ch=2 first_op=5 count=1 group_ms=29.8544 write_max_ms=29.8528 read_max_ms=0.0000
+mode=write-only duration_ms=30002.60 mmcss=1 groups=871 writes=1063 gates=86 max_group_ms=37.6451 max_write_ms=37.6435 max_read_ms=0.0000 final_fence_ms=0.1178 max_wake_ms=1.1808 gate_delay_ms=30.0161 gates_over5=2 gaps50=3 held=3 longest_gap_ms=2842.9273 double_check=PASS
+slow mode=poll at_ms=3002.375 ch=3 first_op=5 count=1 group_ms=35.7670 write_max_ms=35.5380 read_max_ms=0.0152
+slow mode=poll at_ms=3555.352 ch=1 first_op=5 count=1 group_ms=15.7915 write_max_ms=14.2746 read_max_ms=1.3076
+slow mode=poll at_ms=3905.998 ch=0 first_op=5 count=1 group_ms=37.8892 write_max_ms=37.6929 read_max_ms=0.0189
+slow mode=poll at_ms=6277.610 ch=0 first_op=5 count=1 group_ms=18.9159 write_max_ms=17.2719 read_max_ms=1.3668
+slow mode=poll at_ms=6406.657 ch=3 first_op=5 count=1 group_ms=8.0651 write_max_ms=6.3655 read_max_ms=1.4856
+slow mode=poll at_ms=13377.353 ch=2 first_op=5 count=1 group_ms=39.9341 write_max_ms=38.2762 read_max_ms=1.4757
+slow mode=poll at_ms=14956.516 ch=2 first_op=5 count=1 group_ms=7.8201 write_max_ms=5.6158 read_max_ms=2.0466
+slow mode=poll at_ms=19612.164 ch=1 first_op=5 count=1 group_ms=6.2801 write_max_ms=4.5500 read_max_ms=1.5629
+slow mode=poll at_ms=19721.157 ch=2 first_op=3 count=4 group_ms=15.2535 write_max_ms=13.0194 read_max_ms=1.3330
+slow mode=poll at_ms=20713.643 ch=1 first_op=5 count=1 group_ms=12.9716 write_max_ms=10.9682 read_max_ms=1.8483
+slow mode=poll at_ms=21931.538 ch=2 first_op=5 count=1 group_ms=16.5766 write_max_ms=14.5786 read_max_ms=1.7412
+slow mode=poll at_ms=22664.341 ch=3 first_op=5 count=1 group_ms=13.0567 write_max_ms=11.2618 read_max_ms=1.6302
+slow mode=poll at_ms=22815.627 ch=0 first_op=5 count=1 group_ms=31.5144 write_max_ms=31.1660 read_max_ms=0.0461
+slow mode=poll at_ms=22932.297 ch=0 first_op=5 count=1 group_ms=34.9646 write_max_ms=34.7324 read_max_ms=0.0240
+slow mode=poll at_ms=25133.086 ch=2 first_op=5 count=1 group_ms=31.6974 write_max_ms=31.4775 read_max_ms=0.0160
+slow mode=poll at_ms=26550.002 ch=1 first_op=5 count=1 group_ms=31.0120 write_max_ms=29.7057 read_max_ms=1.0955
+slow mode=poll at_ms=27383.352 ch=1 first_op=5 count=1 group_ms=30.0810 write_max_ms=29.9144 read_max_ms=0.0221
+slow mode=poll at_ms=27501.826 ch=2 first_op=5 count=1 group_ms=22.0260 write_max_ms=20.7541 read_max_ms=1.1118
+slow mode=poll at_ms=28691.670 ch=1 first_op=5 count=1 group_ms=10.4838 write_max_ms=9.1968 read_max_ms=1.1311
+slow mode=poll at_ms=28798.456 ch=1 first_op=5 count=1 group_ms=23.9700 write_max_ms=22.1965 read_max_ms=1.5888
+slow mode=poll at_ms=29682.661 ch=2 first_op=5 count=1 group_ms=10.4253 write_max_ms=8.3360 read_max_ms=1.9309
+slow mode=poll at_ms=29779.169 ch=2 first_op=5 count=1 group_ms=25.1923 write_max_ms=23.4714 read_max_ms=1.4955
+mode=poll duration_ms=30002.72 mmcss=1 groups=873 writes=1065 gates=87 max_group_ms=39.9341 max_write_ms=38.2762 max_read_ms=2.0466 final_fence_ms=0.0650 max_wake_ms=0.7158 gate_delay_ms=15.7918 gates_over5=2 gaps50=3 held=3 longest_gap_ms=2843.1392 double_check=PASS
+test=PASS final_zero_K_and_tone=VERIFIED
+
+[idle]
+Offline: 5824 valid encodings, invalid commands rejected, masks and edges checked.
+Original ACK self-check and two silent snapshots passed.
+slow idle at_ms=320.0001 write_ms=9.9870
+slow idle at_ms=452.0735 write_ms=37.0760
+slow idle at_ms=1735.1647 write_ms=38.6041
+slow idle at_ms=2739.0001 write_ms=37.4978
+slow idle at_ms=4152.0001 write_ms=37.8558
+slow idle at_ms=8563.1366 write_ms=38.7323
+slow idle at_ms=9505.0001 write_ms=37.9406
+slow idle at_ms=9622.0693 write_ms=36.8252
+slow idle at_ms=10890.0001 write_ms=10.3647
+slow idle at_ms=11918.1978 write_ms=35.3165
+slow idle at_ms=12033.0059 write_ms=37.7597
+slow idle at_ms=13304.1320 write_ms=38.3389
+slow idle at_ms=13421.0002 write_ms=36.9750
+slow idle at_ms=14298.5474 write_ms=39.0689
+slow idle at_ms=15687.2331 write_ms=37.7029
+slow idle at_ms=15805.1925 write_ms=38.3392
+slow idle at_ms=18103.0001 write_ms=38.1261
+slow idle at_ms=18220.0023 write_ms=38.0280
+slow idle at_ms=19232.1175 write_ms=37.3956
+slow idle at_ms=20455.0054 write_ms=39.8472
+slow idle at_ms=21485.1243 write_ms=39.9566
+slow idle at_ms=21603.0782 write_ms=37.1891
+slow idle at_ms=22863.1112 write_ms=11.0786
+slow idle at_ms=22998.1435 write_ms=38.6987
+slow idle at_ms=23902.2354 write_ms=38.1360
+slow idle at_ms=25310.3906 write_ms=40.5044
+slow idle at_ms=25432.2769 write_ms=40.5198
+slow idle at_ms=26343.0666 write_ms=39.8897
+slow idle at_ms=26463.0003 write_ms=39.1520
+slow idle at_ms=28705.0001 write_ms=9.3505
+slow idle at_ms=28830.1193 write_ms=33.8788
+idle mmcss=1 bytes=3 sends=28891 slow=31 max_write_ms=40.5198 max_wake_ms=3.8871
+test=PASS final_zero_K_and_tone=VERIFIED

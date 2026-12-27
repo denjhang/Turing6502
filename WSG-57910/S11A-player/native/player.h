@@ -11,10 +11,12 @@
 #include <string.h>
 #include "cJSON.h"
 
+enum { MAX_LIFT = 5, VOICES = 6, FRAME_TICKS = 42 * VOICES, WORK_BYTES = 6 * VOICES };
+
 typedef struct { double start,off; int key; double vel; } Note;
 typedef struct { Note *note; int count; } Lane;
 typedef struct { double raw[3],effective[3],meanRank; int muted,count; } Stats;
-typedef struct { Lane lanes[4]; Stats stats; double *sorted; int omitted; } Song;
+typedef struct { Lane lanes[VOICES]; Stats stats; double *sorted; int omitted; } Song;
 typedef struct { double ms; int key,step,tone; bool attack; } Event;
 typedef struct { Event *data; int count,capacity; } Events;
 typedef struct { int level; double draw_gain,peak; bool has_peak,has_carrier; Event carrier; } EgMemory;

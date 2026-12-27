@@ -1,0 +1,4 @@
+fixed_ROM_pin,old_net,old_374_pin,new_net,new_374_pin
+U10-21,N7,U9-18,N_GROUP,U12-18
+U13-17,NX3,U12-8,N7,U9-18
+U4-19,N_GROUP,U12-18,NX3,U12-8

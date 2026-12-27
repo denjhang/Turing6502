@@ -1,0 +1,19 @@
+4 x 524288 ROM addresses; R2 wave/RBIT, ALU low nibble and tone, U13 except D3, R3 U10 except D7, 128 host words OK
+Idle start states 65536 arbitrary U3, max bound 254 ticks
+R2 vs R3c: all 16 waves x 32 positions x 16 volumes, 344064 clocks, DQ, 11 controls, U5 and phase matched
+No REQ, 25200 random input clocks incl. floating DQ and corrupted P15: SRAM, group, ACK, RDATA and U5 edges match; changed samples 123
+R3 U4-19 stuck low: unique physical addresses 18
+R3a U4-19 stuck low: unique physical addresses 18
+R3c U4-19 stuck low: unique physical addresses 36
+R3c U4/6/10/13 SHA256 a9bf104cc75b3a49d619a79549d2b4eb12f37fa82df843ec61c0133f1e2ea20a 2604be33450e6013b366c5846449c488843997d2516fb207bb3a14d19790bd6f 29f320d7e4681fa41bdaac212262ac9b5470b34fe4fb993c6786dc3d430d19a7 e417791d3e8ee04f64f8bca4c52998452b401a6ecd1be7ba87da4ac8ef79d75d
+  0 DQ4 driven high=0/180, 36 nibbles OK
+  F DQ4 driven high=180/180, 36 nibbles OK
+  5 DQ4 driven high=180/180, 36 nibbles OK
+  A DQ4 driven high=0/180, 36 nibbles OK
+  0 DQ4 driven high=0/180, 36 nibbles OK
+  Six distinct keys, volume and changing wave samples OK, ticks 463176
+6 x 252 REQ phases, 88 keys per voice, no other K changed, worst ACK rise/fall in ticks 252 252
+a9bf104cc75b3a49d619a79549d2b4eb12f37fa82df843ec61c0133f1e2ea20a  U4_WSG018_R3c_6CH_4MHz_Inst16v3_SST39SF040.bin
+2604be33450e6013b366c5846449c488843997d2516fb207bb3a14d19790bd6f  U10_WSG018_R3c_6CH_4MHz_Inst16v3_SST39SF040.bin
+29f320d7e4681fa41bdaac212262ac9b5470b34fe4fb993c6786dc3d430d19a7  U13_WSG018_R3c_6CH_4MHz_Inst16v3_SST39SF040.bin
+U6 retained from R3, SHA256 e417791d3e8ee04f64f8bca4c52998452b401a6ecd1be7ba87da4ac8ef79d75d

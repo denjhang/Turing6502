@@ -19,10 +19,10 @@ static bool render(Track *t,int ch,Voice *v){
                        &t->song,&v->after,&v->events,t->error);
 }
 static bool refresh(Track *t,Voice *voices,Events *tmp,double pos,bool seek){
-    // Seek once before arming the clock. A live edit only replaces the four
+    // Seek once before arming the clock. A live edit only replaces the six
     // current envelopes. Completed notes do not restart.
     double finish=0,sw=pos;
-    for(int ch=0;ch<4;ch++){
+    for(int ch=0;ch<VOICES;ch++){
         Voice *v=voices+ch;
         Lane *l=t->song.lanes+ch;
         v->checked=-1;
@@ -35,7 +35,7 @@ static bool refresh(Track *t,Voice *voices,Events *tmp,double pos,bool seek){
     }
     t->finish=finish;
     if(seek&&pos>=finish)pos=t->start=t->position=sw=0;
-    for(int ch=0;ch<4;ch++){
+    for(int ch=0;ch<VOICES;ch++){
         Voice *v=voices+ch;
         Lane *l=t->song.lanes+ch;
         if(seek){
@@ -69,6 +69,11 @@ static bool refresh(Track *t,Voice *voices,Events *tmp,double pos,bool seek){
     return true;
 }
 static int pitch(Event e){return e.tone&128?1048576-e.step:e.step;}
+static bool send_group(Track *t,int ch,const Cmd *cmd,int count){
+    if(t->send_group)return t->send_group(t->bus,ch,cmd,count);
+    for(int i=0;i<count;i++)if(!transmit(t->bus,ch,cmd[i].op,cmd[i].v))return false;
+    return true;
+}
 static bool set_pitch(Track *t,int ch,Voice *v,int k,bool prepare){
     if(v->k==k)return true;
     Cmd cmd[5];
@@ -81,7 +86,7 @@ static bool set_pitch(Track *t,int ch,Voice *v,int k,bool prepare){
         if(n<2)return true;
         t->bus->timing.prepared++;
     }
-    for(int i=0;i<n;i++)if(!transmit(t->bus,ch,cmd[i].op,cmd[i].v))return false;
+    if(!send_group(t,ch,cmd,n))return false;
     v->k=k;
     return true;
 }
@@ -89,7 +94,7 @@ static bool prepare_rest(Track *t,Voice *voices,Events *tmp,double now){
     if(!t->cfg.ymRom)return true;
     int first=-1;
     double best=INFINITY;
-    for(int ch=0;ch<4;ch++){
+    for(int ch=0;ch<VOICES;ch++){
         Voice *v=voices+ch;
         double start=at(&t->song.lanes[ch],v->next);
         if(start<best&&start<=now+50 && v->next!=v->checked &&
@@ -110,6 +115,50 @@ static bool prepare_rest(Track *t,Voice *voices,Events *tmp,double now){
         if(e.tone)return e.key!=note->key||set_pitch(t,first,v,pitch(e),true);
     }
     return true;
+}
+// Check only the most recent note per lane. A stolen note can still have a
+// future Note Off in the file, but is no longer assigned to this channel.
+static bool key_down(const Song *song,double ms){
+    for(int i=0;i<VOICES;i++){
+        const Lane *l=&song->lanes[i];
+        int a=0,b=l->count;
+        while(a<b){
+            int mid=a+(b-a)/2;
+            if(l->note[mid].start<=ms)a=mid+1;
+            else b=mid;
+        }
+        if(a&&l->note[a-1].off>ms)return true;
+    }
+    return false;
+}
+// Observe completed volume writes, never the DAC. Ignore the lead-in and
+// trailing silence. Only a subsequent gate can close an all-zero interval.
+static void observe_gate(Track *t,int ch,int level,double due){
+    Bus *b=t->bus;
+    Metrics *m=&b->timing;
+    bool alone=true;
+    for(int i=0;i<VOICES;i++)if(i!=ch&&(t->voices[i].tone&15))alone=false;
+    if(!level){
+        if(alone)m->gapStart=b->last.end;
+        return;
+    }
+    if(alone&&m->attacks){
+        double ms=b->last.end-m->gapStart;
+        if(ms>=50){
+            m->gaps++;
+            if(key_down(&t->song,m->gapStart+ms*.5))m->heldGaps++;
+        }else if(ms>=5)m->shortGaps++;
+        if(ms>m->gapMax){
+            m->gapMax=ms;
+            m->gapAt=m->gapStart;
+        }
+    }
+    m->attacks++;
+    // Includes queuing, pitch writes, ramps and the final ACK-low read.
+    double delay=b->last.end-due;
+    if(delay>m->gateMax){m->gateMax=delay;m->gateAt=due;}
+    if(delay>=5)m->gateLate++;
+    if(m->count&&m->count<=b->capacity)b->log[m->count-1].due=due;
 }
 static bool advance_voice(Track *t,int ch,Voice *v,double now){
     Event e=v->target,old=t->voices[ch];
@@ -136,8 +185,8 @@ static bool advance_voice(Track *t,int ch,Voice *v,double now){
             v->due=now+.65;
         }else v->rising=false;
     }
-    if((old.tone&127)!=(e.tone&127)&&!transmit(t->bus,ch,5,e.tone&127))return false;
-    if(e.tone&&!level)t->bus->timing.attacks++;
+    if((old.tone&127)!=(e.tone&127)&&!send_group(t,ch,&(Cmd){5,e.tone&127},1))return false;
+    if((level==0)!=((e.tone&15)==0))observe_gate(t,ch,e.tone&15,v->target.ms);
     t->voices[ch]=e;
     return true;
 }
@@ -161,7 +210,7 @@ static bool collect(Track *t,Voice *v,int ch,double now){
     return true;
 }
 bool run_score(Track *t){
-    Voice v[4]={0};
+    Voice v[VOICES]={0};
     Events tmp={0};
     bool ok=false;
     Bus *bus=t->bus;
@@ -171,18 +220,21 @@ bool run_score(Track *t){
     const double origin=t->start-1000./60.;
     now=origin;
     t->clock.base=qpc();
+    bus->freq=t->clock.freq;
+    bus->origin=t->clock.base-llround(origin*t->clock.freq/1000.);
     publish_track(t,true);
     while(!t->cancel){
         if(!bus->offline)
             now=origin+(qpc()-t->clock.base)*1000./t->clock.freq;
         t->position=fmax(now,t->start);
+        bus->songTime=now;
         if(now>=t->start&&t->edited&&take_patch(t)){
             if(!refresh(t,v,&tmp,now,false))goto done;
             publish_track(t,true);
             continue;
         }
         double due=INFINITY;
-        for(int i=0;i<4;i++)
+        for(int i=0;i<VOICES;i++)
             due=fmin(due,fmin(next_event(&v[i],&t->song.lanes[i]),v[i].due));
         double target=isfinite(due)?due:t->finish;
         if(now<target){
@@ -197,7 +249,7 @@ bool run_score(Track *t){
         if(!isfinite(due))break;
         m->late=fmax(m->late,now-due);
         int ch=-1;
-        for(int i=0;i<4;i++){
+        for(int i=0;i<VOICES;i++){
             if(!collect(t,v+i,i,now))goto done;
             if(v[i].due<=now&&(ch<0||v[i].due<v[ch].due))ch=i;
         }
@@ -207,6 +259,6 @@ bool run_score(Track *t){
     ok=true;
 done:
     free(tmp.data);
-    for(int i=0;i<4;i++)free(v[i].events.data);
+    for(int i=0;i<VOICES;i++)free(v[i].events.data);
     return ok;
 }

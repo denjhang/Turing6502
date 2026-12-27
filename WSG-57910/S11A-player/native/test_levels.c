@@ -24,7 +24,7 @@ static void measure(const wchar_t *path,Config *cfg){
     char err[256]={0};
     if(!song_load(path,cfg,&song,NULL,err)){fprintf(stderr,"%s\n",err);exit(1);}
     Window w[2]={0};
-    for(int ch=0;ch<4;ch++){
+    for(int ch=0;ch<VOICES;ch++){
         Lane l=song.lanes[ch];
         EgMemory m={.level=127};
         for(int i=0;i<l.count;i++){
@@ -71,7 +71,7 @@ int wmain(int argc,wchar_t **argv){
     }
     Stats stats={.count=5,.effective={26,60,95},.meanRank=.6};
     double levels[]={26,42,49,88,95};
-    for(int lift=0;lift<=3;lift++){
+    for(int lift=0;lift<=5;lift++){
         cfg.lift=lift;
         assert(fabs(peak_level(&stats,levels,&cfg,26)*15-(1+lift))<1e-6);
         assert(fabs(peak_level(&stats,levels,&cfg,60)*15-fmin(9.26+lift,12.13))<1e-6);
@@ -82,7 +82,7 @@ int wmain(int argc,wchar_t **argv){
         assert(config_parse(input,&parsed,err) && parsed.lift==0);
         cJSON *val=cJSON_AddNumberToObject(input,"lift",lift);
         assert(config_parse(input,&parsed,err) && parsed.lift==lift);
-        cJSON_SetNumberValue(val,4);
+        cJSON_SetNumberValue(val,6);
         assert(!config_parse(input,&parsed,err));
         cJSON_Delete(input);
     }
@@ -97,8 +97,8 @@ int wmain(int argc,wchar_t **argv){
         assert(fabs(peak_level(&a,NULL,&cfg,mean)*15-mid)<1e-6);
         if(v[0]!=v[4]){
             double original=1+14*(.9*a.meanRank+.05);
-            assert(mid>=original && mid<=original+3.000001);
-            assert(fabs(peak_level(&a,v,&cfg,v[0])*15-4)<1e-6);
+            assert(mid>=original && mid<=original+cfg.lift+1e-6);
+            assert(fabs(peak_level(&a,v,&cfg,v[0])*15-(1+cfg.lift))<1e-6);
             assert(fabs(peak_level(&a,v,&cfg,v[4])*15-15)<1e-6);
         }else assert(mid==15);
     }
@@ -108,7 +108,8 @@ int wmain(int argc,wchar_t **argv){
         assert(peak>=previous && peak<=1);
         previous=peak;
     }
-    for(int drawn=0;drawn<2;drawn++){
+    for(int lift=3;lift<=5;lift++)for(int drawn=0;drawn<2;drawn++){
+        cfg.lift=lift;
         cfg.env.draw=drawn;
         for(int s=0;s<5;s++)cfg.env.lengths[s]=1;
         cfg.env.curves[ATTACK][0]=15;cfg.env.curves[DECAY][0]=10;
@@ -131,7 +132,7 @@ int wmain(int argc,wchar_t **argv){
                 }
                 assert(ev.count>0 && ev.data[ev.count-1].tone==0);
                 if(cap==15){
-                    const int expected[]={4,12,15};
+                    const int expected[]={1+lift,12,15};
                     assert(top==expected[i] && held<top);
                     /* The score changes the strike, never the envelope ratios.
                        Draw holds at 6/15. At 220 ms C4 has reached SL 2

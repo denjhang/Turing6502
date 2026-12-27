@@ -1,4 +1,4 @@
-/* S11D R2 carrier envelope, velocity distribution and final 4-bit board mapping.
+/* S11D R3 carrier envelope, velocity distribution and final 4-bit board mapping.
    The editor and the live scheduler use the same envelope and calibration. */
 #include "player.h"
 #include <limits.h>
@@ -121,7 +121,7 @@ static bool parse_config(const cJSON *obj, const cJSON *env, bool editor, Config
     cfg->volume = volume->valueint;
     const cJSON *lift=field(obj,"lift");
     if(lift){
-        if(!integer(lift,0,3))return fail(err,"Attack lift must be 0, 1, 2 or 3");
+        if(!integer(lift,0,MAX_LIFT))return fail(err,"Attack lift must be an integer from 0 to 5");
         cfg->lift=lift->valueint;
     }
     if (!editor) {
@@ -472,7 +472,7 @@ bool render_note(const Note *note, double limit, const Config *cfg, const Song *
     double hz = 440.0*exp2((note->key-69)/12.0);
     Render r = {.cfg=cfg,.mem=mem,.out=out,.err=err,.origin=note->start,
         .gate=note->off-note->start,.limit=limit-note->start,.key=note->key,
-        .step=(int)nearbyint(hz*1048576.0/(cfg->clockHz/168.0)),.last=-1,
+        .step=(int)nearbyint(hz*1048576.0/((double)cfg->clockHz/FRAME_TICKS)),.last=-1,
         .peak=peak,.previous=mem->has_peak ? mem->peak : peak,
         .damping=!cfg->env.draw && mem->has_peak};
     if (cfg->ymRom && r.step >= (1<<19))

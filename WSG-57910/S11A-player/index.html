@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WSG · S11D R2 Four-Voice MIDI Player</title>
+<title>WSG · S11D R3c Six-Voice MIDI Player</title>
 <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
 </head>
 <body>
 <header>
 <svg class="brand" viewBox="0 0 38 32" aria-hidden="true"><path d="M2 16h5v-6h5v13h5V4h5v24h5V12h5v4h4" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-<b>WSG</b><h1>Four-Voice MIDI Player</h1><span class="version">S11D R2</span>
+<b>WSG</b><h1>Six-Voice MIDI Player</h1><span class="version" title="Configured board profile">S11D R3c</span>
 <label class="clock">Clock <select id="clockHz" aria-label="Board clock" title="Match the installed oscillator. Pause playback to change." disabled></select></label>
 <span id="sampleRate" class="mono"></span>
 <div class="spacer"></div><span id="device">Checking FT232H…</span><button id="reg">Registers</button>
@@ -31,24 +31,31 @@
 <button id="next" title="Next track" aria-label="Next track">⏭</button>
 <input type="range" id="seek" min="0" max="1" step=".05" value="0" aria-label="Playback position" disabled>
 </div>
-<div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit">Edit instrument</button>
+<div class="line patch"><label>Instrument <select id="preset" aria-label="Instrument"></select></label><button id="edit" aria-controls="settings" aria-expanded="false">Edit instrument</button>
 <div class="line performance">
 <label id="priorityLabel" title="Protect the top line and bass in dense piano chords. Pause to change."><input type="checkbox" id="pianoPriority" checked> Piano priority</label>
-<label class="lift" title="Raise note attacks by up to three steps. Zero restores the original dynamics.">Lift <input type="range" id="lift" aria-label="Attack lift" min="0" max="3" step="1" value="0"><output id="liftValue" for="lift">0</output></label>
+<label class="lift" title="Raise note attacks by up to five steps. Zero restores the original dynamics.">Lift <input type="range" id="lift" aria-label="Attack lift" min="0" max="5" step="1" value="0"><output id="liftValue" for="lift">0</output></label>
 </div>
 <span class="spacer"></span><span id="hint"></span></div>
 </div>
 <div id="error" role="alert" hidden></div>
 <div class="line monitor"><h2>Voice Monitor</h2><span class="spacer"></span><span id="source">Sent values · 88 keys</span></div>
+<div id="voiceArea">
 <div id="voices"></div>
-</section>
-</main>
-<dialog id="settings">
+<dialog id="settings" aria-label="Instrument editor">
 <form id="patchForm">
-<div class="line"><h2>Instrument editor</h2><span class="version">S11D R2</span><span class="spacer"></span><button type="button" class="close">Close</button></div>
+<div class="line actions">
+<button type="button" class="accent" id="newPatch">+ New instrument</button>
+<button type="button" id="copy">Duplicate</button>
+<button type="button" id="revert">Reset preset</button>
+<button type="button" id="removePatch" hidden>Delete</button>
+<button type="button" id="undoDelete" hidden>Undo delete</button>
+<span class="spacer"></span><span id="editStatus" role="status"></span>
+<button type="button" class="close">Close</button>
+</div>
 <div class="editorGrid">
 <div class="options">
-<div class="eyebrow">Instrument</div>
+<div class="eyebrow">Instrument · Live edit</div>
 <label>Name<input id="instrument" required maxlength="48" pattern=".*\S.*"></label>
 <label>Base wave<select id="wave"></select></label>
 <label>Peak<input type="range" id="volume" min="1" max="15" step="1"><output></output></label>
@@ -62,14 +69,15 @@
 <label>KL · Key level scaling<select id="ksl"><option>0</option><option>1</option><option>2</option><option>3</option></select></label>
 <label>VOL · Attenuation<input id="vol" type="number" required min="0" max="15"></label>
 </div>
-<div class="eyebrow divider">Preview only</div>
+<details id="previewInputs"><summary>Preview settings</summary>
 <div class="previewInput"><label>Key<select id="key"></select></label>
 <label>Key off (ms)<input type="number" min="1" max="10000" id="gate" required value="600"></label></div>
 <label>Song level<select id="songLevel"><option>Minimum</option><option selected>Mean</option><option>Maximum</option></select></label>
 <div id="songStats" class="mono"></div>
 <label><input type="checkbox" id="retrigger">Retrigger from full level</label>
+</details>
 <details><summary>Playback settings</summary>
-<label>U4 ROM<select id="rom"><option value="standard">Standard</option><option value="ym">Inst16 v2</option><option value="piano">Inst16 v3 · Piano</option></select></label>
+<label>U4 ROM<select id="rom"><option value="piano">Inst16 v3 · Piano</option></select></label>
 <label>Speed<input type="range" id="speed" min=".5" max="2" step=".05"><output></output></label>
 <label><input type="checkbox" id="drums">Play channel 10 as notes</label>
 <p id="romHelp"></p></details>
@@ -87,17 +95,19 @@
 <svg id="bars" viewBox="0 0 512 120" preserveAspectRatio="none" aria-label="Drag to draw levels"></svg></div>
 <p id="help"></p>
 </div></div>
-<div class="line actions"><button type="button" id="revert">Reset preset</button><button type="button" id="removePatch" hidden>Delete</button><span id="editStatus" role="status"></span><span class="spacer"></span><button type="button" id="copy">Save as new</button><button class="accent">Save &amp; apply</button></div>
 </form>
 </dialog>
+</div>
+</section>
+</main>
 <dialog id="inspector">
 <div class="line"><h2>Hardware Registers</h2><span class="spacer"></span><button class="close">Close</button></div>
-<p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 24 registers twice. Moving phases are shown as a dash.</p>
-<div class="line"><button class="accent" id="read">Read 24 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
+<p>The board keeps scanning during writes. While playing, this panel shows the last snapshot. Pause or stop to mute all voices and read the 36 working bytes twice. Moving phases are shown as a dash.</p>
+<div class="line"><button class="accent" id="read">Read 36 bytes</button><span class="spacer"></span><span id="stamp"></span></div>
 <div id="registers"></div><p id="readError"></p>
 <div class="line"><button id="release" disabled>Release USB</button><span id="session"></span></div>
 <p id="runtime" class="mono"></p>
 <p>Keep the FT232H connected between tracks. Release it while idle to use another program.</p>
-<p>Hz is calculated from the selected clock and register step. <a href="/S11D-R2-frequency.csv" download>Download frequency tables (CSV)</a></p>
+<p>Hz is calculated from the selected clock and register step. <a href="/S11D-R3-frequency.csv" download>Download frequency tables (CSV)</a></p>
 </dialog>
 </body></html>

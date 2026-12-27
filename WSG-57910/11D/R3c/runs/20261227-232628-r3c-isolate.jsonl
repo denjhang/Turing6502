@@ -1,0 +1,12 @@
+{"stage": "silent tone bits 5,6 versus 4", "start": "2026-12-27T23:26:28.542709+08:00", "location": 26}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 31, "ack_high": 1, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 32, "ack_high": 3, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 63, "ack_high": 0, "samples": 64}
+{"stage": "CS# high, REQ low", "mask": 0, "ack_high": 2, "samples": 64}
+{"stage": "tone", "value": 0, "first": [0, 0, 0, 0, 0, 0], "second": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "value": 32, "first": [0, 0, 0, 0, 0, 0], "second": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "value": 64, "first": [0, 0, 0, 0, 0, 0], "second": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "value": 16, "first": [0, 0, 0, 0, 0, 0], "second": [0, 0, 0, 0, 0, 0]}
+{"stage": "tone", "value": 0, "first": [0, 0, 0, 0, 0, 0], "second": [0, 0, 0, 0, 0, 0]}
+{"stage": "shutdown", "clear_ack": true, "cs_command": 1, "transactions": 582, "windows": 1560, "mixed": 579, "extra": 395}

@@ -1,0 +1,310 @@
+{
+  "board": "S11D R3",
+  "backend": "C / Win32 / D2XX",
+  "mode": "idle",
+  "device": "Connected",
+  "linked": true,
+  "silent": true,
+  "isolationRequested": false,
+  "acks": 270,
+  "cfg": {
+    "instrument": "Acoustic Piano",
+    "wave": 8,
+    "tail": -1,
+    "volume": 15,
+    "calibrated": true,
+    "decay": 1,
+    "env": {
+      "mode": "adsr",
+      "period": 16.667,
+      "waves": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "ar": 12,
+      "dr": 4,
+      "sl": 2,
+      "rr": 3,
+      "eg": false,
+      "sus": false,
+      "ksr": false,
+      "am": false,
+      "ksl": 0,
+      "vol": 0
+    },
+    "ymRom": true,
+    "pianoRom": true,
+    "clockHz": 4000000,
+    "lift": 3,
+    "speed": 1,
+    "drums": false,
+    "pianoPriority": true
+  },
+  "read": {
+    "voices": [
+      [
+        0,
+        371350,
+        0,
+        0
+      ],
+      [
+        0,
+        628106,
+        0,
+        0
+      ],
+      [
+        0,
+        895970,
+        0,
+        0
+      ],
+      [
+        0,
+        476848,
+        0,
+        0
+      ],
+      [
+        0,
+        362001,
+        0,
+        0
+      ],
+      [
+        0,
+        288118,
+        0,
+        0
+      ]
+    ],
+    "raw": [
+      6,
+      10,
+      2,
+      0,
+      1,
+      6,
+      9,
+      8,
+      14,
+      11,
+      1,
+      7,
+      10,
+      5,
+      11,
+      6,
+      6,
+      5,
+      10,
+      9,
+      10,
+      4,
+      8,
+      6,
+      5,
+      9,
+      13,
+      7,
+      5,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "second": [
+      6,
+      10,
+      2,
+      0,
+      1,
+      6,
+      9,
+      8,
+      14,
+      11,
+      1,
+      7,
+      10,
+      5,
+      11,
+      6,
+      6,
+      5,
+      10,
+      9,
+      10,
+      4,
+      8,
+      6,
+      5,
+      9,
+      13,
+      7,
+      5,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "addresses": [
+      0,
+      1,
+      2,
+      32,
+      33,
+      34,
+      4,
+      5,
+      6,
+      36,
+      37,
+      38,
+      8,
+      9,
+      10,
+      40,
+      41,
+      42,
+      12,
+      13,
+      14,
+      44,
+      45,
+      46,
+      16,
+      17,
+      18,
+      48,
+      49,
+      50,
+      20,
+      21,
+      22,
+      52,
+      53,
+      54
+    ],
+    "clockHz": 4000000,
+    "kind": "Track end",
+    "same": true,
+    "time": "17:53:40"
+  },
+  "position": 1.600012,
+  "duration": 1.600012,
+  "error": "",
+  "calibration": "20261224-S11D-R2-242k-R5-10k",
+  "notes": 19,
+  "omitted": 1,
+  "dynamics": {
+    "raw": [
+      65,
+      83.7894736842105,
+      107
+    ],
+    "effective": [
+      65,
+      83.7894736842105,
+      107
+    ],
+    "meanRank": 0.47368421052631576,
+    "muted": 0,
+    "count": 19,
+    "levelsByLift": [
+      [
+        1,
+        7.668421052631579,
+        15
+      ],
+      [
+        2,
+        8.66842105263158,
+        15
+      ],
+      [
+        3,
+        9.66842105263158,
+        15
+      ],
+      [
+        4,
+        10.66842105263158,
+        15
+      ],
+      [
+        5,
+        11.33421052631579,
+        15
+      ],
+      [
+        6,
+        11.33421052631579,
+        15
+      ]
+    ],
+    "levels": [
+      4,
+      10.66842105263158,
+      15
+    ]
+  },
+  "velocity": [
+    65,
+    107,
+    4,
+    15
+  ],
+  "voices": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "timing": {
+    "isolated": false,
+    "mmcss": true,
+    "maxRequestMs": 26.744199999999864,
+    "requestsOver5ms": 1,
+    "maxLateMs": 10.085033333333286,
+    "maxWakeLateMs": 0.3867,
+    "extraPolls": 576,
+    "merged": 17,
+    "preparedPitches": 0,
+    "attacks": 18,
+    "pitchWrites": 68,
+    "ackHighRetries": 284,
+    "ackLowRetries": 292,
+    "maxHighRoundTripMs": 26.551600000000008,
+    "maxLowRoundTripMs": 0.2298999999999296,
+    "maxDriverReadMs": 0.1259,
+    "maxDriverWriteMs": 26.344,
+    "maxGateDelayMs": 10.718327825603524,
+    "gatesOver5ms": 17,
+    "maxGateDueMs": 1005.8733721743964,
+    "zeroGaps5To50ms": 0,
+    "zeroGaps50ms": 0,
+    "heldZeroGaps50ms": 0,
+    "maxZeroGapMs": 4.62080000000003,
+    "maxZeroGapStartMs": 1008.3904,
+    "p99BelowMs": 0.43,
+    "lastSlow": {
+      "ms": 26.744199999999864,
+      "voice": 4,
+      "op": 5,
+      "at": 1.4333477
+    }
+  }
+}

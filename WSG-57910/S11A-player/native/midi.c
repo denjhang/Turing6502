@@ -1,4 +1,4 @@
-/* SMF 0/1 reader and four-lane allocator. File time stays in seconds through
+/* SMF 0/1 reader and six-lane allocator. File time stays in seconds through
    chord selection. Only the exported lanes use speed-adjusted milliseconds. */
 #include "player.h"
 #include <math.h>
@@ -22,7 +22,7 @@ static bool fail(char *err, const char *msg) {
 
 void song_free(Song *song) {
     if (!song) return;
-    for (int i=0; i<4; ++i) free(song->lanes[i].note);
+    for (int i=0; i<VOICES; ++i) free(song->lanes[i].note);
     free(song->sorted);
     *song = (Song){0};
 }
@@ -247,7 +247,7 @@ done:
 
 typedef struct {
     Song *out;
-    int capacity[4];
+    int capacity[VOICES];
     double origin, scale;
 } Allocation;
 
@@ -271,7 +271,7 @@ static bool append(Allocation *a, int ch, Note note) {
 static int plain_lane(const Allocation *a, const Note *note) {
     double now=(note->start-a->origin)*a->scale, best=1e6;
     int index=-1;
-    for (int i=0;i<4;++i) {
+    for (int i=0;i<VOICES;++i) {
         const Lane *lane=&a->out->lanes[i];
         if (!lane->count) return i;
         const Note *prev=&lane->note[lane->count-1];
@@ -293,10 +293,10 @@ static void consider(Candidate *best, int classes, double strength, int fresh, i
         *best=(Candidate){strength,fresh,index,key};
 }
 
-static int choose_lane(const Note *live[4], const Note *next, int available) {
+static int choose_lane(const Note *live[VOICES], const Note *next, int available) {
     int result=-1;
     double cost=INFINITY, penalty=INFINITY;
-    for (int i=0;i<4;++i) {
+    for (int i=0;i<VOICES;++i) {
         if (!(available & (1<<i))) continue;
         const Note *prev=live[i];
         double c=prev ? fmax(0,prev->off-next->start) : 0;
@@ -308,10 +308,10 @@ static int choose_lane(const Note *live[4], const Note *next, int available) {
     return result;
 }
 
-/* Keep the incoming high and low keys. The remaining two slots can go to
+/* Keep the incoming high and low keys. The remaining four slots can go to
    new chord tones or to sustained notes, especially an exposed melody. */
 static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LONG *cancel) {
-    const Note *live[4]={0};
+    const Note *live[VOICES]={0};
     double lead_time=-1.;
     int lead_key=0;
     for (int base=0;base<count;) {
@@ -330,18 +330,18 @@ static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LO
                 low=limit;
             ++limit;
         }
-        int chosen[4]={high,low}, n=(high==low ? 1 : 2);
+        int chosen[VOICES]={high,low}, n=(high==low ? 1 : 2);
         int classes=(1<<(notes[high].key%12)) | (1<<(notes[low].key%12));
         double last=notes[limit-1].start;
         int held=0, keep=0, lo=128, hi=-1;
-        for (int i=0;i<4;++i) {
+        for (int i=0;i<VOICES;++i) {
             const Note *v=live[i];
             if (!v || v->off<=last || keys[v->key]) continue;
             held|=1<<i;
             if (v->key<lo) lo=v->key;
             if (v->key>hi) hi=v->key;
         }
-        for (int used=n;used<4;++used) {
+        for (int used=n;used<VOICES;++used) {
             Candidate best={-INFINITY,0,-1,0};
             for (int j=base;j<limit;++j) {
                 int p=0;
@@ -352,7 +352,7 @@ static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LO
                 double s=v->vel/127 + .25*fmin(1,(v->off-v->start)/.25) + .28*cont;
                 consider(&best,classes,s,1,j,v->key);
             }
-            for (int i=0;i<4;++i) {
+            for (int i=0;i<VOICES;++i) {
                 if (!(held & ~keep & (1<<i))) continue;
                 const Note *v=live[i];
                 bool outer=v->key>notes[high].key || v->key<notes[low].key;
@@ -369,7 +369,8 @@ static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LO
 
         /* Sort by actual onset order. Reserve previously held keys for
            re-strikes before assigning other members of a rolled chord. */
-        int available=15 & ~keep, reserved=0, repeat[4]={-1,-1,-1,-1};
+        int available=((1<<VOICES)-1) & ~keep, reserved=0, repeat[VOICES];
+        for(int j=0;j<VOICES;j++)repeat[j]=-1;
         bool new_lead=true;
         for (int j=0;j<n;++j) {
             for (int k=j+1;k<n;++k) {
@@ -377,7 +378,7 @@ static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LO
                     int tmp=chosen[j]; chosen[j]=chosen[k]; chosen[k]=tmp;
                 }
             }
-            for (int i=0;i<4;++i) {
+            for (int i=0;i<VOICES;++i) {
                 if ((available & (1<<i)) && live[i] && live[i]->off>now &&
                     live[i]->key==notes[chosen[j]].key)
                     repeat[j]=i;
@@ -393,7 +394,7 @@ static bool piano_lanes(Allocation *a, const Note *notes, int count, volatile LO
             reserved&=~(1<<i);
             live[i]=v;
         }
-        for (int i=0;i<4;++i)
+        for (int i=0;i<VOICES;++i)
             if ((keep & (1<<i)) && live[i]->key>notes[high].key) new_lead=false;
         if (new_lead) { lead_time=now; lead_key=notes[high].key; }
         base=limit;
@@ -416,7 +417,7 @@ static bool allocate_lanes(const Note *notes, const Config *cfg, Song *out,
         }
     }
     out->omitted=count;
-    for (int i=0;i<4;++i) {
+    for (int i=0;i<VOICES;++i) {
         Lane *lane=&out->lanes[i];
         out->omitted-=lane->count;
         for (int j=0;j<lane->count;++j) {
@@ -425,7 +426,7 @@ static bool allocate_lanes(const Note *notes, const Config *cfg, Song *out,
             v->off/=.06;
             if (cfg->ymRom) {
                 double hz=440.*exp2((v->key-69)/12.);
-                if (round(hz*1048576./(cfg->clockHz/168.))>=524288.)
+                if (round(hz*1048576./((double)cfg->clockHz/FRAME_TICKS))>=524288.)
                     return fail(err,"Inst16 requires pitches below half the per-voice rate.");
             }
         }

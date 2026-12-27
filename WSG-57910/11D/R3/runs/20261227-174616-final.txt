@@ -1,0 +1,10 @@
+Expected [32626, 15397, 46140, 21775, 58133, 25895]
+2026-12-27T17:46:16.974008+08:00 WSG018 R3 FT232H loc 26
+2026-12-27T17:46:17.158613+08:00 0 ��˷����� (2- USB PnP Audio Device)
+capture warmup 0.148 recorded 0.15
+idle {'requests': 0, 'time': 2.5013450999977067, 'recorded': 2.5, 'capture_ok': True, 'K': [[32626, 15397, 46140, 21775, 58133, 25895], [32626, 15397, 46140, 21775, 58133, 25895]]}
+rewrite {'requests': 251, 'time': 2.5036127000348642, 'recorded': 2.4999999999999996, 'capture_ok': True, 'K': [[32626, 15397, 46140, 21775, 58133, 25895], [32626, 15397, 46140, 21775, 58133, 25895]]}
+captured 6.04 s 20261227-174616-hold.wav
+Final tone and K [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+Mute and zero K ACK x6. Total transactions: 1007
+C windows / nonuniform / polled again: 2548 635 533

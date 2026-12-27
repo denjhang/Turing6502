@@ -6,8 +6,10 @@ typedef struct {
     Song song;
     Clock clock;
     Bus *bus;
+    // Optional test transport for one due operation or one complete pitch.
+    bool (*send_group)(Bus *,int,const Cmd *,int);
     double start,finish,position;  // milliseconds
-    Event voices[4];
+    Event voices[VOICES];
     HANDLE wake;
     volatile LONG cancel,switching,edited;
     char error[256];

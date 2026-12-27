@@ -1,14 +1,14 @@
 #include "bus.h"
+#include "r3_codes.h"
 
-// S11D R2 U6 contains a fixed 4 MHz codebook even if the crystal changes.
-static int words[120], digits[5][16];
+// U6 bank 0 selects digits 0..2. Bank 1 selects digits 3..4.
+static int digits[5][16];
 void codes_init(void){
-    words[0]=65535;
-    for(int i=1;i<16;i++)words[i]=i<<16;
-    for(int i=16;i<120;i++)
-        words[i]=(int)nearbyint(440*exp2((i-69)/12.)*1048576/(4000000./168));
-    for(int d=0;d<5;d++)
-        for(int i=119;i>=0;i--)digits[d][(words[i]>>(4*d))&15]=i;
+    for(int d=0;d<5;d++){
+        int base=d<3?0:64;
+        for(int i=base+55;i>=base;i--)
+            if(words[i]>=0)digits[d][(words[i]>>(4*d))&15]=i;
+    }
 }
 int apply_code(int old,int op,int code){
     if(op==6)return words[code];
@@ -55,6 +55,7 @@ int pitch_plan(int old,int target,Cmd result[5]){
     }else visit(old,target,(Plan){0},&best,false);
     int n=best.n;
     for(int i=0;n>1&&i<120;i++){
+        if(words[i]<0)continue;
         int e=abs(words[i]-target);
         if(e>best.worst||words[i]==old)continue;
         int count=1;
